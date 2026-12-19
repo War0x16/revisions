@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNT – Les réseaux sociaux</title>
+<style>
+:root{
+  --bg:#faf8fc; --card:#ffffff; --ink:#2b2a33; --muted:#6b6877;
+  --accent:#5b4b8a; --accent-soft:#ece8f6; --warm:#c0763b;
+  --good:#2f7d4f; --good-bg:#e4f4ea; --bad:#b3372f; --bad-bg:#fbe8e6; --line:#e4dff0;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+header{background:var(--accent);color:#fff;padding:20px 16px 16px;text-align:center}
+header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:1.5rem}
+header p{margin:4px 0 0;opacity:.88;font-size:.95rem}
+.who{display:inline-block;margin-top:10px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 14px;font-size:.85rem}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-size:.95rem;color:var(--ink);cursor:pointer}
+nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{max-width:780px;margin:0 auto;padding:18px 14px 40px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.4rem;margin:6px 0 10px}
+h3{font-size:1.08rem;margin:0 0 4px}
+h4{margin:14px 0 4px;font-size:1rem;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03);position:relative}
+.muted{color:var(--muted);font-size:.93rem}
+.small{font-size:.88rem}
+.btn{display:inline-block;border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;font-size:1rem;cursor:pointer;margin:4px 6px 4px 0}
+.btn.alt{background:var(--accent-soft);color:var(--accent)}
+.btn.warm{background:var(--warm)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.bar{height:10px;background:#ebe7f2;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar>span{display:block;height:100%;background:var(--good);width:0}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.8rem;margin:0 6px 4px 0}
+.wm{position:absolute;top:8px;right:12px;font-size:.72rem;color:#a9a3b8}
+.qtext{white-space:pre-line;font-weight:600;margin:6px 0 8px}
+.qtext.plain{font-weight:400}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.gr{grid-template-columns:1fr}
+@media(min-width:620px){.opts.gr{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;font-size:1rem;cursor:pointer;color:var(--ink);font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.good{border-color:var(--good);background:var(--good-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt .glabel{display:block;text-align:center;font-weight:600;margin-top:2px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.98rem}
+.fb.good{background:var(--good-bg)} .fb.bad{background:var(--bad-bg)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.field label{display:block;font-size:.85rem;color:var(--muted)}
+.field input{width:100%;padding:9px 10px;font-size:1.05rem;border:1.5px solid var(--line);border-radius:8px;font-family:inherit}
+.field input.good{border-color:var(--good);background:var(--good-bg)}
+.field input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.field .exp{font-size:.8rem;color:var(--bad)}
+.warn{background:#fff4d6;border:1px solid #ecd48a;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+svg.graph{display:block;width:100%;max-width:340px;margin:8px auto}
+svg.graph line{stroke:#7a7690;stroke-width:2}
+svg.graph circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+svg.graph text{font:600 13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--accent)}
+td.c,th.c{text-align:center}
+.tablewrap{overflow-x:auto}
+.def{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.brow{display:grid;grid-template-columns:92px 1fr 64px;gap:8px;align-items:center;margin:5px 0;font-size:.9rem}
+.bbar{background:#ebe7f2;border-radius:6px;height:16px;overflow:hidden}
+.bbar i{display:block;height:100%;background:var(--accent)}
+.pyr{display:grid;gap:6px;margin:10px 0}
+.pyr div{margin:0 auto;background:var(--accent-soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:center;font-size:.9rem}
+.pyr b{color:var(--accent)}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.sub button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem;color:var(--ink)}
+.sub button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+textarea{width:100%;min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;border:1.5px solid var(--line);border-radius:8px;padding:8px}
+ul.clean{margin:6px 0;padding-left:20px}
+.caprow{display:flex;gap:10px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:.93rem}
+.caprow:first-of-type{border-top:0}
+.caprow button{flex:none;border:0;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.85rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 14px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Les réseaux sociaux</h1>
+  <p>SNT · Seconde · Leçon et exercices de révision</p>
+  <span class="who" id="who"></span>
+</header>
+<nav id="nav"></nav>
+<main id="app"><div class="warn" id="boot"><b>Chargement du site…</b><br>Si ce message reste affiché, ton téléphone n'exécute pas la page (aperçu de fichier, application intégrée, lecteur sans scripts). Ouvre le lien directement dans Safari ou Chrome.<noscript><br><b>JavaScript est désactivé :</b> active-le dans les réglages du navigateur pour utiliser ce site.</noscript></div></main>
+<footer id="foot"></footer>
+
+<script>
+window.onerror=function(msg,src,line){
+  var a=document.getElementById("app");
+  if(a&&document.getElementById("boot")){
+    a.innerHTML='<div class="warn"><b>Une erreur empêche le site de s\'afficher.</b><br>Fais une capture de cet écran et envoie-la à la personne qui t\'a donné le site.<br><code>'+String(msg)+' (ligne '+line+')</code></div>';
+  }
+};
+(function(){
+"use strict";
+
+/* =====================================================================
+   PERSONNALISATION : seul endroit à modifier pour chaque client
+   ===================================================================== */
+var CONFIG={
+  // Identifiant unique de CE site (change-le pour chaque client : il sert à séparer les mémoires)
+  siteId:"snt-reseaux-sociaux-demo1",
+  // Texte affiché en haut et sur chaque question.
+  // Formule personnelle : "Préparé pour : Léa M."   Formule classe : "Classe de 2nde 4"
+  label:"Préparé pour : W.S, Seconde 11.",
+  // Facultatif : une date d'information (affichage seulement, ne bloque jamais rien). Laisse "" pour ne rien afficher.
+  supportUntil:""
+};
+
+/* ============ GRAPHES (coordonnées et arêtes, relevés sur les documents du cours) ============ */
+var GRAPHS={
+ g1:{n:{A:[30,80],B:[85,35],D:[150,65],F:[205,30],G:[235,105],C:[100,110],E:[165,132]},e:"AB AC BD CD CE EG DF FG"},
+ g2:{n:{A:[50,30],B:[50,110],C:[115,70],D:[185,70],E:[255,70]},e:"AB AC BC CD DE"},
+ g3:{n:{A:[40,40],C:[40,115],B:[105,78],D:[175,78],E:[245,40],F:[245,115],G:[310,115]},e:"AB AC BC BD DE DF EF FG"},
+ g4:{n:{A:[30,80],B:[95,35],C:[95,125],D:[175,35],E:[175,125],F:[255,35],G:[255,125]},e:"AB AC BC BD DF CE EG DE FG"},
+ g5:{n:{A:[40,35],B:[120,35],C:[40,115],D:[120,115],E:[195,75],F:[265,35],G:[265,115],H:[335,75]},e:"AB AC AD BD CD DE EF EG FG FH GH"}
+};
+function drawGraph(key,edges){
+  var g=GRAPHS[key], pad=26, minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9, k;
+  for(k in g.n){var p=g.n[k];minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1]);}
+  var w=maxx-minx+2*pad,h=maxy-miny+2*pad;
+  var s='<svg class="graph" viewBox="'+(minx-pad)+' '+(miny-pad)+' '+w+' '+h+'" role="img" aria-label="Graphe">';
+  (edges||g.e).split(" ").forEach(function(e){
+    var a=g.n[e.charAt(0)],b=g.n[e.charAt(1)];
+    s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>';
+  });
+  for(k in g.n){s+='<circle cx="'+g.n[k][0]+'" cy="'+g.n[k][1]+'" r="14"/><text x="'+g.n[k][0]+'" y="'+g.n[k][1]+'">'+k+'</text>';}
+  return s+'</svg>';
+}
+
+/* ============ OUTILS DE DÉFINITION DES QUESTIONS ============ */
+function ext(o,x){if(x){for(var k in x){o[k]=x[k];}}return o;}
+function S(text,ans,opts,exp,x){return ext({t:"single",text:text,ans:[].concat(ans),opts:opts,exp:exp},x);}
+function M(text,ans,opts,exp,x){return ext({t:"multi",text:text,ans:ans,opts:opts,exp:exp},x);}
+function N(text,fields,exp,x){return ext({t:"nums",text:text,fields:fields,exp:exp},x);}
+var VF=["Vrai","Faux"];
+function TF(text,ans,exp){return S(text,ans,VF,exp,{fixed:true});}
+var DCI=["Déclarative","Comportementale","Interprétée"];
+function TR(trace,ans,exp){return S("Classe cette trace numérique :\n« "+trace+" »",ans,DCI,exp,{fixed:true});}
+var NETS6=["WhatsApp","TikTok","Snapchat","LinkedIn","YouTube","Instagram"];
+function NET(desc,ans){return S("Quel réseau social correspond à cette description ?\n"+desc,ans,null,"Ce réseau correspond à la description donnée dans le cours.",{pool:NETS6,n:4});}
+var LEVELS=["Besoins physiologiques","Besoin de sécurité","Besoin d'appartenance","Besoin d'estime","Réalisation de soi"];
+function LV(text,ans,exp){return S(text,ans,null,exp,{pool:LEVELS,n:4});}
+var LET7=["A","B","C","D","E","F","G"];
+var NUM4=["2","3","4","5"];
+
+/* ============ EXERCICES ============ */
+var MODS=[
+ {id:"m1",title:"Quel réseau social ?",intro:"Reconnaître les réseaux sociaux à partir de leurs caractéristiques.",
+  items:[
+   S("Un réseau social numérique est…","un service en ligne où l'on crée un profil, on se relie à d'autres utilisateurs et on échange avec eux",
+     ["un service en ligne où l'on crée un profil, on se relie à d'autres utilisateurs et on échange avec eux","un logiciel qui sert uniquement à envoyer des courriels","un site dont le seul but est de vendre des produits","un moteur de recherche qui classe les pages web"],
+     "C'est un service en ligne (site ou application) qui permet de créer un profil, de se relier à d'autres utilisateurs et d'échanger : publier, partager, commenter, « liker »."),
+   S("Sur Instagram, TikTok, YouTube ou X, je peux suivre un compte sans qu'il me suive. Ces relations sont…","à sens unique (on parle d'abonnés)",
+     ["à sens unique (on parle d'abonnés)","réciproques (on parle d'amis)","impossibles à créer","réservées aux membres d'une même famille"],
+     "Sur Instagram, TikTok, YouTube et X, les relations sont à sens unique. Elles sont réciproques (« amis ») sur Facebook, Snapchat et WhatsApp."),
+   NET("Messagerie chiffrée utilisée pour les groupes de famille, d'amis ou de classe.","WhatsApp"),
+   NET("Vidéos courtes verticales proposées par le fil « Pour toi ».","TikTok"),
+   NET("Messages éphémères, stories, carte des amis (Snap Map).","Snapchat"),
+   NET("Réseau professionnel : CV en ligne, offres d'emploi.","LinkedIn"),
+   NET("Plateforme de vidéos, souvent utilisée comme moteur de recherche (tutos).","YouTube"),
+   NET("Photos, stories, Reels, comptes d'influenceurs.","Instagram"),
+   S("Personne 1 : « J'ai 45 ans, je veux garder le contact avec mes cousins et vendre des objets d'occasion. » Quel réseau lui recommander ?","Facebook",
+     ["Facebook","Snapchat","LinkedIn","TikTok"],"Facebook : liens familiaux, groupes et Marketplace pour vendre."),
+   S("Personne 2 : « J'ai 16 ans, je veux discuter avec ma classe et partager des photos qui disparaissent. » Quel réseau lui recommander ?","Snapchat",
+     ["Snapchat","LinkedIn","Facebook","YouTube"],"Snapchat : messages éphémères, très utilisé par les moins de 24 ans (WhatsApp convient aussi pour le groupe de classe)."),
+   S("Personne 3 : « J'ai 23 ans, je cherche mon premier emploi. » Quel réseau lui recommander ?","LinkedIn",
+     ["LinkedIn","Snapchat","TikTok","WhatsApp"],"LinkedIn : réseau professionnel, avec des offres d'emploi.")
+  ]},
+ {id:"m2",title:"Chiffres et histoire",intro:"Les ordres de grandeur à retenir et quelques repères historiques. Ces chiffres évoluent vite : ce sont ceux du cours.",
+  items:[
+   S("Dans le monde, le nombre d'utilisateurs de réseaux sociaux est d'environ…","5,6 milliards",["56 millions","560 millions","5,6 milliards","56 milliards"],
+     "Environ 5,6 milliards, soit à peu près 2 personnes sur 3 (la population mondiale est d'environ 8,2 milliards).",{fixed:true}),
+   S("Classe ces réseaux du plus utilisé au moins utilisé dans le monde.","Facebook > YouTube > TikTok > Snapchat",
+     ["Facebook > YouTube > TikTok > Snapchat","YouTube > Facebook > TikTok > Snapchat","Facebook > TikTok > YouTube > Snapchat","Facebook > YouTube > Snapchat > TikTok"],
+     "Facebook (≈ 3 milliards) > YouTube (≈ 2,6) > TikTok (≈ 2) > Snapchat (≈ 0,9)."),
+   S("En France, environ 51 millions de comptes sont actifs. Cela représente environ…","3 habitants sur 4",["1 habitant sur 4","1 habitant sur 2","3 habitants sur 4","9 habitants sur 10"],
+     "51 millions de comptes actifs, soit environ 3 habitants sur 4.",{fixed:true}),
+   S("Sur quel réseau passe-t-on le plus de temps (environ 1 h 30 par jour pour ses utilisateurs) ?","TikTok",["TikTok","Facebook","LinkedIn","Snapchat"],
+     "TikTok : environ 1 h 30 par jour pour ses utilisateurs."),
+   S("D'après le document 1 du cours (utilisateurs actifs dans le monde), quel réseau est le plus utilisé ?","Facebook",["Facebook","YouTube","TikTok","WeChat"],
+     "Facebook arrive en tête avec environ 3 milliards d'utilisateurs."),
+   S("D'après le document 2 du cours (France, internautes de 16 à 64 ans, utilisation chaque mois), quel réseau arrive en tête ?","Facebook",["Facebook","WhatsApp","Instagram","TikTok"],
+     "Facebook : 70,2 %, devant WhatsApp (66,1 %) et Instagram (55,4 %)."),
+   S("Quel réseau est considéré comme le premier réseau social moderne (1997) ?","SixDegrees",["SixDegrees","MySpace","Facebook","YouTube"],
+     "SixDegrees (1997) : un profil et une liste d'amis. Facebook date de 2004."),
+   S("Lequel de ces réseaux ne fait pas partie du groupe Meta ?","YouTube",["Instagram","WhatsApp","YouTube","Messenger"],
+     "Meta (2021) regroupe Facebook, Instagram, WhatsApp, Messenger et Threads. YouTube a été racheté par Google en 2006.")
+  ]},
+ {id:"m3",title:"Les besoins : Maslow 2.0",intro:"À quel besoin de la pyramide de Maslow 2.0 répondent les réseaux sociaux ?",
+  items:[
+   LV("Posséder un appareil mobile, de la batterie et une connexion (Wi-Fi, 4G/5G) : à quel besoin cela correspond-il ?","Besoins physiologiques","Pour utiliser les réseaux sociaux, il faut un appareil, de la batterie et une connexion : ce sont les besoins du bas de la pyramide."),
+   S("La « nomophobie » est…","la peur d'être séparé de son téléphone",["la peur d'être séparé de son téléphone","la peur de perdre ses abonnés","la peur de la lumière des écrans","la peur de poster une vidéo"],
+     "Pour beaucoup, la batterie et le Wi-Fi sont presque devenus des besoins « vitaux » : c'est la nomophobie."),
+   LV("Mots de passe robustes, double authentification, paramètres de confidentialité : à quel besoin cela correspond-il ?","Besoin de sécurité","C'est le besoin de sécuriser ses informations personnelles et d'accéder à des informations fiables."),
+   LV("Les groupes de classe, d'amis ou de famille sur WhatsApp, Snapchat ou Discord répondent à quel besoin ?","Besoin d'appartenance","C'est le besoin d'être en communauté et de s'intégrer à un groupe."),
+   LV("Les likes, les abonnés et les commentaires jouent le rôle de « récompenses ». Quel besoin satisfont-ils ?","Besoin d'estime","C'est le besoin d'être reconnu et valorisé. Risque : dépendre du regard des autres."),
+   LV("Créer une chaîne, partager une passion ou un talent, contribuer à Wikipédia : quel besoin cela correspond-il ?","Réalisation de soi","C'est le besoin de se réaliser et de laisser une trace en créant quelque chose.")
+  ]},
+ {id:"m4",title:"Identité numérique et traces",intro:"Définitions, types de données et e-réputation.",
+  items:[
+   S("L'identité numérique, c'est…","l'ensemble des traces que nous laissons sur le Web et les réseaux sociaux",
+     ["l'ensemble des traces que nous laissons sur le Web et les réseaux sociaux","le nom inscrit sur la carte d'identité","le mot de passe d'un compte","uniquement les photos que l'on publie"],
+     "Ce sont les données déclarées volontairement, les actions en ligne et les traces laissées sans le savoir."),
+   S("L'e-réputation, c'est…","l'image que les autres ont de moi à travers mon activité et ce qui est publié à mon sujet",
+     ["l'image que les autres ont de moi à travers mon activité et ce qui est publié à mon sujet","le nombre de mots de passe que je possède","la vitesse de ma connexion Internet","la liste de mes applications installées"],
+     "L'e-réputation est l'image que les autres ont de moi sur Internet."),
+   TR("Ma date de naissance saisie à l'inscription","Déclarative","Je la donne volontairement : donnée déclarative."),
+   TR("Le nombre de secondes passées sur une vidéo","Comportementale","C'est ce que je fais, enregistré par la plateforme : donnée comportementale."),
+   TR("Ma photo de profil","Déclarative","Je la fournis volontairement : donnée déclarative."),
+   TR("Un ami m'identifie sur une photo de soirée","Interprétée","C'est quelqu'un d'autre qui produit l'information : donnée interprétée."),
+   TR("L'application déduit que j'aime le basket","Interprétée","La plateforme déduit mes centres d'intérêt : donnée interprétée."),
+   TR("L'heure à laquelle je me connecte chaque soir","Comportementale","Horaires de connexion : donnée comportementale."),
+   TR("Un commentaire que j'ai écrit sous une vidéo","Déclarative","Je l'ai écrit volontairement : donnée déclarative."),
+   TR("Les publicités de chaussures qu'on me propose après mes achats","Interprétée","La recommandation est déduite de mon historique d'achat : donnée interprétée."),
+   TR("Les vidéos que j'ai likées","Comportementale","Mes actions sont enregistrées : donnée comportementale."),
+   M("Quels comportements permettent de contrôler son e-réputation ?",
+     ["Configurer les paramètres de confidentialité de son compte","Réfléchir avant de publier une photo de soi ou des autres","Taper régulièrement son nom dans un moteur de recherche","Supprimer ses anciens comptes inutilisés"],
+     ["Configurer les paramètres de confidentialité de son compte","Accepter toutes les demandes d'amis pour avoir plus d'abonnés","Réfléchir avant de publier une photo de soi ou des autres","Publier sa localisation en direct","Taper régulièrement son nom dans un moteur de recherche","Utiliser le même mot de passe partout","Supprimer ses anciens comptes inutilisés","Insulter quelqu'un avec un pseudo, puisque personne ne saura que c'est moi"],
+     "Les quatre bonnes réponses : paramètres de confidentialité, réfléchir avant de publier, taper son nom dans un moteur de recherche, supprimer ses anciens comptes."),
+   S("Pourquoi insulter quelqu'un derrière un pseudo est-il une mauvaise idée ?","Un pseudo ne rend pas anonyme : l'auteur peut être identifié et poursuivi",
+     ["Un pseudo ne rend pas anonyme : l'auteur peut être identifié et poursuivi","Parce que les pseudos sont interdits sur les réseaux sociaux","Parce que les insultes sur Internet ne sont pas des infractions","Parce que le pseudo affiche toujours le vrai nom"],
+     "La plateforme connaît l'adresse IP, le téléphone, l'adresse mail. Sur demande de la justice, l'auteur peut être identifié et poursuivi. Les insultes restent des infractions sur Internet comme ailleurs."),
+   S("Le droit à l'oubli (règlement européen RGPD) permet de…","demander la suppression d'un compte ou d'informations personnelles",
+     ["demander la suppression d'un compte ou d'informations personnelles","connaître le mot de passe d'un autre utilisateur","effacer les publications des autres sans leur accord","oublier définitivement ses identifiants"],
+     "Le droit à l'oubli permet de demander la suppression d'un compte ou d'informations personnelles.")
+  ]},
+ {id:"m5",title:"Paramétrer et protéger son compte",intro:"Léa, 15 ans, a un compte Instagram public avec 1 200 abonnés, dont beaucoup qu'elle ne connaît pas. Sa biographie indique : « Léa – Lycée Victor-Hugo – 2nde 4 ». Ce soir, elle publie une story depuis chez elle, avec la localisation activée, et écrit : « Seule à la maison tout le week-end ! ». Son mot de passe est « lea2010 ».",
+  items:[
+   M("Quelles sont les imprudences de Léa ?",
+     ["Son compte est public","Elle accepte des inconnus comme abonnés","Sa bio donne son lycée et sa classe","Sa story est géolocalisée depuis chez elle","Elle annonce qu'elle est seule tout le week-end","Son mot de passe est trop simple"],
+     ["Son compte est public","Elle accepte des inconnus comme abonnés","Sa bio donne son lycée et sa classe","Sa story est géolocalisée depuis chez elle","Elle annonce qu'elle est seule tout le week-end","Son mot de passe est trop simple","Elle a un compte Instagram","Elle a 15 ans"],
+     "Six imprudences : compte public, inconnus acceptés, lycée et classe dans la bio, story géolocalisée, annonce qu'elle est seule, mot de passe trop simple (prénom + année de naissance)."),
+   M("Quels réglages ou gestes protégeraient le compte de Léa ?",
+     ["Passer le compte en privé et retirer les abonnés inconnus","Retirer le lycée et la classe de la bio","Désactiver la localisation","Limiter la story à ses « amis proches »","Choisir un mot de passe long et unique et activer la double authentification"],
+     ["Passer le compte en privé et retirer les abonnés inconnus","Retirer le lycée et la classe de la bio","Désactiver la localisation","Limiter la story à ses « amis proches »","Choisir un mot de passe long et unique et activer la double authentification","Accepter toutes les demandes pour avoir plus d'abonnés","Garder « lea2010 » pour ne pas l'oublier","Annoncer en story quand elle est seule chez elle"],
+     "Compte privé, bio sans lycée ni classe, localisation désactivée, story limitée aux amis proches, mot de passe long et unique avec double authentification."),
+   S("Quelle règle faut-il suivre pour ses mots de passe ?","Robustes, différents pour chaque compte, jamais partagés",
+     ["Robustes, différents pour chaque compte, jamais partagés","Le même partout, pour ne pas l'oublier","Le prénom suivi de l'année de naissance","Courts et faciles à deviner, pour les retenir"],
+     "Il faut des mots de passe robustes et différents pour chaque compte, activer la double authentification et ne jamais les partager."),
+   S("La double authentification consiste à…","demander, en plus du mot de passe, un second élément (par exemple un code reçu par SMS)",
+     ["demander, en plus du mot de passe, un second élément (par exemple un code reçu par SMS)","utiliser deux mots de passe identiques","posséder deux comptes sur le même réseau","se connecter deux fois par jour"],
+     "Exemple : un code reçu par SMS en plus du mot de passe."),
+   S("Que risque-t-on avec le réglage « amis d'amis » ?","Une publication peut être vue par des milliers d'inconnus",
+     ["Une publication peut être vue par des milliers d'inconnus","Seuls mes meilleurs amis voient mes publications","Mes publications sont supprimées au bout de 24 h","Rien, c'est le réglage le plus sûr"],
+     "Les amis de mes amis peuvent être très nombreux : une publication peut alors être vue par des milliers d'inconnus."),
+   S("Quelle fonction permet de masquer sa position sur la Snap Map ?","le « mode fantôme »",
+     ["le « mode fantôme »","les « flammes »","les lentilles (filtres)","les stories"],
+     "Désactiver la géolocalisation (par exemple le « mode fantôme » de la Snap Map)."),
+   S("Avant de publier la photo d'une autre personne, que faut-il faire ?","Obtenir son accord (droit à l'image)",
+     ["Obtenir son accord (droit à l'image)","Rien : une photo de groupe est toujours libre","La publier, puis la supprimer si la personne proteste","La flouter seulement si elle est fâchée"],
+     "Il faut respecter le droit à l'image : ne pas publier de photo d'une personne sans son accord.")
+  ]},
+ {id:"m6",title:"Vocabulaire des graphes",intro:"Sommets, arêtes, degré, distance, excentricité, diamètre, rayon, centre.",
+  items:[
+   S("Dans le graphe d'un réseau social, un sommet représente…","une personne inscrite sur le réseau",["une personne inscrite sur le réseau","une relation d'amitié","une publication","un message privé"],"Les sommets (ou nœuds) sont les personnes inscrites."),
+   S("Dans le graphe d'un réseau social, une arête représente…","une relation d'amitié (ou d'abonnement) entre deux personnes",["une relation d'amitié (ou d'abonnement) entre deux personnes","une personne inscrite","un réseau social","un like"],"Les arêtes (ou liens) sont les relations entre les personnes."),
+   S("Deux sommets sont adjacents lorsque…","ils sont reliés par une arête",["ils sont reliés par une arête","ils ont le même degré","ils sont à la distance 2","ils sont les deux extrémités du diamètre"],"Deux sommets adjacents correspondent à deux personnes amies."),
+   S("Le degré d'un sommet est…","le nombre d'arêtes qui partent de ce sommet (le nombre d'amis directs)",["le nombre d'arêtes qui partent de ce sommet (le nombre d'amis directs)","le nombre de sommets du graphe","la plus grande distance avec les autres sommets","la longueur de la plus courte chaîne"],"Le degré compte les amis directs de la personne."),
+   S("Une chaîne est…","une suite de sommets reliés deux à deux par des arêtes",["une suite de sommets reliés deux à deux par des arêtes","un sommet relié à tous les autres","la plus grande distance du graphe","un graphe sans arête"],"Exemple : A – C – E – G."),
+   S("La longueur d'une chaîne est…","le nombre d'arêtes qui la composent",["le nombre d'arêtes qui la composent","le nombre de sommets qu'elle contient","le degré du premier sommet","la somme des degrés"],"A – C – E – G a 4 sommets et 3 arêtes : sa longueur est 3."),
+   S("La distance entre deux sommets est…","la longueur de la plus courte chaîne qui les relie",["la longueur de la plus courte chaîne qui les relie","la longueur de la plus longue chaîne qui les relie","le nombre d'amis qu'ils ont en commun","le nombre de sommets du graphe"],"Il peut y avoir plusieurs chaînes : on prend la plus courte."),
+   S("L'excentricité d'un sommet est…","la plus grande distance entre ce sommet et les autres sommets",["la plus grande distance entre ce sommet et les autres sommets","la plus petite distance entre ce sommet et les autres","son nombre d'amis","le nombre d'arêtes du graphe"],"On cherche l'autre sommet le plus éloigné."),
+   S("Le diamètre d'un graphe est…","la plus grande excentricité",["la plus grande excentricité","la plus petite excentricité","le nombre de sommets","le plus grand degré"],"C'est aussi la plus grande distance entre deux sommets du graphe."),
+   S("Le rayon d'un graphe est…","la plus petite excentricité",["la plus petite excentricité","la plus grande excentricité","la moitié du nombre de sommets","le plus petit degré"],"Le rayon est la plus petite excentricité."),
+   S("Un centre du graphe est…","un sommet dont l'excentricité est égale au rayon",["un sommet dont l'excentricité est égale au rayon","le sommet qui a le plus d'amis","un sommet dont l'excentricité est égale au diamètre","le sommet le plus à gauche du dessin"],"Il peut y avoir plusieurs centres."),
+   S("Pour un réseau d'abonnés (Instagram, TikTok), les liens ne sont pas réciproques. On dessine alors…","des flèches (graphe orienté)",["des flèches (graphe orienté)","des arêtes doubles","un cercle autour du graphe","aucun lien"],"On parle de graphe orienté. Dans ce chapitre, on étudie des graphes non orientés (relations d'amitié).")
+  ]},
+ {id:"m7",title:"Lire un graphe",intro:"Amis d'un sommet, degré, chaînes, distance. Observe bien le dessin.",
+  items:[
+   N("Exemple du cours. Lis le graphe : quel est le degré de C et celui de G ?",[["Degré de C",3],["Degré de G",2]],"C est relié à A, D et E (3 amis). G est relié à E et F (2 amis).",{g:"g1"}),
+   S("Laquelle de ces suites est une chaîne de longueur 3 entre A et G ?","A – C – E – G",["A – C – E – G","A – B – D – F – G","A – C – D – F – G","A – B – D – C – E – G"],"Les autres chaînes ont pour longueur 4, 4 et 5.",{g:"g1"}),
+   S("Quelle est la distance entre A et G ?","3",NUM4,"C'est la longueur de la plus courte chaîne : A – C – E – G.",{g:"g1",fixed:true}),
+   S("Dans un groupe de sept élèves : Anna est amie avec Bilal et Chloé. Bilal est aussi ami avec Chloé et Dylan. Dylan est ami avec Emma et Farid. Emma et Farid sont amis. Farid est ami avec Gabin.\nQuel graphe représente ce réseau ?","Graphe 2",
+     [{label:"Graphe 1",g:"g3",edges:"AB AC BD DE DF EF FG"},{label:"Graphe 2",g:"g3",edges:"AB AC BC BD DE DF EF FG"},{label:"Graphe 3",g:"g3",edges:"AB AC BC BD DE DF EF EG"}],
+     "Il faut vérifier chaque relation : le graphe 1 oublie l'amitié Bilal–Chloé, le graphe 3 relie Gabin à Emma au lieu de Farid.",{fixed:true,graphOpts:true}),
+   N("Donne le degré de chaque élève (A = Anna, B = Bilal, C = Chloé, D = Dylan, E = Emma, F = Farid, G = Gabin).",[["A",2],["B",3],["C",2],["D",3],["E",2],["F",3],["G",1]],"A : 2 ; B : 3 ; C : 2 ; D : 3 ; E : 2 ; F : 3 ; G : 1.",{g:"g3"}),
+   M("Qui a le plus d'amis ?",["Bilal","Dylan","Farid"],["Anna","Bilal","Chloé","Dylan","Emma","Farid","Gabin"],"Bilal, Dylan et Farid ont le plus d'amis (3 chacun).",{g:"g3"}),
+   S("Quelle est la distance entre Anna (A) et Gabin (G) ?","4",NUM4,"Distance 4 : chaîne A – B – D – F – G (3 intermédiaires : Bilal, Dylan, Farid).",{g:"g3",fixed:true}),
+   S("Quelle est une chaîne de longueur minimale entre A et G ?","A – B – D – F – G",["A – B – D – F – G","A – C – B – D – F – G","A – B – D – E – F – G","A – C – D – F – G"],
+     "A – B – D – F – G est la plus courte (longueur 4). Les deux suivantes sont valides mais plus longues (5). La dernière n'est pas une chaîne : C et D ne sont pas reliés.",{g:"g3"}),
+   M("Anna publie une photo visible par ses « amis d'amis ». Qui peut la voir ?",["Bilal","Chloé","Dylan"],["Bilal","Chloé","Dylan","Emma","Farid","Gabin"],
+     "Ses amis (Bilal, Chloé) et les amis de ses amis : Dylan, ami de Bilal.",{g:"g3"}),
+   S("Gabin peut-il voir la photo d'Anna ?","Non : il est à distance 4 d'Anna (sauf partage ou capture d'écran)",
+     ["Non : il est à distance 4 d'Anna (sauf partage ou capture d'écran)","Oui : il est dans le même groupe de sept élèves","Oui : il est ami de Farid, qui est ami d'un ami d'Anna","Oui : tout le monde voit les publications « amis d'amis »"],
+     "Gabin est à distance 4 : il ne la voit pas… sauf si quelqu'un la partage ou fait une capture d'écran !",{g:"g3"})
+  ]},
+ {id:"m8",title:"Distances, excentricité, centre",intro:"Compléter un tableau des distances, calculer les excentricités, trouver le diamètre, le rayon et les centres.",
+  items:[
+   N("Exemple du cours. Donne l'excentricité de chaque sommet.",[["A",3],["B",3],["C",2],["D",2],["E",3]],"Pour A : A–B = 1, A–C = 1, A–D = 2, A–E = 3, donc 3. Pour C : la plus grande distance est C–E = 2.",{g:"g2"}),
+   N("Sur ce même graphe, donne le diamètre et le rayon.",[["Diamètre",3],["Rayon",2]],"Diamètre = plus grande excentricité = 3. Rayon = plus petite excentricité = 2.",{g:"g2"}),
+   M("Quel(s) sommet(s) est (sont) le(s) centre(s) de ce graphe ?",["C","D"],["A","B","C","D","E"],"Les centres sont les sommets dont l'excentricité est égale au rayon (2) : C et D.",{g:"g2"}),
+   S("Pourquoi C et D sont-ils les mieux placés pour faire circuler une information ?","Leur excentricité est la plus petite : l'information atteint tout le groupe en au plus 2 étapes",
+     ["Leur excentricité est la plus petite : l'information atteint tout le groupe en au plus 2 étapes","Ce sont les deux sommets qui ont le plus d'amis","Ils sont les plus éloignés des autres sommets","Leur excentricité est la plus grande"],
+     "Attention : le mieux placé n'est pas forcément la personne qui a le plus d'amis (ici, D n'a que 2 amis).",{g:"g2"}),
+   N("Calcule l'excentricité de chaque élève.",[["A",4],["B",3],["C",4],["D",2],["E",3],["F",3],["G",4]],"Excentricités : A 4, B 3, C 4, D 2, E 3, F 3, G 4.",{g:"g3"}),
+   M("Quel est le centre de ce graphe ?",["D"],LET7,"Le rayon vaut 2 et le centre est D (Dylan) : il peut joindre n'importe qui avec au plus un intermédiaire.",{g:"g3"}),
+   M("Quels sont les amis de B ?",["A","C","D"],["A","C","D","E","F","G"],"A, C et D : B a pour degré 3.",{g:"g4"}),
+   S("Laquelle de ces suites est une chaîne qui relie A à F ?","A – B – D – F",["A – B – D – F","A – C – D – F","A – B – E – F","A – D – F"],
+     "Pour être une chaîne, chaque sommet doit être relié au suivant. C et D, B et E, A et D ne sont pas reliés.",{g:"g4"}),
+   S("Quelle est la distance entre A et F ?","3",NUM4,"A – B – D – F est de longueur 3. Les chaînes A – C – E – D – F et A – C – E – G – F ont une longueur de 4.",{g:"g4",fixed:true}),
+   N("Compléter la ligne de A du tableau des distances.",[["A à B",1],["A à C",1],["A à D",2],["A à E",2],["A à F",3],["A à G",3]],"Les distances depuis A sont 1, 1, 2, 2, 3, 3 : l'excentricité de A est 3.",{g:"g4"}),
+   N("Compléter la ligne de D du tableau des distances.",[["D à A",2],["D à B",1],["D à C",2],["D à E",1],["D à F",1],["D à G",2]],"Les distances depuis D sont 2, 1, 2, 1, 1, 2 : l'excentricité de D est 2.",{g:"g4"}),
+   N("Donne l'excentricité de chaque sommet.",[["A",3],["B",3],["C",3],["D",2],["E",2],["F",3],["G",3]],"Excentricités : A 3, B 3, C 3, D 2, E 2, F 3, G 3.",{g:"g4"}),
+   N("Donne le diamètre et le rayon du graphe.",[["Diamètre",3],["Rayon",2]],"Diamètre = 3 (plus grande excentricité) ; rayon = 2 (plus petite).",{g:"g4"}),
+   M("Quels sont les centres du graphe ?",["D","E"],LET7,"Les sommets d'excentricité 2 (le rayon) sont D et E.",{g:"g4"})
+  ]},
+ {id:"m9",title:"Le plus populaire est-il le mieux placé ?",intro:"Choisir le sommet le mieux placé pour diffuser une information, et justifier.",
+  items:[
+   S("Quel sommet a le plus grand degré ?","D",["A","D","E","F"],"D est relié à A, B, C et E : degré 4.",{g:"g5",fixed:true}),
+   N("Donne l'excentricité de D et celle de E.",[["Excentricité de D",3],["Excentricité de E",2]],"D : la plus grande distance est D–H = 3. E : tous les sommets sont à 1 ou 2.",{g:"g5"}),
+   N("Les excentricités des autres sommets valent 3 ou 4. Donne le rayon et le diamètre du graphe.",[["Rayon",2],["Diamètre",4]],"Le rayon vaut 2 (excentricité de E). Le diamètre vaut 4 (par exemple entre A et H).",{g:"g5"}),
+   S("Quel est le centre de ce graphe ?","E",["A","D","E","F"],"E est le seul sommet d'excentricité 2, égale au rayon.",{g:"g5",fixed:true}),
+   S("Une marque veut confier un message à une seule personne pour qu'il atteigne tout le groupe le plus vite possible. Qui choisir ?","E",["A","D","E","H"],"E, car c'est le centre du graphe.",{g:"g5",fixed:true}),
+   S("Pourquoi ce choix ?","E est le centre : le message atteint tout le monde en au plus 2 étapes, alors que D, qui a plus d'amis, a besoin de 3 étapes pour atteindre H",
+     ["E est le centre : le message atteint tout le monde en au plus 2 étapes, alors que D, qui a plus d'amis, a besoin de 3 étapes pour atteindre H","Parce que E a le plus d'amis","Parce que E est le sommet le plus éloigné des autres","Parce que la personne la plus populaire diffuse toujours le plus vite"],
+     "Avoir le plus d'amis ne veut pas dire être le mieux placé.",{g:"g5"}),
+   S("D et E se brouillent et suppriment leur lien. Que se passe-t-il ?","Le groupe est coupé en deux : {A, B, C, D} et {E, F, G, H} ne peuvent plus communiquer",
+     ["Le groupe est coupé en deux : {A, B, C, D} et {E, F, G, H} ne peuvent plus communiquer","Rien ne change : toutes les distances restent les mêmes","Seul D est isolé du reste du groupe","E devient le centre de tout le graphe"],
+     "L'arête D–E était le seul pont entre les deux communautés.",{g:"g5"})
+  ]},
+ {id:"m10",title:"Vrai ou faux ?",intro:"Décide si l'affirmation est exacte. Sers-toi de la leçon.",
+  items:[
+   TF("Sur Instagram, si je suis un compte, il me suit forcément.","Faux","Les relations sont à sens unique (abonnés)."),
+   TF("Le degré d'un sommet est le nombre d'amis directs de la personne.","Vrai","C'est le nombre d'arêtes qui partent du sommet."),
+   TF("La distance entre deux sommets est la longueur de la plus longue chaîne qui les relie.","Faux","C'est la longueur de la plus courte chaîne."),
+   TF("Le diamètre d'un graphe est la plus grande excentricité.","Vrai","C'est aussi la plus grande distance entre deux sommets."),
+   TF("Le rayon d'un graphe est sa plus grande excentricité.","Faux","Le rayon est la plus petite excentricité."),
+   TF("Un graphe peut avoir plusieurs centres.","Vrai","Par exemple C et D dans l'exemple du cours."),
+   TF("La personne qui a le plus d'amis est toujours le centre du graphe.","Faux","Avoir le plus d'amis ne veut pas dire être le mieux placé."),
+   TF("Un pseudo garantit l'anonymat total sur Internet.","Faux","L'auteur peut être identifié sur demande de la justice."),
+   TF("Les clics, les likes et le temps passé sur une vidéo sont des données comportementales.","Vrai","Ce que je fais, enregistré par la plateforme."),
+   TF("Ma photo de profil est une donnée interprétée.","Faux","Je la donne volontairement : c'est une donnée déclarative."),
+   TF("En France, environ 3 habitants sur 4 ont un compte actif sur un réseau social.","Vrai","Environ 51 millions de comptes actifs."),
+   TF("Facebook, créé en 1997, est le premier réseau social moderne.","Faux","Le premier est SixDegrees (1997). Facebook date de 2004."),
+   TF("Le droit à l'oubli permet de demander la suppression d'un compte ou d'informations personnelles.","Vrai","Il s'appuie sur le règlement européen RGPD."),
+   TF("Avec le réglage « amis d'amis », seuls mes amis proches voient mes publications.","Faux","Une publication peut être vue par des milliers d'inconnus.")
+  ]}
+];
+MODS.forEach(function(m){m.items.forEach(function(it,i){it.id=m.id+"-"+(i+1);});});
+
+/* ============ CAPACITÉS (document « Capacités attendues », points 1 à 8) ============ */
+var CAPS=[
+ ["1","Définir un réseau social et citer les plus utilisés avec un ordre de grandeur",["m1","m2"]],
+ ["2","Définir l'identité numérique et classer une trace en donnée déclarative, comportementale ou interprétée",["m4"]],
+ ["3","Définir l'e-réputation et citer des paramètres de confidentialité d'un compte",["m4","m5"]],
+ ["4","Connaître le vocabulaire des graphes : degré, distance, excentricité, diamètre, rayon, centre",["m6"]],
+ ["5","Lire un graphe : amis d'un sommet, degré, chaîne de longueur minimale",["m7"]],
+ ["6","Compléter un tableau des distances et calculer les excentricités",["m8"]],
+ ["7","Déterminer le diamètre, le rayon et le(s) centre(s) d'un graphe",["m8"]],
+ ["8","Choisir le sommet le mieux placé pour diffuser une information, et justifier",["m9"]]
+];
+
+/* ============ MÉMOIRE ============ */
+var STORE_KEY="revisions-"+CONFIG.siteId;
+var state={items:{},best:{}};
+var storageOK=true;
+function load(){
+  try{
+    localStorage.setItem("__t","1");localStorage.removeItem("__t");
+    var raw=localStorage.getItem(STORE_KEY);
+    if(raw){var o=JSON.parse(raw);if(o&&o.items)state.items=o.items;if(o&&o.best)state.best=o.best;}
+  }catch(e){storageOK=false;}
+}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){storageOK=false;}}
+
+/* ============ OUTILS ============ */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function modById(id){for(var i=0;i<MODS.length;i++){if(MODS[i].id===id)return MODS[i];}return null;}
+function entriesOf(m){return m.items.map(function(it){return {mod:m,item:it};});}
+function allEntries(){var o=[];MODS.forEach(function(m){o=o.concat(entriesOf(m));});return o;}
+function status(it){var r=state.items[it.id];if(!r)return"new";return r.last?"ok":"ko";}
+function filt(es,st){return es.filter(function(e){return status(e.item)===st;});}
+function pct(a,b){return b?Math.round(100*a/b):0;}
+function lab(o){return typeof o==="string"?o:o.label;}
+function plural(n,w){return n+" "+w+(n>1?"s":"");}
+function buildOpts(it){
+  if(it.t==="nums")return null;
+  if(it.pool){var others=shuffle(it.pool.filter(function(p){return it.ans.indexOf(p)<0;}));return shuffle(it.ans.concat(others.slice(0,(it.n||4)-it.ans.length)));}
+  if(it.fixed)return it.opts.slice();
+  return shuffle(it.opts);
+}
+
+/* ============ NAVIGATION ============ */
+var view={name:"home",arg:null},session=null,appEl,navEl;
+function setView(n,a){view={name:n,arg:a||null};render();try{window.scrollTo(0,0);}catch(e){}}
+function renderNav(){
+  var it=[["home","Accueil"],["lecon","Leçon"],["save","Ma progression"]];
+  navEl.innerHTML=it.map(function(x){return '<button class="'+(view.name===x[0]?"on":"")+'" onclick="App.go(\''+x[0]+'\')">'+x[1]+'</button>';}).join("");
+}
+function render(){
+  renderNav();
+  var v=view.name;
+  if(v==="home")renderHome();
+  else if(v==="lecon")renderLecon(view.arg||"1");
+  else if(v==="save")renderSave("");
+  else if(v==="menu")renderMenu(view.arg);
+  else if(v==="question")renderQuestion();
+  else if(v==="end")renderEnd();
+}
+function warnBox(){return storageOK?"":'<div class="warn">⚠️ Ton navigateur bloque l\'enregistrement : ta progression ne sera pas conservée. Essaie un autre navigateur ou désactive la navigation privée.</div>';}
+
+/* ============ ACCUEIL ============ */
+function renderHome(){
+  var all=allEntries(),ok=filt(all,"ok").length,ko=filt(all,"ko").length,nw=filt(all,"new").length;
+  var h='<h2>Bienvenue !</h2>'+warnBox();
+  h+='<div class="card"><h3>Ta progression</h3><div class="bar"><span style="width:'+pct(ok,all.length)+'%"></span></div>';
+  h+='<p class="muted">'+ok+' réussie'+(ok>1?'s':'')+' sur '+all.length+' · '+ko+' à retravailler · '+nw+' pas encore vue'+(nw>1?'s':'')+'</p>';
+  h+='<button class="btn warm" onclick="App.review()"'+(ko?'':' disabled')+'>Revoir mes erreurs ('+ko+')</button>';
+  h+='<button class="btn alt" onclick="App.go(\'save\')">Sauvegarder ma progression</button></div>';
+  h+='<h2>La leçon</h2><div class="card"><p class="muted">Trois parties : les caractéristiques des réseaux sociaux, les utilisateurs, et les graphes.</p><button class="btn" onclick="App.go(\'lecon\')">Ouvrir la leçon</button></div>';
+  h+='<h2>Ce que tu dois savoir faire</h2><div class="card">';
+  CAPS.forEach(function(c){h+='<div class="caprow"><span><b>'+c[0]+'.</b> '+esc(c[1])+'</span><button onclick="App.menu(\''+c[2][0]+'\')">S\'entraîner</button></div>';});
+  h+='</div><h2>Exercices</h2><div class="grid">';
+  MODS.forEach(function(m,i){
+    var es=entriesOf(m),mo=filt(es,"ok").length,best=state.best[m.id];
+    h+='<div class="card"><h3>'+(i+1)+'. '+esc(m.title)+'</h3><div class="bar"><span style="width:'+pct(mo,es.length)+'%"></span></div>';
+    h+='<p class="muted">'+mo+' / '+es.length+' réussies'+(best!==undefined?' · meilleur score : '+best+' %':'')+'</p>';
+    h+='<button class="btn" onclick="App.menu(\''+m.id+'\')">Commencer</button></div>';
+  });
+  appEl.innerHTML=h+'</div>';
+}
+
+/* ============ LEÇON ============ */
+function bars(rows,max,unitFn){
+  return rows.map(function(r){return '<div class="brow"><span>'+esc(r[0])+'</span><div class="bbar"><i style="width:'+Math.round(100*r[1]/max)+'%"></i></div><b>'+unitFn(r[1])+'</b></div>';}).join("");
+}
+function fr(n){return String(n).replace(".",",");}
+function lessonI(){
+  var h='<h4>1. Qu\'est-ce qu\'un réseau social ?</h4>';
+  h+='<div class="def"><b>Définition.</b> Un réseau social (numérique) est un service en ligne, site ou application, qui permet à ses utilisateurs de créer un profil, de se relier à d\'autres utilisateurs (amis, abonnés) et d\'échanger avec eux : publier, partager, commenter et « liker » des contenus (textes, photos, vidéos).</div>';
+  h+='<p class="small">Au sens large, un réseau social est un ensemble d\'individus reliés entre eux par des relations (famille, amis, collègues, mêmes centres d\'intérêt). Les réseaux sociaux numériques en sont la version en ligne.</p>';
+  h+='<p>Deux grands types de relations :</p><ul class="clean"><li><b>Relations réciproques (« amis »)</b> : si A est ami avec B, alors B est ami avec A (Facebook, Snapchat, WhatsApp).</li><li><b>Relations à sens unique (« abonnés »)</b> : je peux suivre un compte sans qu\'il me suive (Instagram, TikTok, YouTube, X).</li></ul>';
+  h+='<h4>Historique</h4><div class="tablewrap"><table><tr><th>Année</th><th>Réseau</th><th>À retenir</th></tr>';
+  [["1997","SixDegrees","Considéré comme le premier réseau social moderne (profil + liste d'amis)."],["2003","LinkedIn, MySpace","Réseau professionnel ; partage de musique et de profils."],["2004","Facebook","Créé par Mark Zuckerberg pour les étudiants de Harvard, ouvert à tous en 2006."],["2005","YouTube","Partage de vidéos, racheté par Google en 2006."],["2006","Twitter (X depuis 2023)","Messages courts publics."],["2009 – 2010","WhatsApp, Instagram","Messagerie ; partage de photos. Tous deux rachetés par Facebook."],["2011","Snapchat","Messages éphémères qui disparaissent après lecture."],["2016 – 2018","TikTok","Vidéos courtes ; succès mondial après la fusion avec Musical.ly (2018)."],["2021","Meta","Facebook devient le groupe Meta (Facebook, Instagram, WhatsApp, Messenger, Threads)."]].forEach(function(r){h+='<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td><td>'+r[2]+'</td></tr>';});
+  h+='</table></div>';
+  h+='<h4>2. Les plus connus et leur poids dans le monde</h4><div class="card"><p class="small"><b>Document 1</b> – Dans le monde, utilisateurs actifs (en milliards, valeurs arrondies, janvier 2026)</p>';
+  h+=bars([["Facebook",3.1],["Instagram",3.0],["WhatsApp",3.0],["YouTube",2.6],["TikTok",2.0],["WeChat",1.4],["Messenger",0.94]],3.1,function(v){return "≈ "+fr(v)+" Md";});
+  h+='</div><div class="card"><p class="small"><b>Document 2</b> – En France : part des internautes de 16 à 64 ans qui utilisent chaque plateforme chaque mois (janvier 2026)</p>';
+  h+=bars([["Facebook",70.2],["WhatsApp",66.1],["Instagram",55.4],["Messenger",51.3],["YouTube",45.5],["TikTok",38.3],["Snapchat",37.8],["Pinterest",27.9],["LinkedIn",23.0]],70.2,function(v){return fr(v.toFixed(1))+" %";});
+  h+='<p class="muted small">Source : We Are Social / Meltwater.</p></div>';
+  h+='<div class="def"><b>Ordres de grandeur à retenir</b><ul class="clean"><li>Dans le monde : environ <b>5,6 milliards</b> d\'utilisateurs, soit environ <b>2 personnes sur 3</b>.</li><li>Le réseau le plus utilisé au monde : <b>Facebook</b>, environ 3 milliards d\'utilisateurs.</li><li>En France : environ <b>51 millions</b> de comptes actifs, soit environ <b>3 habitants sur 4</b>.</li><li>Le réseau sur lequel on passe le plus de temps : <b>TikTok</b> (environ 1 h 30 par jour).</li></ul><span class="muted small">Ces chiffres évoluent vite.</span></div>';
+  h+='<h4>3. Fonctionnalités et principes</h4><div class="tablewrap"><table><tr><th>Réseau</th><th>Utilisateurs</th><th>Principe</th><th>Fonctionnalités</th></tr>';
+  [["Facebook","≈ 3 Md","Garder le lien avec ses amis, sa famille, des groupes.","Fil d'actualité, publications, groupes, pages, événements, Marketplace, Messenger."],["YouTube","≈ 2,6 Md","Partager et regarder des vidéos ; 2e moteur de recherche au monde.","Chaînes, abonnements, commentaires, Shorts, directs, recommandations."],["Instagram","≈ 3 Md","Partager des photos et des vidéos courtes.","Stories (24 h), Reels, filtres, messages privés, comptes d'influenceurs."],["WhatsApp","≈ 3 Md","Messagerie instantanée chiffrée de bout en bout.","Messages, appels vidéo, groupes, statuts, chaînes."],["Snapchat","≈ 0,9 Md","Communiquer par messages éphémères (snaps).","Snaps qui s'effacent, stories, filtres et lentilles, Snap Map, « flammes »."],["TikTok","≈ 2 Md","Vidéos courtes verticales proposées par un algorithme de recommandation.","Fil « Pour toi », sons, duos, filtres, directs."]].forEach(function(r){h+='<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';});
+  h+='</table></div><button class="btn" onclick="App.menu(\'m1\')">Exercice : quel réseau ?</button><button class="btn alt" onclick="App.menu(\'m2\')">Exercice : chiffres et histoire</button>';
+  return h;
+}
+function lessonII(){
+  var h='<h4>1. La pyramide de Maslow 2.0</h4><p class="small">Le psychologue Abraham Maslow (1943) a classé les besoins humains en cinq niveaux, du plus vital (en bas) au plus « élevé » (en haut). Adaptée au numérique, c\'est la pyramide de Maslow 2.0.</p><div class="pyr">';
+  [["Réalisation de soi","Créer, partager un talent : YouTube, TikTok, Wikipédia, LinkedIn.","46%"],["Estime","Être reconnu : likes, abonnés, commentaires (Instagram, TikTok).","62%"],["Appartenance","Faire partie d'un groupe : WhatsApp, Snapchat, Discord, Facebook.","78%"],["Sécurité","Mots de passe robustes, double authentification, confidentialité.","90%"],["Besoins physiologiques","Appareil, batterie, connexion (Wi-Fi, 4G/5G). Nomophobie : peur d'être séparé de son téléphone.","100%"]].forEach(function(r){h+='<div style="width:'+r[2]+'"><b>'+r[0]+'</b><br>'+r[1]+'</div>';});
+  h+='</div><p class="small">Les principaux besoins derrière les réseaux sociaux : surtout l\'<b>appartenance</b> (rester en contact) et l\'<b>estime</b> (être vu, reconnu, « liké »). Les plateformes le savent : notifications, likes, « flammes » ou compteurs d\'abonnés sont conçus pour satisfaire ces besoins… et nous garder connectés le plus longtemps possible.</p>';
+  h+='<h4>2. L\'identité numérique</h4><p>L\'identité d\'une personne sur un service en ligne est définie par son <b>identifiant</b> (pseudo, adresse mail…). Pour vérifier que la personne qui l\'utilise est bien celle qui l\'a créée, une <b>authentification</b> est demandée : mot de passe, code secret, empreinte, code reçu par SMS (double authentification). Enregistrer ses mots de passe dans le navigateur est pratique mais rend l\'authentification plus vulnérable si quelqu\'un accède à l\'appareil.</p>';
+  h+='<div class="def"><b>Identité numérique</b> : l\'ensemble des traces que nous laissons sur le Web et les réseaux sociaux (données déclarées volontairement, actions en ligne, traces laissées sans le savoir : géolocalisation, achats, cookies, publications des autres à notre sujet).<br><b>E-réputation</b> : l\'image que les autres ont de moi à travers mon activité et ce qui est publié à mon sujet sur Internet.</div>';
+  h+='<div class="tablewrap"><table><tr><th>Type de données</th><th>Définition</th><th>Exemples</th></tr>';
+  h+='<tr><td><b>Déclaratives</b></td><td>Ce que je donne volontairement.</td><td>Nom, date de naissance, photo de profil, publications, commentaires, participation à des événements.</td></tr>';
+  h+='<tr><td><b>Comportementales</b></td><td>Ce que je fais, enregistré par la plateforme.</td><td>Clics, likes, temps passé sur une vidéo, achats, historique de navigation, horaires de connexion.</td></tr>';
+  h+='<tr><td><b>Interprétées (ou déduites)</b></td><td>Ce que la plateforme ou les autres déduisent de moi.</td><td>Identification sur une photo par un ami, centres d\'intérêt déduits, recommandations de produits selon l\'historique d\'achat.</td></tr></table></div>';
+  h+='<p class="small">Protéger son identité permet de contrôler son e-réputation, mais aussi d\'éviter l\'usurpation d\'identité et le vol de données. Le <b>droit à l\'oubli</b> (règlement européen RGPD) permet de demander la suppression d\'un compte ou d\'informations personnelles.</p>';
+  h+='<h4>Comment protéger son identité numérique ?</h4><ul class="clean"><li>Passer son compte en <b>privé</b> et n\'accepter que des personnes que l\'on connaît réellement.</li><li><b>Réfléchir avant de publier</b> : ce qui est publié peut être copié, partagé, et rester en ligne des années.</li><li>Ne pas diffuser d\'informations personnelles (adresse, téléphone, nom du lycée, emploi du temps, localisation en direct).</li><li>Utiliser des <b>mots de passe robustes et différents</b> pour chaque compte, activer la <b>double authentification</b>, ne jamais les partager.</li><li><b>Désactiver la géolocalisation</b> (par exemple le « mode fantôme » de la Snap Map).</li><li>Vérifier régulièrement ce qui se dit sur soi (taper son nom dans un moteur de recherche) et supprimer les anciens comptes inutiles.</li><li>Respecter le <b>droit à l\'image</b> des autres : ne pas publier de photo d\'une personne sans son accord.</li></ul>';
+  h+='<div class="def"><b>Méthode : paramétrer un compte</b><ul class="clean"><li>Rendre le compte privé : seuls les abonnés acceptés voient les publications.</li><li>Choisir qui peut : me contacter, m\'identifier, commenter, voir mes stories, me trouver par mon numéro.</li><li>Masquer son statut « en ligne » et désactiver le partage de sa position.</li><li>Limiter la publicité personnalisée et l\'utilisation de ses données dans les paramètres de confidentialité.</li><li>Attention au réglage « amis d\'amis » : une publication peut alors être vue par des milliers d\'inconnus.</li></ul></div>';
+  return h+'<button class="btn" onclick="App.menu(\'m3\')">Exercice : Maslow 2.0</button><button class="btn alt" onclick="App.menu(\'m4\')">Exercice : traces numériques</button><button class="btn alt" onclick="App.menu(\'m5\')">Exercice : paramétrer son compte</button>';
+}
+function lessonIII(){
+  var h='<h4>1. Les graphes pour représenter un réseau social</h4><p>On peut représenter un réseau social par un objet mathématique appelé <b>graphe</b>. Un graphe est constitué de <b>sommets</b> (ou nœuds), les personnes inscrites, et d\'<b>arêtes</b> (ou liens), les relations d\'amitié ou d\'abonnement.</p>';
+  h+='<p class="small">Pour un réseau d\'abonnés (Instagram, TikTok), les liens ne sont pas réciproques : on dessine des flèches, c\'est un <b>graphe orienté</b>. Dans ce chapitre, on étudie des graphes non orientés (relations d\'amitié).</p>';
+  h+='<div class="def"><b>Lire un graphe</b><ul class="clean"><li>Deux sommets reliés par une arête sont <b>adjacents</b> : les deux personnes sont amies.</li><li>Le <b>degré</b> d\'un sommet est le nombre d\'arêtes qui partent de ce sommet : le nombre d\'amis directs de la personne.</li><li>Une <b>chaîne</b> est une suite de sommets reliés deux à deux par des arêtes. Sa <b>longueur</b> est le nombre d\'arêtes qui la composent.</li><li>La <b>distance</b> entre deux sommets est la longueur de la plus courte chaîne qui les relie.</li></ul></div>';
+  h+='<div class="def"><b>Vocabulaire</b><ul class="clean"><li>L\'<b>ordre</b> d\'un graphe est son nombre de sommets.</li><li>L\'<b>excentricité</b> d\'un sommet est la plus grande distance entre ce sommet et les autres sommets.</li><li>Le <b>diamètre</b> D est la plus grande excentricité (la plus grande distance entre deux sommets).</li><li>Le <b>rayon</b> R est la plus petite excentricité.</li><li>Un <b>centre</b> est un sommet dont l\'excentricité est égale au rayon. Il peut y avoir plusieurs centres.</li></ul></div>';
+  h+='<p class="small">Les réseaux sociaux réels comptent des milliards de sommets et sont analysés par des programmes informatiques.</p>';
+  h+='<h4>Exemple 1 : chaînes et distance</h4><div class="card">'+drawGraph("g1")+'<p>Pour aller de A à G :</p><ul class="clean"><li>A – C – E – G : longueur 3</li><li>A – B – D – F – G : longueur 4</li><li>A – C – D – F – G : longueur 4</li><li>A – B – D – C – E – G : longueur 5</li></ul><p>La distance entre A et G est donc <b>3</b>. Degré de C : <b>3</b>. Degré de G : <b>2</b>.</p></div>';
+  h+='<h4>Exemple 2 : diamètre, rayon et centre</h4><div class="card">'+drawGraph("g2")+'<div class="tablewrap"><table><tr><th>Distance de … à</th><th class="c">A</th><th class="c">B</th><th class="c">C</th><th class="c">D</th><th class="c">E</th><th class="c">Excentricité</th></tr>';
+  [["A","–",1,1,2,3,3],["B",1,"–",1,2,3,3],["C",1,1,"–",1,2,2],["D",2,2,1,"–",1,2],["E",3,3,2,1,"–",3]].forEach(function(r){h+='<tr><th>'+r[0]+'</th>'+r.slice(1).map(function(v){return '<td class="c">'+v+'</td>';}).join("")+'</tr>';});
+  h+='</table></div><p><b>Diamètre D = 3 · Rayon R = 2 · Centres : C et D.</b></p><p class="small">C et D sont les personnes les mieux placées pour faire circuler une information rapidement à tout le groupe (au plus 2 intermédiaires). Attention : ce n\'est pas forcément la personne qui a le plus d\'amis !</p></div>';
+  return h+'<button class="btn" onclick="App.menu(\'m6\')">Exercice : vocabulaire</button><button class="btn alt" onclick="App.menu(\'m7\')">Exercice : lire un graphe</button><button class="btn alt" onclick="App.menu(\'m8\')">Exercice : centre et rayon</button><button class="btn alt" onclick="App.menu(\'m9\')">Exercice : le mieux placé</button>';
+}
+function renderLecon(part){
+  var parts=[["1","I. Les réseaux sociaux"],["2","II. Les utilisateurs"],["3","III. Les graphes"]];
+  var h='<h2>La leçon</h2><div class="sub">'+parts.map(function(p){return '<button class="'+(part===p[0]?"on":"")+'" onclick="App.lecon(\''+p[0]+'\')">'+p[1]+'</button>';}).join("")+'</div>';
+  h+=(part==="2"?lessonII():part==="3"?lessonIII():lessonI());
+  appEl.innerHTML=h;
+}
+
+/* ============ MENU D'UN EXERCICE ============ */
+function renderMenu(id){
+  var m=modById(id);if(!m){setView("home");return;}
+  var es=entriesOf(m),ok=filt(es,"ok").length,ko=filt(es,"ko").length,nw=filt(es,"new").length;
+  var h='<h2>'+esc(m.title)+'</h2>'+warnBox()+'<p class="muted" style="white-space:pre-line">'+esc(m.intro)+'</p>';
+  h+='<div class="card"><div class="bar"><span style="width:'+pct(ok,es.length)+'%"></span></div><p class="muted">'+ok+' réussie'+(ok>1?'s':'')+' · '+ko+' à retravailler · '+nw+' pas encore vue'+(nw>1?'s':'')+'</p>';
+  h+='<button class="btn" onclick="App.start(\''+id+'\',\'all\')">Tout faire ('+es.length+')</button>';
+  h+='<button class="btn warm" onclick="App.start(\''+id+'\',\'ko\')"'+(ko?'':' disabled')+'>Mes erreurs ('+ko+')</button>';
+  h+='<button class="btn alt" onclick="App.start(\''+id+'\',\'new\')"'+(nw?'':' disabled')+'>Nouvelles questions ('+nw+')</button></div>';
+  appEl.innerHTML=h;
+}
+
+/* ============ SESSION ============ */
+function start(id,mode){
+  var m=modById(id);if(!m)return;
+  var es=entriesOf(m);
+  if(mode==="ko")es=filt(es,"ko");else if(mode==="new")es=filt(es,"new");
+  if(!es.length)return;
+  begin(es,m.title,id);
+}
+function review(){var es=filt(allEntries(),"ko");if(!es.length)return;begin(es,"Révision de mes erreurs",null);}
+function prepare(s){
+  var e=s.entries[s.i];
+  s.opts=buildOpts(e.item);s.sel={};s.vals={};s.res=null;
+  var intro=e.mod.intro;
+  s.showIntro=(e.mod.id==="m5");
+}
+function begin(entries,title,bestKey){
+  session={entries:shuffle(entries),i:0,score:0,title:title,bestKey:bestKey,wrong:[],opts:null,sel:{},vals:{},res:null};
+  prepare(session);
+  view={name:"question",arg:null};render();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function optHtml(o,k,s,it){
+  var l=lab(o),done=!!s.res,cls="opt",dis=done?" disabled":"";
+  if(it.t==="single"){
+    if(done){if(it.ans.indexOf(l)>=0)cls+=" good";else if(s.res.pick===k)cls+=" bad";}
+    var inner=(typeof o==="string")?esc(l):drawGraph(o.g,o.edges)+'<span class="glabel">'+esc(l)+'</span>';
+    return '<button class="'+cls+'"'+dis+' onclick="App.pick('+k+')">'+inner+'</button>';
+  }
+  var isAns=it.ans.indexOf(l)>=0,on=done?s.res.sel[k]:s.sel[k];
+  if(done){if(isAns)cls+=" good";else if(on)cls+=" bad";}
+  else if(on)cls+=" sel";
+  return '<button class="'+cls+'"'+dis+' aria-pressed="'+(on?"true":"false")+'" onclick="App.toggle('+k+')">'+(on?"☑ ":"☐ ")+esc(l)+'</button>';
+}
+function renderQuestion(){
+  var s=session;if(!s){setView("home");return;}
+  var e=s.entries[s.i],it=e.item,done=!!s.res;
+  var h='<p class="muted small">'+esc(s.title)+' · Question '+(s.i+1)+' / '+s.entries.length+'</p><div class="bar"><span style="width:'+pct(s.i,s.entries.length)+'%"></span></div>';
+  h+='<div class="card"><span class="wm">'+esc(CONFIG.label)+'</span>';
+  if(e.mod.id==="m5"){h+='<p class="muted small" style="white-space:pre-line">'+esc(e.mod.intro)+'</p>';}
+  h+='<p class="qtext">'+esc(it.text)+'</p>';
+  if(it.g&&!it.graphOpts)h+=drawGraph(it.g);
+  if(it.t==="multi"&&!done)h+='<p class="muted small">Plusieurs réponses possibles : coche toutes les bonnes, puis valide.</p>';
+  if(it.t==="nums"){
+    h+='<div class="fields">';
+    it.fields.forEach(function(f,i){
+      var c="",v=(s.vals[i]!==undefined?s.vals[i]:"");
+      if(done){c=s.res.fields[i]?"good":"bad";}
+      h+='<div class="field"><label for="nf'+i+'">'+esc(f[0])+'</label><input id="nf'+i+'" type="number" inputmode="numeric" min="0" class="'+c+'" value="'+esc(v)+'"'+(done?' disabled':'')+' oninput="App.setVal('+i+',this.value)" onkeydown="if(event.key===\'Enter\'){App.validate();}">'+(done&&!s.res.fields[i]?'<div class="exp">Réponse : '+f[1]+'</div>':'')+'</div>';
+    });
+    h+='</div>';
+  }else{
+    var cls="opts"+(it.graphOpts?" gr":(s.opts.length===2&&it.fixed?" two":""));
+    h+='<div class="'+cls+'">'+s.opts.map(function(o,k){return optHtml(o,k,s,it);}).join("")+'</div>';
+  }
+  if(!done&&(it.t==="multi"||it.t==="nums")){
+    h+='<div style="margin-top:12px"><button class="btn" onclick="App.validate()">Valider</button></div>';
+  }
+  if(done){
+    var ok=s.res.ok;
+    h+='<div class="fb '+(ok?'good':'bad')+'"><b>'+(ok?'✔ Bonne réponse !':'✘ Pas tout à fait.')+'</b> ';
+    if(it.t==="single"&&(!ok||it.ans.length>1))h+=(it.ans.length>1?'Réponses acceptées : ':'La bonne réponse était : ')+'<b>'+it.ans.map(esc).join(' ou ')+'</b>. ';
+    if(it.t==="multi"&&!ok)h+='Les bonnes réponses : <b>'+it.ans.map(esc).join(' · ')+'</b>. ';
+    h+=esc(it.exp)+'</div>';
+    h+='<button class="btn" onclick="App.next()">'+(s.i+1>=s.entries.length?'Voir mon résultat':'Question suivante')+'</button>';
+  }
+  appEl.innerHTML=h+'</div>';
+}
+function record(it,ok){
+  var r=state.items[it.id]||{a:0,c:0,last:false};
+  r.a+=1;if(ok)r.c+=1;r.last=ok;state.items[it.id]=r;save();
+}
+function finish(res){
+  var s=session,e=s.entries[s.i];
+  s.res=res;
+  if(res.ok)s.score+=1;else s.wrong.push(e);
+  record(e.item,res.ok);
+  renderQuestion();
+}
+function pick(k){
+  var s=session;if(!s||s.res)return;
+  var it=s.entries[s.i].item;if(it.t!=="single")return;
+  finish({ok:it.ans.indexOf(lab(s.opts[k]))>=0,pick:k});
+}
+function toggle(k){
+  var s=session;if(!s||s.res)return;
+  s.sel[k]=!s.sel[k];renderQuestion();
+}
+function setVal(i,v){if(session&&!session.res)session.vals[i]=v;}
+function validate(){
+  var s=session;if(!s||s.res)return;
+  var it=s.entries[s.i].item;
+  if(it.t==="multi"){
+    var chosen=[],sel={};
+    s.opts.forEach(function(o,k){if(s.sel[k]){chosen.push(lab(o));sel[k]=true;}});
+    var ok=chosen.length===it.ans.length&&it.ans.every(function(a){return chosen.indexOf(a)>=0;});
+    if(!chosen.length)return;
+    finish({ok:ok,sel:sel});
+  }else if(it.t==="nums"){
+    var f=it.fields.map(function(fl,i){var v=s.vals[i];return v!==undefined&&String(v).trim()!==""&&parseInt(v,10)===fl[1];});
+    finish({ok:f.every(function(x){return x;}),fields:f});
+  }
+}
+function next(){
+  var s=session;if(!s||!s.res)return;
+  s.i+=1;
+  if(s.i>=s.entries.length){
+    var p=pct(s.score,s.entries.length);
+    if(s.bestKey){if(state.best[s.bestKey]===undefined||p>state.best[s.bestKey]){state.best[s.bestKey]=p;}save();}
+    view={name:"end",arg:null};render();
+  }else{prepare(s);renderQuestion();}
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function renderEnd(){
+  var s=session;if(!s){setView("home");return;}
+  var n=s.entries.length,p=pct(s.score,n);
+  var msg=p===100?"Parfait, sans faute !":(p>=70?"Très bien, continue comme ça !":(p>=40?"C'est un bon début : relis la leçon et réessaie.":"Pas de panique : relis la leçon, puis recommence."));
+  var h='<h2>Résultat</h2><div class="card"><span class="wm">'+esc(CONFIG.label)+'</span><h3>'+s.score+' / '+n+' ('+p+' %)</h3><p>'+msg+'</p>';
+  if(s.wrong.length){
+    h+='<p class="muted">À retravailler :</p><ul class="clean">';
+    s.wrong.forEach(function(e){var t=e.item.text.replace(/\n/g," ");if(t.length>90)t=t.slice(0,90)+"…";h+='<li>'+esc(t)+'</li>';});
+    h+='</ul>';
+  }
+  h+='<button class="btn" onclick="App.replay()">Rejouer</button>';
+  if(s.wrong.length)h+='<button class="btn warm" onclick="App.retryWrong()">Refaire mes erreurs</button>';
+  h+='<button class="btn alt" onclick="App.go(\'home\')">Accueil</button></div>';
+  appEl.innerHTML=h;
+}
+function replay(){if(session)begin(session.entries,session.title,session.bestKey);}
+function retryWrong(){if(session&&session.wrong.length)begin(session.wrong,session.title+" (erreurs)",null);}
+
+/* ============ SAUVEGARDE / RESTAURATION ============ */
+function makeCode(){
+  var c={s:CONFIG.siteId,b:state.best,i:{}};
+  for(var k in state.items){var r=state.items[k];c.i[k]=[r.a,r.c,r.last?1:0];}
+  return "SNT1."+btoa(JSON.stringify(c));
+}
+function parseCode(txt){
+  txt=String(txt||"").replace(/\s+/g,"");
+  if(txt.indexOf("SNT1.")!==0)throw new Error("Ce code n'est pas reconnu.");
+  var c;try{c=JSON.parse(atob(txt.slice(5)));}catch(e){throw new Error("Ce code est incomplet ou abîmé. Copie-le en entier.");}
+  if(!c||c.s!==CONFIG.siteId||typeof c.i!=="object")throw new Error("Ce code vient d'un autre site de révision.");
+  var ids={};allEntries().forEach(function(e){ids[e.item.id]=true;});
+  var items={},best={};
+  for(var k in c.i){
+    var v=c.i[k];
+    if(ids[k]&&v&&v.length===3&&typeof v[0]==="number"&&typeof v[1]==="number")items[k]={a:v[0],c:v[1],last:v[2]===1};
+  }
+  if(c.b)for(var b in c.b){if(modById(b)&&typeof c.b[b]==="number")best[b]=c.b[b];}
+  return {items:items,best:best};
+}
+function renderSave(msg){
+  var h='<h2>Ma progression</h2>'+warnBox();
+  h+='<div class="card"><h3>Sauvegarder</h3><p class="muted">Copie ce code et garde-le (notes, WhatsApp, message à toi-même). Il te permettra de retrouver ta progression sur un autre appareil, ou si tu as vidé ton navigateur.</p>';
+  h+='<textarea id="code" readonly onclick="this.select()">'+esc(makeCode())+'</textarea>';
+  h+='<button class="btn" onclick="App.copyCode()">Copier le code</button><span class="muted small" id="copied"></span></div>';
+  h+='<div class="card"><h3>Restaurer</h3><p class="muted">Sur le nouvel appareil, ouvre ce même site, colle ton code ici, puis appuie sur Restaurer. Attention : cela remplace la progression actuelle de cet appareil.</p>';
+  h+='<textarea id="restore" placeholder="Colle ton code ici (il commence par SNT1.)"></textarea>';
+  h+='<button class="btn alt" onclick="App.restore()">Restaurer</button>';
+  h+='<p id="rmsg" class="small" style="margin:8px 0 0">'+esc(msg||"")+'</p></div>';
+  appEl.innerHTML=h;
+}
+function copyCode(){
+  var ta=document.getElementById("code"),m=document.getElementById("copied"),ok=false;
+  try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);ok=document.execCommand("copy");}catch(e){}
+  if(m)m.textContent=ok?" Copié !":" Sélectionne le texte et copie-le.";
+}
+function restore(){
+  var ta=document.getElementById("restore"),m=document.getElementById("rmsg");
+  try{
+    var r=parseCode(ta.value);
+    var yes=true;try{yes=window.confirm("Remplacer la progression de cet appareil par celle du code ?");}catch(e){}
+    if(!yes)return;
+    state=r;save();
+    renderSave("✔ Progression restaurée : "+Object.keys(r.items).length+" questions retrouvées.");
+  }catch(err){if(m){m.textContent="✘ "+err.message;m.style.color="var(--bad)";}}
+}
+
+/* ============ DÉMARRAGE ============ */
+window.App={go:setView,lecon:function(p){setView("lecon",p);},menu:function(id){setView("menu",id);},start:start,review:review,pick:pick,toggle:toggle,setVal:setVal,validate:validate,next:next,replay:replay,retryWrong:retryWrong,copyCode:copyCode,restore:restore,
+  _test:{MODS:MODS,GRAPHS:GRAPHS,CAPS:CAPS,state:function(){return state;},code:makeCode,parse:parseCode,session:function(){return session;}}};
+appEl=document.getElementById("app");navEl=document.getElementById("nav");
+document.getElementById("who").textContent=CONFIG.label;
+document.getElementById("foot").innerHTML="Ta progression est enregistrée sur cet appareil, dans ce navigateur. Ouvre toujours ce site depuis le même navigateur, sans navigation privée, ou utilise « Ma progression » pour la sauvegarder."+(CONFIG.supportUntil?"<br>Corrections possibles jusqu'au "+esc(CONFIG.supportUntil)+". Après cette date, le site reste utilisable mais n'est plus modifié.":"");
+load();render();
+})();
+</script>
+</body>
+</html>
