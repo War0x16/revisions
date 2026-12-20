@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions de français – Seconde</title>
+<style>
+:root{
+  --bg:#faf7f2; --card:#ffffff; --ink:#2b2a33; --muted:#6b6877;
+  --accent:#5b4b8a; --accent-soft:#ece8f6; --warm:#c0763b;
+  --good:#2f7d4f; --good-bg:#e4f4ea; --bad:#b3372f; --bad-bg:#fbe8e6; --line:#e6e1d8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+header{background:var(--accent);color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:1.5rem}
+header p{margin:4px 0 0;opacity:.85;font-size:.95rem}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-size:.95rem;color:var(--ink);cursor:pointer}
+nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.4rem;margin:6px 0 10px}
+h3{font-size:1.1rem;margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.muted{color:var(--muted);font-size:.93rem}
+.btn{display:inline-block;border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;font-size:1rem;cursor:pointer;margin:4px 6px 4px 0}
+.btn.alt{background:var(--accent-soft);color:var(--accent)}
+.btn.warm{background:var(--warm)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.bar{height:10px;background:#ece8e0;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar>span{display:block;height:100%;background:var(--good);width:0}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.8rem;margin-right:6px}
+.verse{font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;white-space:pre-line;border-left:4px solid var(--warm);padding:6px 0 6px 14px;margin:10px 0 4px}
+.cite{color:var(--muted);font-size:.9rem;margin:0 0 12px 18px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;font-size:1rem;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--good);background:var(--good-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.98rem}
+.fb.good{background:var(--good-bg)} .fb.bad{background:var(--bad-bg)}
+.ex{font-style:italic}
+.def{margin:2px 0 6px}
+.warn{background:#fff4d6;border:1px solid #ecd48a;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.pill{display:inline-block;font-size:.8rem;padding:1px 8px;border-radius:999px;margin-left:6px}
+.pill.ok{background:var(--good-bg);color:var(--good)} .pill.ko{background:var(--bad-bg);color:var(--bad)}
+.timeline{display:grid;gap:8px;margin:10px 0}
+.timeline div{border-left:4px solid var(--accent);padding:4px 10px;background:#fff;border-radius:0 8px 8px 0}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 14px 30px}
+.small{font-size:.88rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Révisions de français</h1>
+  <p>Classe de seconde · Figures de style &amp; mouvements littéraires</p>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer>Ta progression est enregistrée sur cet appareil, dans ce navigateur. Utilise toujours le même appareil et le même navigateur pour la retrouver.</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ DONNÉES : EXERCICES ============ */
+var FIGURES=["Comparaison","Métaphore","Personnification","Anaphore","Antithèse","Oxymore","Hyperbole","Gradation","Litote","Apostrophe","Allitération","Assonance","Interrogation rhétorique"];
+var MOUVEMENTS=["Humanisme","Baroque","Classicisme","Lumières"];
+
+var QUIZZES=[
+ {
+  id:"vers", title:"Exercice 1 · Identifie la figure de style dans un vers",
+  intro:"Lis le passage et choisis la figure de style principale. Quand deux réponses sont possibles, les deux sont acceptées et l'explication te le dit.",
+  pool:FIGURES, nopts:4,
+  items:[
+   {id:"v1",text:"Heureux qui, comme Ulysse, a fait un beau voyage",cite:"Joachim du Bellay, Les Regrets (1558)",answer:["Comparaison"],
+    explain:"Le mot « comme » est un outil de comparaison : il rapproche le voyageur heureux et Ulysse."},
+   {id:"v2",text:"Vivez, si m'en croyez, n'attendez à demain :\nCueillez dès aujourd'hui les roses de la vie.",cite:"Pierre de Ronsard, Sonnets pour Hélène (1578)",answer:["Métaphore"],
+    explain:"« Les roses de la vie » désigne les plaisirs de la jeunesse, sans aucun outil de comparaison : c'est une métaphore."},
+   {id:"v3",text:"Je vis, je meurs ; je me brûle et me noie ;\nJ'ai chaud extrême en endurant froidure.",cite:"Louise Labé, Sonnets (1555)",answer:["Antithèse"],
+    explain:"Vivre/mourir, brûler/se noyer, chaud/froid : des idées opposées sont placées côte à côte, mais dans des mots séparés. C'est une antithèse."},
+   {id:"v4",text:"Cette obscure clarté qui tombe des étoiles",cite:"Pierre Corneille, Le Cid (1637), acte IV, scène 3",answer:["Oxymore"],
+    explain:"« Obscure » et « clarté » sont contradictoires et collés dans un même groupe de mots : c'est un oxymore."},
+   {id:"v5",text:"Va, je ne te hais point.",cite:"Pierre Corneille, Le Cid (1637), acte III, scène 4",answer:["Litote"],
+    explain:"Chimène dit moins (« je ne te hais point ») pour faire comprendre plus : elle aime encore Rodrigue. C'est une litote."},
+   {id:"v6",text:"Frères humains, qui après nous vivez,\nN'ayez les cœurs contre nous endurcis,",cite:"François Villon, Ballade des pendus (XVe siècle)",answer:["Apostrophe"],
+    explain:"Le poète s'adresse directement à ses lecteurs (« Frères humains ») : c'est une apostrophe."},
+   {id:"v7",text:"Pour qui sont ces serpents qui sifflent sur vos têtes ?",cite:"Jean Racine, Andromaque (1667), acte V, scène 5",answer:["Allitération"],
+    explain:"Le son consonne [s] se répète (« sont », « ces », « serpents », « sifflent », « sur ») et imite le sifflement des serpents : c'est une allitération."},
+   {id:"v8",text:"Le Chêne un jour dit au Roseau :",cite:"Jean de La Fontaine, Fables, « Le Chêne et le Roseau » (1668)",answer:["Personnification"],
+    explain:"Un arbre parle comme un être humain : c'est une personnification."},
+   {id:"v9",text:"Plus que le marbre dur me plaît l'ardoise fine,\nPlus mon Loire gaulois que le Tibre latin,\nPlus mon petit Liré que le mont Palatin,",cite:"Joachim du Bellay, Les Regrets (1558)",answer:["Anaphore"],
+    explain:"Le mot « Plus » est répété au début de chacun des trois vers : c'est une anaphore."},
+   {id:"v10",text:"Mais où sont les neiges d'antan ?",cite:"François Villon, Ballade des dames du temps jadis (XVe siècle)",answer:["Interrogation rhétorique"],
+    explain:"Le poète pose une question sans attendre de réponse : tout passe et disparaît. C'est une interrogation rhétorique."},
+   {id:"v11",text:"Nous partîmes cinq cents ; mais par un prompt renfort\nNous nous vîmes trois mille en arrivant au port,",cite:"Pierre Corneille, Le Cid (1637), acte IV, scène 3",answer:["Gradation","Hyperbole"],
+    explain:"Les nombres augmentent (cinq cents, puis trois mille) : c'est une gradation, avec un effet d'exagération (hyperbole). Les deux réponses sont acceptées."},
+   {id:"v12",text:"Vous êtes le Phénix des hôtes de ces bois.",cite:"Jean de La Fontaine, Fables, « Le Corbeau et le Renard » (1668)",answer:["Métaphore","Hyperbole"],
+    explain:"Le Renard flatte le Corbeau en l'assimilant à l'oiseau légendaire sans outil de comparaison (métaphore) et avec exagération (hyperbole). Les deux réponses sont acceptées."}
+  ]
+ },
+ {
+  id:"defs", title:"Exercice 2 · De la définition à la figure de style",
+  intro:"On te donne une définition : retrouve la figure de style correspondante.",
+  pool:FIGURES, nopts:4,
+  items:[
+   {id:"d1",text:"Rapprocher deux éléments à l'aide d'un outil (comme, tel, semblable à, pareil à…).",answer:["Comparaison"],explain:"La comparaison utilise toujours un outil de comparaison."},
+   {id:"d2",text:"Rapprocher deux éléments sans aucun outil de comparaison.",answer:["Métaphore"],explain:"La métaphore est une comparaison sans outil."},
+   {id:"d3",text:"Attribuer des comportements ou des sentiments humains à un animal, une chose ou une idée.",answer:["Personnification"],explain:"Exemple : « la lune sourit »."},
+   {id:"d4",text:"Répéter le même mot ou le même groupe de mots au début de plusieurs vers ou phrases.",answer:["Anaphore"],explain:"La répétition se fait toujours en début de vers ou de phrase."},
+   {id:"d5",text:"Opposer deux idées ou deux mots de sens contraire.",answer:["Antithèse"],explain:"L'antithèse oppose deux éléments distincts."},
+   {id:"d6",text:"Associer deux mots de sens contradictoire dans un même groupe de mots.",answer:["Oxymore"],explain:"Exemple : « un silence assourdissant »."},
+   {id:"d7",text:"Exagérer volontairement pour frapper l'esprit.",answer:["Hyperbole"],explain:"Exemple : « je meurs de faim »."},
+   {id:"d8",text:"Présenter des éléments dans un ordre d'intensité croissante ou décroissante.",answer:["Gradation"],explain:"Exemple : « il murmura, il parla, il cria »."},
+   {id:"d9",text:"Dire moins pour faire comprendre plus, souvent avec une négation.",answer:["Litote"],explain:"Exemple : « ce n'est pas mauvais » pour dire « c'est très bon »."},
+   {id:"d10",text:"S'adresser directement à une personne, à une chose ou à une idée, en l'interpellant.",answer:["Apostrophe"],explain:"Elle est souvent introduite par « Ô » ou par un vocatif."},
+   {id:"d11",text:"Répéter un même son consonne dans plusieurs mots proches.",answer:["Allitération"],explain:"On parle d'allitération pour les consonnes."},
+   {id:"d12",text:"Répéter un même son voyelle dans plusieurs mots proches.",answer:["Assonance"],explain:"On parle d'assonance pour les voyelles."},
+   {id:"d13",text:"Poser une question dont on n'attend pas de réponse, parce qu'elle est évidente ou sert à insister.",answer:["Interrogation rhétorique"],explain:"La question sert à affirmer quelque chose avec force."}
+  ]
+ },
+ {
+  id:"mvt", title:"Exercice 3 · À quel mouvement littéraire cela correspond-il ?",
+  intro:"Associe chaque idée, auteur ou œuvre au bon mouvement. Relis la leçon si besoin.",
+  pool:MOUVEMENTS, nopts:4,
+  items:[
+   {id:"m1",text:"Retour aux textes antiques, confiance dans l'homme et dans l'éducation, essor de l'imprimerie.",answer:["Humanisme"],explain:"Ce sont les grands principes de l'humanisme (XVIe siècle)."},
+   {id:"m2",text:"Instabilité du monde, illusion, métamorphose, goût du spectaculaire.",answer:["Baroque"],explain:"Ces thèmes sont typiques du baroque (fin XVIe – début XVIIe siècle)."},
+   {id:"m3",text:"Respect de la raison, de la mesure et des règles ; plaire et instruire.",answer:["Classicisme"],explain:"C'est l'idéal classique (XVIIe siècle)."},
+   {id:"m4",text:"Critique de l'intolérance et de l'absolutisme au nom de la raison et du progrès.",answer:["Lumières"],explain:"C'est le combat des philosophes des Lumières (XVIIIe siècle)."},
+   {id:"m5",text:"François Rabelais, Gargantua (1534).",answer:["Humanisme"],explain:"Gargantua contient une réflexion humaniste sur l'éducation."},
+   {id:"m6",text:"Montaigne, Essais.",answer:["Humanisme"],explain:"Montaigne est un grand écrivain humaniste de la Renaissance."},
+   {id:"m7",text:"Pierre de Ronsard et Joachim du Bellay, poètes de la Pléiade.",answer:["Humanisme"],explain:"La Pléiade est le groupe de poètes de la Renaissance, nourri de culture antique."},
+   {id:"m8",text:"Agrippa d'Aubigné, Les Tragiques (1616).",answer:["Baroque"],explain:"Les Tragiques sont une œuvre baroque (violence, visions, contrastes)."},
+   {id:"m9",text:"Pierre Corneille, L'Illusion comique (1636).",answer:["Baroque"],explain:"Le thème du théâtre dans le théâtre et de l'illusion est typiquement baroque."},
+   {id:"m10",text:"Molière, Tartuffe (1664), et Racine, Phèdre (1677).",answer:["Classicisme"],explain:"Ces deux auteurs sont les grandes figures du théâtre classique."},
+   {id:"m11",text:"Jean de La Fontaine, Fables.",answer:["Classicisme"],explain:"La Fontaine est un auteur du classicisme : les fables visent à plaire et à instruire."},
+   {id:"m12",text:"Voltaire, Candide (1759).",answer:["Lumières"],explain:"Candide est un conte philosophique des Lumières."},
+   {id:"m13",text:"Montesquieu, Lettres persanes (1721).",answer:["Lumières"],explain:"Le regard de deux Persans sert à critiquer la société française."},
+   {id:"m14",text:"L'Encyclopédie, dirigée par Diderot et d'Alembert.",answer:["Lumières"],explain:"L'Encyclopédie (publiée de 1751 à 1772) est le grand projet des Lumières."}
+  ]
+ },
+ {
+  id:"vf", title:"Exercice 4 · Vrai ou faux ?",
+  intro:"Tu dois décider si l'affirmation est exacte. Sers-toi des deux leçons.",
+  pool:["Vrai","Faux"], nopts:2, fixedOrder:true,
+  items:[
+   {id:"f1",text:"Une métaphore utilise un outil de comparaison.",answer:["Faux"],explain:"C'est la comparaison qui utilise un outil. La métaphore n'en a pas."},
+   {id:"f2",text:"L'oxymore associe deux termes contradictoires dans un même groupe de mots.",answer:["Vrai"],explain:"Exemple : « une obscure clarté »."},
+   {id:"f3",text:"La litote consiste à exagérer.",answer:["Faux"],explain:"C'est l'hyperbole qui exagère. La litote dit moins pour faire entendre plus."},
+   {id:"f4",text:"L'antithèse et l'oxymore sont exactement la même figure.",answer:["Faux"],explain:"L'antithèse oppose deux éléments distincts ; l'oxymore les unit dans un même groupe de mots."},
+   {id:"f5",text:"L'allitération est la répétition d'un son consonne.",answer:["Vrai"],explain:"La répétition d'un son voyelle s'appelle l'assonance."},
+   {id:"f6",text:"L'humanisme est un mouvement du XVIe siècle.",answer:["Vrai"],explain:"Il se développe à la Renaissance."},
+   {id:"f7",text:"Le baroque recherche avant tout la stabilité et la sobriété.",answer:["Faux"],explain:"Le baroque aime le mouvement, l'illusion et les contrastes."},
+   {id:"f8",text:"Molière, Racine et La Fontaine sont associés au classicisme.",answer:["Vrai"],explain:"Ce sont trois grands auteurs du XVIIe siècle classique."},
+   {id:"f9",text:"Voltaire est un auteur du classicisme.",answer:["Faux"],explain:"Voltaire est un philosophe des Lumières (XVIIIe siècle)."},
+   {id:"f10",text:"Les philosophes des Lumières défendent la tolérance et critiquent l'absolutisme.",answer:["Vrai"],explain:"C'est l'un de leurs combats principaux."}
+  ]
+ }
+];
+
+/* ============ DONNÉES : LEÇONS ============ */
+var LESSON_FIG=[
+ {n:"Comparaison",d:"Rapproche deux éléments à l'aide d'un outil de comparaison (comme, tel, semblable à, pareil à, on dirait…).",e:"Il est rapide comme l'éclair.",t:"Cherche le mot-outil."},
+ {n:"Métaphore",d:"Rapproche deux éléments sans outil de comparaison : c'est une comparaison « cachée ».",e:"Cet homme est un lion.",t:"Pas d'outil, mais une image."},
+ {n:"Personnification",d:"Donne des comportements ou des sentiments humains à un animal, une chose ou une idée.",e:"La lune sourit aux enfants endormis.",t:"Un verbe d'action humaine appliqué à une chose."},
+ {n:"Anaphore",d:"Répétition du même mot ou groupe de mots au début de vers ou de phrases successifs. Elle crée un rythme et insiste sur une idée.",e:"Rien ne bouge, rien ne parle, rien ne répond.",t:"Regarde le début des vers."},
+ {n:"Antithèse",d:"Oppose deux idées ou deux mots de sens contraire, souvent dans la même phrase.",e:"Il est riche d'amis mais pauvre d'argent.",t:"Deux idées qui s'opposent."},
+ {n:"Oxymore",d:"Associe deux mots de sens contradictoire dans un même groupe de mots.",e:"Un silence assourdissant.",t:"Antithèse : deux éléments séparés. Oxymore : deux mots collés."},
+ {n:"Hyperbole",d:"Exagère volontairement pour frapper l'esprit ou exprimer une émotion forte.",e:"Je meurs de faim.",t:"L'idée est exprimée avec trop de force pour être prise à la lettre."},
+ {n:"Gradation",d:"Enchaîne des termes dans un ordre d'intensité croissante (ou décroissante).",e:"Il murmura, il parla, il cria.",t:"Chaque mot est plus fort que le précédent."},
+ {n:"Litote",d:"Dit moins pour faire comprendre plus, souvent avec une négation.",e:"Ce n'est pas mauvais. (= c'est très bon)",t:"C'est l'inverse de l'hyperbole."},
+ {n:"Apostrophe",d:"S'adresse directement à quelqu'un, à une chose ou à une idée, comme si elle pouvait répondre.",e:"Ô mer, raconte-moi tes secrets !",t:"Souvent un « Ô » ou un nom suivi d'un impératif."},
+ {n:"Allitération",d:"Répétition d'un même son consonne dans des mots proches. Elle crée un effet sonore (bruit, rythme).",e:"Le sentier serpentait sous les sapins silencieux. (son [s])",t:"On repère le son, pas la lettre."},
+ {n:"Assonance",d:"Répétition d'un même son voyelle dans des mots proches.",e:"Elle est belle, elle est celle que j'aime. (son [ɛ])",t:"Même principe que l'allitération, mais avec les voyelles."},
+ {n:"Interrogation rhétorique",d:"Pose une question dont on n'attend pas de réponse, parce qu'elle est évidente ou sert à insister.",e:"Qui pourrait rester insensible à ce spectacle ?",t:"La question vaut une affirmation."}
+];
+
+var LESSON_MVT=[
+ {n:"Humanisme",p:"XVIe siècle (Renaissance)",
+  idees:["Retour aux textes de l'Antiquité grecque et latine","Confiance dans l'homme et dans le savoir","Importance de l'éducation","Essor de l'imprimerie, qui diffuse les idées"],
+  aut:"Érasme, Rabelais (Gargantua, 1534), Montaigne (Essais), poètes de la Pléiade : Ronsard, Du Bellay"},
+ {n:"Baroque",p:"fin XVIe – début XVIIe siècle",
+  idees:["Le monde est instable et changeant","Goût de l'illusion, du masque, du théâtre","Métamorphose, mouvement, contrastes","Style riche, souvent spectaculaire"],
+  aut:"Agrippa d'Aubigné (Les Tragiques, 1616), Corneille (L'Illusion comique, 1636)"},
+ {n:"Classicisme",p:"XVIIe siècle, surtout sous Louis XIV",
+  idees:["Respect de la raison, de la mesure et de l'équilibre","Règles à suivre au théâtre (vraisemblance, bienséance, trois unités)","Plaire et instruire","Étude de l'homme et de ses passions"],
+  aut:"Molière (Tartuffe, 1664), Racine (Phèdre, 1677), La Fontaine (Fables), Boileau (Art poétique, 1674)"},
+ {n:"Lumières",p:"XVIIIe siècle",
+  idees:["Confiance dans la raison et le progrès","Esprit critique : on questionne les pouvoirs et les préjugés","Défense de la tolérance et de la liberté","Combat contre l'esclavage et l'absolutisme"],
+  aut:"Voltaire (Candide, 1759), Montesquieu (Lettres persanes, 1721), Diderot et d'Alembert (Encyclopédie, 1751-1772), Rousseau"}
+];
+
+/* ============ MÉMOIRE ============ */
+var STORE_KEY="revisions-francais-seconde-v1";
+var state={items:{},best:{}};
+var storageOK=true;
+
+function load(){
+  try{
+    localStorage.setItem("__test","1"); localStorage.removeItem("__test");
+    var raw=localStorage.getItem(STORE_KEY);
+    if(raw){
+      var o=JSON.parse(raw);
+      if(o&&o.items) state.items=o.items;
+      if(o&&o.best) state.best=o.best;
+    }
+  }catch(e){ storageOK=false; }
+}
+function save(){
+  try{ localStorage.setItem(STORE_KEY,JSON.stringify(state)); }catch(e){ storageOK=false; }
+}
+
+/* ============ OUTILS ============ */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function quizById(id){for(var i=0;i<QUIZZES.length;i++){if(QUIZZES[i].id===id)return QUIZZES[i];}return null;}
+function entriesOf(q){return q.items.map(function(it){return {quiz:q,item:it};});}
+function allEntries(){var out=[];QUIZZES.forEach(function(q){out=out.concat(entriesOf(q));});return out;}
+function status(it){var r=state.items[it.id];if(!r)return "new";return r.last?"ok":"ko";}
+function filterEntries(entries,st){return entries.filter(function(e){return status(e.item)===st;});}
+function buildOptions(q,it){
+  if(q.fixedOrder) return q.pool.slice();
+  var others=shuffle(q.pool.filter(function(p){return it.answer.indexOf(p)<0;}));
+  return shuffle(it.answer.concat(others.slice(0,q.nopts-it.answer.length)));
+}
+function pct(a,b){return b?Math.round(100*a/b):0;}
+
+/* ============ NAVIGATION ============ */
+var view={name:"home",arg:null};
+var session=null;
+var appEl,navEl;
+
+function setView(name,arg){view={name:name,arg:arg||null};render();try{window.scrollTo(0,0);}catch(e){}}
+
+function renderNav(){
+  var items=[["home","Accueil"],["lecon-fig","Leçon : figures de style"],["lecon-mvt","Leçon : mouvements"]];
+  navEl.innerHTML=items.map(function(x){
+    return '<button class="'+(view.name===x[0]?"on":"")+'" onclick="App.go(\''+x[0]+'\')">'+x[1]+'</button>';
+  }).join("");
+}
+
+function render(){
+  renderNav();
+  if(view.name==="home") renderHome();
+  else if(view.name==="lecon-fig") renderLessonFig();
+  else if(view.name==="lecon-mvt") renderLessonMvt();
+  else if(view.name==="menu") renderMenu(view.arg);
+  else if(view.name==="question") renderQuestion(null);
+  else if(view.name==="end") renderEnd();
+}
+
+/* ============ ACCUEIL ============ */
+function warnBox(){
+  return storageOK?"":'<div class="warn">⚠️ Ton navigateur bloque l\'enregistrement : ta progression ne sera pas conservée. Essaie un autre navigateur, ou désactive la navigation privée.</div>';
+}
+
+function renderHome(){
+  var all=allEntries();
+  var ok=filterEntries(all,"ok").length, ko=filterEntries(all,"ko").length, nw=filterEntries(all,"new").length;
+  var h='<h2>Bienvenue !</h2>';
+  h+=warnBox();
+  h+='<div class="card"><h3>Ta progression</h3>';
+  h+='<div class="bar"><span style="width:'+pct(ok,all.length)+'%"></span></div>';
+  h+='<p class="muted">'+ok+' question'+(ok>1?'s':'')+' réussie'+(ok>1?'s':'')+' sur '+all.length+' · '+ko+' à retravailler · '+nw+' pas encore vue'+(nw>1?'s':'')+'</p>';
+  h+='<button class="btn warm" onclick="App.review()"'+(ko?'':' disabled')+'>Revoir mes erreurs ('+ko+')</button>';
+  h+='<button class="btn alt" onclick="App.reset()">Effacer ma progression</button>';
+  h+='</div>';
+  h+='<h2>Leçons</h2><div class="grid">';
+  h+='<div class="card"><h3>Les figures de style</h3><p class="muted">13 figures, avec définitions, exemples et astuces.</p><button class="btn" onclick="App.go(\'lecon-fig\')">Ouvrir la leçon</button></div>';
+  h+='<div class="card"><h3>Les mouvements littéraires</h3><p class="muted">Humanisme, baroque, classicisme, Lumières.</p><button class="btn" onclick="App.go(\'lecon-mvt\')">Ouvrir la leçon</button></div>';
+  h+='</div><h2>Exercices</h2><div class="grid">';
+  QUIZZES.forEach(function(q){
+    var es=entriesOf(q), qok=filterEntries(es,"ok").length;
+    var best=state.best[q.id];
+    h+='<div class="card"><h3>'+esc(q.title)+'</h3>';
+    h+='<div class="bar"><span style="width:'+pct(qok,es.length)+'%"></span></div>';
+    h+='<p class="muted">'+qok+' / '+es.length+' réussies'+(best!==undefined?' · meilleur score : '+best+' %':'')+'</p>';
+    h+='<button class="btn" onclick="App.menu(\''+q.id+'\')">Commencer</button></div>';
+  });
+  h+='</div>';
+  appEl.innerHTML=h;
+}
+
+/* ============ LEÇONS ============ */
+function renderLessonFig(){
+  var h='<h2>Leçon · Les figures de style</h2>';
+  h+='<p class="muted">Une figure de style est un procédé qui rend un texte plus expressif, plus imagé ou plus marquant. Pour la reconnaître, pose-toi ces questions dans l\'ordre :</p>';
+  h+='<div class="card"><ol style="margin:0;padding-left:20px">';
+  h+='<li>Y a-t-il un mot-outil (comme, tel…) ? → <b>comparaison</b>. Une image sans outil ? → <b>métaphore</b>.</li>';
+  h+='<li>Un mot est-il répété ? Où ? Début de vers → <b>anaphore</b>. Un son → <b>allitération</b> ou <b>assonance</b>.</li>';
+  h+='<li>Deux idées s\'opposent ? → <b>antithèse</b> (ou <b>oxymore</b> si les deux mots sont collés).</li>';
+  h+='<li>Est-ce trop fort ? → <b>hyperbole</b>. Trop faible ? → <b>litote</b>.</li>';
+  h+='<li>Parle-t-on à quelqu\'un ou à quelque chose ? → <b>apostrophe</b>. Une question sans réponse attendue ? → <b>interrogation rhétorique</b>.</li>';
+  h+='</ol></div>';
+  LESSON_FIG.forEach(function(f){
+    h+='<div class="card"><h3>'+esc(f.n)+'</h3>';
+    h+='<p class="def">'+esc(f.d)+'</p>';
+    h+='<p class="ex">Exemple : '+esc(f.e)+'</p>';
+    h+='<p class="muted small">💡 '+esc(f.t)+'</p></div>';
+  });
+  h+='<button class="btn" onclick="App.menu(\'defs\')">Exercice 2 : définitions</button><button class="btn alt" onclick="App.menu(\'vers\')">Exercice 1 : vers de poètes</button>';
+  appEl.innerHTML=h;
+}
+
+function renderLessonMvt(){
+  var h='<h2>Leçon · Les mouvements littéraires</h2>';
+  h+='<p class="muted">Un mouvement littéraire regroupe des auteurs qui partagent, à une même époque, des idées et une manière d\'écrire. Voici les quatre à connaître :</p>';
+  h+='<div class="timeline"><div><b>XVIe</b> · Humanisme</div><div><b>Fin XVIe – début XVIIe</b> · Baroque</div><div><b>XVIIe</b> · Classicisme</div><div><b>XVIIIe</b> · Lumières</div></div>';
+  LESSON_MVT.forEach(function(m){
+    h+='<div class="card"><h3>'+esc(m.n)+'</h3><span class="tag">'+esc(m.p)+'</span>';
+    h+='<ul style="margin:10px 0 8px;padding-left:20px">'+m.idees.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul>';
+    h+='<p class="small"><b>Auteurs et œuvres :</b> '+esc(m.aut)+'</p></div>';
+  });
+  h+='<button class="btn" onclick="App.menu(\'mvt\')">Exercice 3 : mouvements</button><button class="btn alt" onclick="App.menu(\'vf\')">Exercice 4 : vrai ou faux</button>';
+  appEl.innerHTML=h;
+}
+
+/* ============ MENU D'UN EXERCICE ============ */
+function renderMenu(id){
+  var q=quizById(id); if(!q){setView("home");return;}
+  var es=entriesOf(q);
+  var ok=filterEntries(es,"ok").length, ko=filterEntries(es,"ko").length, nw=filterEntries(es,"new").length;
+  var h='<h2>'+esc(q.title)+'</h2>'+warnBox();
+  h+='<p class="muted">'+esc(q.intro)+'</p>';
+  h+='<div class="card"><div class="bar"><span style="width:'+pct(ok,es.length)+'%"></span></div>';
+  h+='<p class="muted">'+ok+' réussie'+(ok>1?'s':'')+' · '+ko+' à retravailler · '+nw+' pas encore vue'+(nw>1?'s':'')+'</p>';
+  h+='<button class="btn" onclick="App.start(\''+id+'\',\'all\')">Tout faire ('+es.length+')</button>';
+  h+='<button class="btn warm" onclick="App.start(\''+id+'\',\'ko\')"'+(ko?'':' disabled')+'>Mes erreurs ('+ko+')</button>';
+  h+='<button class="btn alt" onclick="App.start(\''+id+'\',\'new\')"'+(nw?'':' disabled')+'>Nouvelles questions ('+nw+')</button>';
+  h+='</div>';
+  appEl.innerHTML=h;
+}
+
+/* ============ SESSION DE QUESTIONS ============ */
+function start(id,mode){
+  var q=quizById(id); if(!q) return;
+  var es=entriesOf(q);
+  if(mode==="ko") es=filterEntries(es,"ko");
+  else if(mode==="new") es=filterEntries(es,"new");
+  if(!es.length) return;
+  beginSession(es,q.title,id);
+}
+function review(){
+  var es=filterEntries(allEntries(),"ko");
+  if(!es.length) return;
+  beginSession(es,"Révision de mes erreurs",null);
+}
+function beginSession(entries,title,bestKey){
+  session={entries:shuffle(entries),i:0,score:0,title:title,bestKey:bestKey,wrong:[],opts:null,picked:null};
+  session.opts=buildOptions(session.entries[0].quiz,session.entries[0].item);
+  view={name:"question",arg:null};
+  render();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+
+function renderQuestion(picked){
+  var s=session; if(!s){setView("home");return;}
+  var e=s.entries[s.i], q=e.quiz, it=e.item;
+  var h='<p class="muted small">'+esc(s.title)+' · Question '+(s.i+1)+' / '+s.entries.length+'</p>';
+  h+='<div class="bar"><span style="width:'+pct(s.i,s.entries.length)+'%"></span></div>';
+  h+='<div class="card">';
+  if(q.id==="vers"){
+    h+='<p class="muted">Quelle est la figure de style principale ?</p>';
+    h+='<div class="verse">'+esc(it.text)+'</div><p class="cite">'+esc(it.cite)+'</p>';
+  }else if(q.id==="defs"){
+    h+='<p class="muted">Quelle figure de style correspond à cette définition ?</p><p><b>'+esc(it.text)+'</b></p>';
+  }else if(q.id==="mvt"){
+    h+='<p class="muted">À quel mouvement littéraire cela se rattache-t-il ?</p><p><b>'+esc(it.text)+'</b></p>';
+  }else{
+    h+='<p class="muted">Vrai ou faux ?</p><p><b>'+esc(it.text)+'</b></p>';
+  }
+  h+='<div class="opts">';
+  s.opts.forEach(function(o,k){
+    var cls="opt";
+    if(picked!==null){
+      if(it.answer.indexOf(o)>=0) cls+=" good";
+      else if(k===picked) cls+=" bad";
+    }
+    h+='<button class="'+cls+'" '+(picked!==null?'disabled ':'')+'onclick="App.answer('+k+')">'+esc(o)+'</button>';
+  });
+  h+='</div>';
+  if(picked!==null){
+    var ok=it.answer.indexOf(s.opts[picked])>=0;
+    h+='<div class="fb '+(ok?'good':'bad')+'">';
+    h+='<b>'+(ok?'✔ Bonne réponse !':'✘ Pas tout à fait.')+'</b> ';
+    if(!ok||it.answer.length>1){
+      h+=(it.answer.length>1?'Réponses acceptées : ':'La bonne réponse était : ')+'<b>'+it.answer.map(esc).join(' ou ')+'</b>. ';
+    }
+    h+=esc(it.explain)+'</div>';
+    h+='<button class="btn" onclick="App.next()">'+(s.i+1>=s.entries.length?'Voir mon résultat':'Question suivante')+'</button>';
+  }
+  h+='</div>';
+  appEl.innerHTML=h;
+}
+
+function answer(k){
+  var s=session; if(!s||s.picked!==null) return;
+  var e=s.entries[s.i], it=e.item;
+  var ok=it.answer.indexOf(s.opts[k])>=0;
+  s.picked=k;
+  var r=state.items[it.id]||{a:0,c:0,last:false};
+  r.a+=1; if(ok) r.c+=1; r.last=ok;
+  state.items[it.id]=r;
+  if(ok) s.score+=1; else s.wrong.push(e);
+  save();
+  renderQuestion(k);
+}
+
+function next(){
+  var s=session; if(!s||s.picked===null) return;
+  s.i+=1; s.picked=null;
+  if(s.i>=s.entries.length){
+    var p=pct(s.score,s.entries.length);
+    if(s.bestKey){ if(state.best[s.bestKey]===undefined||p>state.best[s.bestKey]){state.best[s.bestKey]=p;} save(); }
+    view={name:"end",arg:null}; render();
+  }else{
+    s.opts=buildOptions(s.entries[s.i].quiz,s.entries[s.i].item);
+    renderQuestion(null);
+  }
+  try{window.scrollTo(0,0);}catch(e){}
+}
+
+function renderEnd(){
+  var s=session; if(!s){setView("home");return;}
+  var n=s.entries.length, p=pct(s.score,n);
+  var msg=p===100?"Parfait, sans faute !":(p>=70?"Très bien, continue comme ça !":(p>=40?"C'est un bon début : relis la leçon et réessaie.":"Pas de panique : relis la leçon, puis recommence."));
+  var h='<h2>Résultat</h2><div class="card"><h3>'+s.score+' / '+n+' ('+p+' %)</h3><p>'+msg+'</p>';
+  if(s.wrong.length){
+    h+='<p class="muted">À retravailler :</p><ul style="padding-left:20px">';
+    s.wrong.forEach(function(e){
+      var t=e.item.text.replace(/\n/g," ");
+      if(t.length>90) t=t.slice(0,90)+"…";
+      h+='<li>'+esc(t)+' → <b>'+e.item.answer.map(esc).join(' ou ')+'</b></li>';
+    });
+    h+='</ul>';
+  }
+  h+='<button class="btn" onclick="App.replay()">Rejouer</button>';
+  if(s.wrong.length) h+='<button class="btn warm" onclick="App.retryWrong()">Refaire mes erreurs</button>';
+  h+='<button class="btn alt" onclick="App.go(\'home\')">Accueil</button></div>';
+  appEl.innerHTML=h;
+}
+function replay(){ if(!session) return; beginSession(session.entries,session.title,session.bestKey); }
+function retryWrong(){ if(!session||!session.wrong.length) return; beginSession(session.wrong,session.title+" (erreurs)",null); }
+
+function reset(){
+  var yes=true;
+  try{ yes=window.confirm("Effacer toute ta progression ? Cette action est définitive."); }catch(e){}
+  if(!yes) return;
+  state={items:{},best:{}};
+  save();
+  session=null;
+  setView("home");
+}
+
+/* ============ DÉMARRAGE ============ */
+window.App={go:setView,menu:function(id){setView("menu",id);},start:start,review:review,answer:answer,next:next,replay:replay,retryWrong:retryWrong,reset:reset};
+appEl=document.getElementById("app");
+navEl=document.getElementById("nav");
+load();
+render();
+})();
+</script>
+</body>
+</html>
