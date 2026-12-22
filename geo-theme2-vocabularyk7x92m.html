@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geography – Theme 2 vocabulary</title>
+<style>
+:root{
+  --bg:#f7faf8; --card:#ffffff; --ink:#26302b; --muted:#667068;
+  --accent:#2f6f5e; --accent-soft:#e3f1ec; --warm:#c0763b;
+  --good:#2f7d4f; --good-bg:#e4f4ea; --bad:#b3372f; --bad-bg:#fbe8e6; --line:#dbe7e0;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+header{background:var(--accent);color:#fff;padding:20px 16px 16px;text-align:center}
+header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:1.45rem}
+header p{margin:4px 0 0;opacity:.88;font-size:.95rem}
+.who{display:inline-block;margin-top:10px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 14px;font-size:.85rem}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-size:.95rem;color:var(--ink);cursor:pointer}
+nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{max-width:780px;margin:0 auto;padding:18px 14px 40px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;margin:6px 0 10px}
+h3{font-size:1.08rem;margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 16px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03);position:relative}
+.muted{color:var(--muted);font-size:.93rem}
+.small{font-size:.88rem}
+.btn{display:inline-block;border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;font-size:1rem;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}
+.btn.alt{background:var(--accent-soft);color:var(--accent)}
+.btn.warm{background:var(--warm)}
+.btn.good{background:var(--good)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.bar{height:10px;background:#e6efe9;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar>span{display:block;height:100%;background:var(--good);width:0}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.8rem;margin:0 6px 4px 0}
+.tag.new{background:#fff1d6;color:#8a5a00}
+.wm{position:absolute;top:8px;right:12px;font-size:.72rem;color:#a2aea6}
+.qtext{white-space:pre-line;font-weight:600;margin:6px 0 8px}
+.term{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;font-weight:600;color:var(--accent);margin:8px 0}
+.defbox{background:var(--good-bg);border-left:4px solid var(--good);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.mine{background:#f3f4f3;border-left:4px solid #b9c2bc;padding:8px 14px;border-radius:0 10px 10px 0;margin:10px 0;white-space:pre-wrap}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;font-size:1rem;cursor:pointer;color:var(--ink);font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.good{border-color:var(--good);background:var(--good-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.98rem}
+.fb.good{background:var(--good-bg)} .fb.bad{background:var(--bad-bg)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.field label{display:block;font-size:.85rem;color:var(--muted)}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;font-size:1.05rem;border:1.5px solid var(--line);border-radius:8px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input.good{border-color:var(--good);background:var(--good-bg)}
+input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.field .exp{font-size:.8rem;color:var(--bad)}
+.warn{background:#fff4d6;border:1px solid #ecd48a;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.def{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.seq{list-style:none;padding:0;margin:10px 0}
+.seq li{background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:6px 0}
+.seq li.good{background:var(--good-bg)} .seq li.bad{background:var(--bad-bg)}
+textarea.code{min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem}
+ul.clean{margin:6px 0;padding-left:20px}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}
+.stat div{background:var(--accent-soft);border-radius:10px;padding:8px 12px;min-width:92px;text-align:center}
+.stat b{display:block;font-size:1.3rem;color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 14px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Theme 2 · Development</h1>
+  <p>Geography in English · Vocabulary revision</p>
+  <span class="who" id="who"></span>
+</header>
+<nav id="nav"></nav>
+<main id="app"><div class="warn" id="boot"><b>Chargement du site…</b><br>Si ce message reste affiché, ton téléphone n'exécute pas la page (aperçu de fichier, application intégrée, lecteur sans scripts). Ouvre le lien directement dans Safari ou Chrome.<noscript><br><b>JavaScript est désactivé :</b> active-le dans les réglages du navigateur pour utiliser ce site.</noscript></div></main>
+<footer id="foot"></footer>
+
+<script>
+window.onerror=function(msg,src,line){
+  var a=document.getElementById("app");
+  if(a&&document.getElementById("boot")){
+    a.innerHTML='<div class="warn"><b>Une erreur empêche le site de s\'afficher.</b><br>Fais une capture de cet écran et envoie-la à la personne qui t\'a donné le site.<br><code>'+String(msg)+' (ligne '+line+')</code></div>';
+  }
+};
+(function(){
+"use strict";
+
+/* =====================================================================
+   PERSONNALISATION : seul endroit à modifier pour chaque client
+   ===================================================================== */
+var CONFIG={
+  // Identifiant unique de CE site (à changer pour chaque client : il sépare les mémoires)
+  siteId:"geo-theme2-demo",
+  // Texte affiché en haut et sur chaque carte.
+  // Formule personnelle : "Préparé pour : Léa M."   Formule classe : "Classe de 2nde 4"
+  label:"Préparé pour : Prénom N.",
+  // Facultatif : date d'information (affichage seulement, ne bloque jamais rien). "" = rien.
+  supportUntil:"",
+  // Nombre maximum de nouvelles cartes introduites par jour (la recherche conseille 5 à 10)
+  newPerDay:8
+};
+var INTERVALS=[1,3,7,21];   // jours entre deux révisions réussies : J+1, J+3, J+7, J+21
+
+/* ============ CARTES : terme, définition (fiche du cours « Theme 2 ») ============ */
+var CATS=["Development & globalisation","Transitions","Environment","Economy","Human indicators","Population study"];
+var CARD_DATA=[
+ [0,"development","Economic growth (GDP) + human development (HDI): better income, standard of living and quality of life."],
+ [0,"globalisation","Massive economic, human and information flows interconnecting the world: more world trade and international mobility (migrants and tourists)."],
+ [0,"developing country","Low-medium GDP + low-medium HDI."],
+ [0,"emerging country","Medium-high GDP + low-medium HDI."],
+ [0,"developed country","High GDP + high HDI."],
+ [0,"sustainable development","Shared economic growth + social welfare + environmental conservation."],
+ [1,"demographic transition","Change from a high to a low natality and mortality, with a population boom (high population growth). Mortality falls first, then natality."],
+ [1,"urban transition","Shift from a mostly rural to a mainly urban population (rural-urban migration, urbanisation)."],
+ [1,"economic transition","Change from an economy driven first by farming, then by manufacturing and last by services."],
+ [1,"energy transition","Giving up fossil fuels and using clean, renewable energies to decarbonise activities."],
+ [1,"environmental transition","Reducing environmental damage with new ways of producing and consuming."],
+ [1,"agricultural transition","Shift from subsistence to industrial farming and then to more sustainable practices like organic farming."],
+ [1,"tourist transition","Progress towards a more accessible and sustainable tourism (from elite tourism to mass tourism to ecotourism)."],
+ [2,"climate change","Extreme weather driven by global warming, due to increasing greenhouse gas (GHG) emissions from human activity."],
+ [2,"pressure on resources","Natural resources strained by damaging practices (pollution, waste or overuse)."],
+ [2,"green tourism (ecotourism)","Tourism that supports environmental conservation, social inclusion and local economies, so it is sustainable."],
+ [3,"GDP","Gross Domestic Product: the total value of goods and services produced by a country in a year."],
+ [3,"GDP per capita","The GDP divided by the total number of people living in that country in a year."],
+ [3,"LEDC","Less Economically Developed Country: low GNP, high birth rates, falling death rates, low levels of literacy, limited access to safe water and sanitation."],
+ [3,"MEDC","More Economically Developed Country: high GNP, low birth and death rates, high levels of literacy, exports mainly manufactured goods, most people have access to safe water and sanitation."],
+ [3,"primary sector","Farming."],
+ [3,"secondary sector","Manufacturing."],
+ [3,"tertiary sector","Services."],
+ [3,"quaternary sector","Knowledge-based services."],
+ [4,"HDI","Human Development Index: a statistical composite index of life expectancy, education (years of schooling) and per capita income, used to rank countries into four tiers of human development."],
+ [4,"life expectancy","The average age to which a person lives, e.g. 79 in the UK and 48 in Kenya."],
+ [4,"infant mortality rate","The number of babies, per 1000 live births, who die under the age of one. This is 5 in the UK and 61 in Kenya."],
+ [4,"poverty indices","The percentage of people living below the poverty level, or on very small incomes (e.g. under £1 per day)."],
+ [4,"access to basic services","The availability of services necessary for a healthy life, such as clean water and sanitation."],
+ [4,"access to healthcare","Takes into account statistics such as how many doctors there are for every patient."],
+ [4,"access to education","Measures how many people attend primary school, secondary school and higher education."],
+ [4,"literacy rate","The percentage of adults who can read and write. This is 99 per cent in the UK, 85 per cent in Kenya and 60 per cent in India."],
+ [4,"male/female equality","Compares statistics such as the literacy rates and employment between the sexes."],
+ [5,"demography","The study of population growth and structure. It compares birth rates to death rates, life expectancy and urban and rural ratios."],
+ [5,"birth rate","The number of live births per 1000 of the population (11 in the UK, 40 in Kenya)."],
+ [5,"fertility rate","The average number of children per woman."],
+ [5,"death rate","The number of deaths per 1000 of the population."],
+ [5,"natural growth","Birth rate minus death rate."],
+ [5,"migration","A permanent change of residence."],
+ [5,"immigrant","A person moving into a country."],
+ [5,"emigrant","A person leaving a country."],
+ [5,"population density","The number of people per km²."]
+];
+var CARDS=CARD_DATA.map(function(r,i){return {id:"c"+(i+1),cat:CATS[r[0]],term:r[1],def:r[2]};});
+
+/* ============ OUTILS DE DÉFINITION DES EXERCICES ============ */
+function ext(o,x){if(x){for(var k in x){o[k]=x[k];}}return o;}
+function S(text,ans,opts,exp,x){return ext({t:"single",text:text,ans:[].concat(ans),opts:opts,exp:exp},x);}
+function N(text,fields,exp){return {t:"nums",text:text,fields:fields,exp:exp};}
+function TY(text,ans,exp){return {t:"typed",text:text,ans:ans,exp:exp};}
+function OR(text,items,exp){return {t:"order",text:text,items:items,exp:exp};}
+var TF=["True","False"];
+function TFQ(text,ans,exp){return S(text,ans,TF,exp,{fixed:true});}
+var CTRY=["Developing country","Emerging country","Developed country"];
+var SECT=["Primary sector","Secondary sector","Tertiary sector","Quaternary sector"];
+var DEV2=["MEDC","LEDC"];
+var POORRICH=["Poorer, developing countries","Richer, developed countries"];
+function PR(text,ans,exp){return S(text,ans,POORRICH,exp,{fixed:true});}
+function ML(text,ans,exp){return S(text,ans,DEV2,exp,{fixed:true});}
+
+/* ============ EXERCICES ============ */
+var MODS=[
+ {id:"m1",title:"Find the term",intro:"Lis la définition et écris le terme en anglais. Une petite faute d'orthographe est tolérée, mais corrige-la en lisant la réponse.",
+  items:[
+   TY("The study of population growth and structure.",["demography"],"Demography compares birth rates to death rates, life expectancy and urban and rural ratios."),
+   TY("Birth rate minus death rate.",["natural growth"],"Natural growth = birth rate − death rate."),
+   TY("The average number of children per woman.",["fertility rate"],"Fertility rate = average number of children per woman."),
+   TY("A person leaving a country.",["emigrant"],"An emigrant leaves a country; an immigrant moves into a country."),
+   TY("A person moving into a country.",["immigrant"],"An immigrant moves into a country; an emigrant leaves it."),
+   TY("A permanent change of residence.",["migration"],"Migration = a permanent change of residence."),
+   TY("The number of people per km².",["population density"],"Population density = number of people per km²."),
+   TY("The percentage of adults who can read and write.",["literacy rate","literacy"],"Literacy rate: 99 % in the UK, 85 % in Kenya and 60 % in India (figures from the course sheet)."),
+   TY("The total value of goods and services produced by a country in a year.",["GDP","gross domestic product"],"GDP = Gross Domestic Product."),
+   TY("The GDP divided by the total number of people living in that country in a year.",["GDP per capita"],"GDP per capita = GDP ÷ population."),
+   TY("The average age to which a person lives.",["life expectancy"],"Life expectancy: 79 in the UK and 48 in Kenya (figures from the course sheet)."),
+   TY("The number of babies, per 1000 live births, who die under the age of one.",["infant mortality rate","infant mortality"],"Infant mortality rate: 5 in the UK and 61 in Kenya (figures from the course sheet)."),
+   TY("Shift from a mostly rural to a mainly urban population.",["urban transition"],"The urban transition: rural-urban migration and urbanisation."),
+   TY("Giving up fossil fuels and using clean, renewable energies.",["energy transition"],"The energy transition decarbonises activities."),
+   TY("Shift from subsistence to industrial farming and then to more sustainable practices like organic farming.",["agricultural transition"],"The agricultural transition."),
+   TY("Tourism that supports environmental conservation, social inclusion and local economies.",["ecotourism","green tourism","eco tourism","eco-tourism"],"Green tourism (ecotourism) is sustainable."),
+   TY("Massive economic, human and information flows interconnecting the world.",["globalisation","globalization"],"Globalisation: more world trade and international mobility."),
+   TY("A statistical composite index of life expectancy, education and per capita income, used to rank countries into four tiers.",["HDI","human development index"],"HDI = Human Development Index.")
+  ]},
+ {id:"m2",title:"Numbers from the sheet",intro:"Les valeurs de la fiche à connaître par cœur (Royaume-Uni, Kenya, Inde). Ce sont les chiffres de ta fiche de cours.",
+  items:[
+   N("Life expectancy (en années) : donne la valeur pour chaque pays.",[["UK",79],["Kenya",48]],"Selon ta fiche : 79 ans au Royaume-Uni et 48 au Kenya."),
+   N("Infant mortality rate (pour 1000 naissances vivantes) : donne la valeur pour chaque pays.",[["UK",5],["Kenya",61]],"Selon ta fiche : 5 au Royaume-Uni et 61 au Kenya."),
+   N("Birth rate (pour 1000 habitants) : donne la valeur pour chaque pays.",[["UK",11],["Kenya",40]],"Selon ta fiche : 11 au Royaume-Uni et 40 au Kenya."),
+   N("Literacy rate (en %) : donne la valeur pour chaque pays.",[["UK",99],["Kenya",85],["India",60]],"Selon ta fiche : 99 % au Royaume-Uni, 85 % au Kenya, 60 % en Inde.")
+  ]},
+ {id:"m3",title:"Put the stages in order",intro:"Touche les étapes dans le bon ordre, de la première à la dernière.",
+  items:[
+   OR("Economic transition : l'économie est d'abord tirée par…",["Farming","Manufacturing","Services"],"Farming → manufacturing → services."),
+   OR("Agricultural transition :",["Subsistence farming","Industrial farming","Organic farming"],"Subsistence → industrial → organic farming."),
+   OR("Tourist transition :",["Elite tourism","Mass tourism","Ecotourism"],"Elite tourism → mass tourism → ecotourism."),
+   OR("Demographic transition :",["High mortality and natality: slow population growth","Mortality then natality falls: high population growth","Low mortality and natality: slow population growth"],"The population boom happens in the middle, when mortality has fallen but natality is still high.")
+  ]},
+ {id:"m4",title:"MEDC or LEDC?",intro:"D'après la carte de ta fiche (MEDC = pays riches, LEDC = pays moins développés).",
+  items:[
+   ML("High GNP.","MEDC","MEDCs have a high GNP."),
+   ML("Low birth and death rates.","MEDC","MEDCs have low birth and death rates."),
+   ML("High levels of literacy.","MEDC","MEDCs have high levels of literacy."),
+   ML("Export mainly manufactured goods.","MEDC","MEDCs export mainly manufactured goods."),
+   ML("Most people have access to safe water and sanitation.","MEDC","This is a characteristic of MEDCs."),
+   ML("Low GNP.","LEDC","LEDCs have a low GNP."),
+   ML("High birth rates.","LEDC","LEDCs have high birth rates."),
+   ML("Falling death rates.","LEDC","LEDCs have falling death rates."),
+   ML("Low levels of literacy.","LEDC","LEDCs have low levels of literacy."),
+   ML("Limited access to safe water and sanitation.","LEDC","This is a characteristic of LEDCs."),
+   ML("The age-sex pyramid shows a large proportion of children and few old people.","LEDC","This wide-based pyramid is typical of LEDCs."),
+   ML("The age-sex pyramid shows a larger proportion of elderly people.","MEDC","This is typical of MEDCs."),
+   ML("Most of the population lives in rural areas.","LEDC","In LEDCs, most people live in the countryside."),
+   ML("Most people are employed in the tertiary sector.","MEDC","In MEDCs, the highest percentage work in services."),
+   ML("Most people are employed in the primary sector.","LEDC","In LEDCs, most jobs are in farming.")
+  ]},
+ {id:"m5",title:"Poorer or richer countries?",intro:"Reconnais les deux colonnes du tableau comparatif de ta fiche (jobs, population, healthcare, education, transport).",
+  items:[
+   PR("Most jobs are in the primary sector, especially farming.","Poorer, developing countries","Jobs in poorer countries: mostly primary sector."),
+   PR("Very few people have primary sector jobs; the highest percentage work in tertiary employment.","Richer, developed countries","Jobs in richer countries: mostly tertiary sector."),
+   PR("Many children die at an early age, and life expectancy is short.","Poorer, developing countries","Population in poorer countries: high birth and death rates, rapid population growth."),
+   PR("Few children die young and people have a long life expectancy.","Richer, developed countries","Population in richer countries: low birth and death rates, slow growth."),
+   PR("There are few doctors, nurses or hospitals.","Poorer, developing countries","Healthcare is poor in poorer countries."),
+   PR("There are many hospitals, trained nurses and doctors.","Richer, developed countries","Healthcare is good in richer countries."),
+   PR("There is a shortage of schools, teachers and resources. Many adults are unable to read or write.","Poorer, developing countries","Education in poorer countries lacks resources."),
+   PR("Every child has the opportunity to attend school. Almost all adults can read and write.","Richer, developed countries","Education is well funded in richer countries."),
+   PR("Rural transport is poor and urban transport is congested and old.","Poorer, developing countries","Movement is difficult: businesses and industries suffer."),
+   PR("Most places have efficient transport links with cars, buses, planes and trains.","Richer, developed countries","Good accessibility helps industrial growth.")
+  ]},
+ {id:"m6",title:"Country types and sectors",intro:"Developing, emerging ou developed ? Primary, secondary, tertiary ou quaternary ?",
+  items:[
+   S("Low-medium GDP + low-medium HDI.",CTRY[0],CTRY,"Developing country: low-medium GDP and low-medium HDI.",{fixed:true}),
+   S("Medium-high GDP + low-medium HDI.",CTRY[1],CTRY,"Emerging country: medium-high GDP but still low-medium HDI.",{fixed:true}),
+   S("High GDP + high HDI.",CTRY[2],CTRY,"Developed country: high GDP and high HDI.",{fixed:true}),
+   S("Farming.",SECT[0],SECT,"Primary sector = farming.",{fixed:true}),
+   S("Manufacturing.",SECT[1],SECT,"Secondary sector = manufacturing.",{fixed:true}),
+   S("Services.",SECT[2],SECT,"Tertiary sector = services.",{fixed:true}),
+   S("Knowledge-based services.",SECT[3],SECT,"Quaternary sector = knowledge-based services.",{fixed:true})
+  ]},
+ {id:"m7",title:"True or false?",intro:"Décide si l'affirmation est exacte, d'après ta fiche.",
+  items:[
+   TFQ("Natural growth is the birth rate plus the death rate.","False","Natural growth = birth rate minus death rate."),
+   TFQ("The fertility rate is the average number of children per woman.","True","That is the definition of the fertility rate."),
+   TFQ("An emigrant is a person moving into a country.","False","An emigrant leaves a country. An immigrant moves into a country."),
+   TFQ("GDP per capita is the GDP divided by the number of people living in the country.","True","GDP per capita = GDP ÷ population."),
+   TFQ("The HDI combines life expectancy, education and per capita income.","True","These are the three indicators of the HDI."),
+   TFQ("The energy transition means using more fossil fuels.","False","It means giving up fossil fuels for clean, renewable energies."),
+   TFQ("In the demographic transition, mortality falls first and natality falls afterwards.","True","This is why the population grows fast in the middle stage."),
+   TFQ("The urban transition is the shift from a mostly urban to a mainly rural population.","False","It is the opposite: from mostly rural to mainly urban."),
+   TFQ("The literacy rate is the percentage of adults who can read and write.","True","That is the definition of the literacy rate."),
+   TFQ("Population density is the number of people per km².","True","That is the definition of population density."),
+   TFQ("The tertiary sector is manufacturing.","False","The tertiary sector is services. Manufacturing is the secondary sector."),
+   TFQ("Ecotourism supports environmental conservation and local economies.","True","That is what makes it sustainable."),
+   TFQ("The infant mortality rate counts the babies who die under the age of five.","False","It counts babies who die under the age of one, per 1000 live births.")
+  ]}
+];
+MODS.forEach(function(m){m.items.forEach(function(it,i){it.id=m.id+"-"+(i+1);});});
+
+/* ============ MÉMOIRE ============ */
+var STORE_KEY="revisions-"+CONFIG.siteId;
+var state={cards:{},items:{},best:{},intro:{day:-1,count:0}};
+var storageOK=true;
+var dayOverride=null;
+function today(){
+  if(dayOverride!==null)return dayOverride;
+  var d=new Date();
+  return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+}
+function load(){
+  try{
+    localStorage.setItem("__t","1");localStorage.removeItem("__t");
+    var raw=localStorage.getItem(STORE_KEY);
+    if(raw){var o=JSON.parse(raw);
+      if(o&&o.cards)state.cards=o.cards;if(o&&o.items)state.items=o.items;if(o&&o.best)state.best=o.best;if(o&&o.intro)state.intro=o.intro;}
+  }catch(e){storageOK=false;}
+}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){storageOK=false;}}
+
+/* ============ OUTILS ============ */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function modById(id){for(var i=0;i<MODS.length;i++){if(MODS[i].id===id)return MODS[i];}return null;}
+function entriesOf(m){return m.items.map(function(it){return {mod:m,item:it};});}
+function allEntries(){var o=[];MODS.forEach(function(m){o=o.concat(entriesOf(m));});return o;}
+function istatus(it){var r=state.items[it.id];if(!r)return"new";return r.last?"ok":"ko";}
+function filt(es,st){return es.filter(function(e){return istatus(e.item)===st;});}
+function pct(a,b){return b?Math.round(100*a/b):0;}
+function plural(n,w,wp){return n+" "+(n>1?(wp||w+"s"):w);}
+function norm(s){
+  s=String(s||"").toLowerCase();
+  try{s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e){}
+  return s.replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").replace(/^ | $/g,"");
+}
+function lev(a,b){
+  var m=a.length,n=b.length,i,j,d=[];
+  for(i=0;i<=m;i++){d[i]=[i];}
+  for(j=1;j<=n;j++){d[0][j]=j;}
+  for(i=1;i<=m;i++){for(j=1;j<=n;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+  }}
+  return d[m][n];
+}
+/* 2 = exact, 1 = faute d'orthographe tolérée, 0 = faux */
+function matchTyped(input,answers){
+  var n=norm(input);if(!n)return {r:0};
+  var close=null;
+  for(var i=0;i<answers.length;i++){
+    var a=norm(answers[i]);
+    if(n===a)return {r:2,ans:answers[i]};
+    var tol=a.length>=12?2:(a.length>=6?1:0);
+    if(tol&&lev(n,a)<=tol&&!close)close=answers[i];
+  }
+  return close?{r:1,ans:close}:{r:0};
+}
+function buildOpts(it){
+  if(it.t!=="single")return null;
+  if(it.fixed)return it.opts.slice();
+  return shuffle(it.opts);
+}
+
+/* ============ NAVIGATION ============ */
+var view={name:"home",arg:null},session=null,cs=null,appEl,navEl;
+function setView(n,a){view={name:n,arg:a||null};render();try{window.scrollTo(0,0);}catch(e){}}
+function renderNav(){
+  var it=[["home","Accueil"],["method","Méthode"],["save","Ma progression"]];
+  navEl.innerHTML=it.map(function(x){return '<button class="'+(view.name===x[0]?"on":"")+'" onclick="App.go(\''+x[0]+'\')">'+x[1]+'</button>';}).join("");
+}
+function render(){
+  renderNav();
+  var v=view.name;
+  if(v==="home")renderHome();
+  else if(v==="method")renderMethod();
+  else if(v==="save")renderSave("");
+  else if(v==="menu")renderMenu(view.arg);
+  else if(v==="card")renderCard();
+  else if(v==="cardend")renderCardEnd();
+  else if(v==="question")renderQuestion();
+  else if(v==="end")renderEnd();
+}
+function warnBox(){return storageOK?"":'<div class="warn">⚠️ Ton navigateur bloque l\'enregistrement : ta progression ne sera pas conservée. Essaie un autre navigateur ou désactive la navigation privée.</div>';}
+
+/* ============ PLANNING DES CARTES (répétition espacée) ============ */
+function dailyPlan(){
+  var t=today(),due=[],fresh=[];
+  CARDS.forEach(function(c){var s=state.cards[c.id];if(!s)fresh.push(c);else if(s.due<=t)due.push(c);});
+  var introToday=(state.intro&&state.intro.day===t)?state.intro.count:0;
+  var left=Math.max(0,CONFIG.newPerDay-introToday);
+  return {due:due,fresh:fresh.slice(0,left),freshTotal:fresh.length,introToday:introToday};
+}
+function cardCounts(){
+  var n=0,learning=0,solid=0;
+  CARDS.forEach(function(c){var s=state.cards[c.id];if(!s)n++;else if(s.b>=4)solid++;else learning++;});
+  return {fresh:n,learning:learning,solid:solid};
+}
+function dueOn(day){var k=0;CARDS.forEach(function(c){var s=state.cards[c.id];if(s&&s.due<=day)k++;});return k;}
+function lateCount(){var t=today(),k=0;CARDS.forEach(function(c){var s=state.cards[c.id];if(s&&s.due<t)k++;});return k;}
+function schedule(c,ok){
+  var t=today(),s=state.cards[c.id],isNew=!s;
+  if(!s)s={b:0,due:t,seen:0,ok:0,last:false};
+  s.seen+=1;
+  if(ok){s.ok+=1;s.b=Math.min(s.b+1,4);s.due=t+INTERVALS[s.b-1];}
+  else{s.b=0;s.due=t+1;}
+  s.last=ok;state.cards[c.id]=s;
+  if(isNew){if(!state.intro||state.intro.day!==t)state.intro={day:t,count:0};state.intro.count+=1;}
+  save();
+}
+
+/* ============ ACCUEIL ============ */
+function renderHome(){
+  var p=dailyPlan(),cc=cardCounts(),total=p.due.length+p.fresh.length;
+  var h='<h2>Bienvenue !</h2>'+warnBox();
+  var late=lateCount();
+  h+='<div class="card"><h3>Ta séance conseillée du jour</h3>';
+  if(total){
+    h+='<div class="stat"><div><b>'+p.due.length+'</b>à revoir</div><div><b>'+p.fresh.length+'</b>nouvelle'+(p.fresh.length>1?'s':'')+'</div><div><b>≈ '+Math.max(1,Math.ceil(total*0.6))+' min</b>durée</div></div>';
+    h+='<button class="btn" onclick="App.daily()">Commencer la séance conseillée</button>';
+    h+='<p class="muted small">On te conseille de la faire aujourd\'hui : revoir un peu chaque jour est ce qui aide le plus à retenir sur la durée, et même 5 minutes comptent. Rien n\'est obligatoire : tu peux t\'arrêter quand tu veux.</p>';
+  }else if(cc.fresh===0&&cc.learning+cc.solid===CARDS.length){
+    h+='<p class="muted">Tout est à jour pour aujourd\'hui. 🎉 On te conseille de revenir demain : '+plural(dueOn(today()+1),'carte')+' à revoir.</p>';
+  }else{
+    h+='<p class="muted">Tu as fait ta séance conseillée d\'aujourd\'hui, bravo ! Le mieux est de revenir demain pour la suite.</p>';
+  }
+  if(late>0)h+='<div class="warn">⏰ '+late+(late>1?' cartes sont':' carte est')+' en retard. Plus on attend, plus on oublie : on te conseille de les revoir aujourd\'hui (elles sont dans ta séance).</div>';
+  if(!p.fresh.length&&p.freshTotal>0){
+    h+='<p class="muted small">Tu veux apprendre plus ? Tu peux, mais au-delà de '+CONFIG.newPerDay+' nouvelles cartes par jour on retient moins bien : on te conseille plutôt de t\'arrêter là. C\'est toi qui décides.</p>';
+    h+='<button class="btn alt" onclick="App.more()">Apprendre '+plural(Math.min(CONFIG.newPerDay,p.freshTotal),'carte')+' de plus</button>';
+  }
+  h+='</div>';
+  h+='<div class="card"><h3>Tes cartes</h3><div class="bar"><span style="width:'+pct(cc.solid,CARDS.length)+'%"></span></div>';
+  h+='<p class="muted">'+cc.solid+' bien retenues · '+cc.learning+' en cours · '+cc.fresh+' pas encore vues (sur '+CARDS.length+')</p></div>';
+  h+='<h2>Réviser librement</h2><div class="card"><p class="muted small">Pour parcourir un thème ou tout revoir avant le contrôle. Ce mode ne change pas ton planning.</p>';
+  CATS.forEach(function(c){h+='<button class="btn alt" onclick="App.free(\''+esc(c)+'\')">'+esc(c)+'</button>';});
+  h+='<button class="btn" onclick="App.free(\'all\')">Toutes les cartes</button></div>';
+  h+='<h2>Exercices</h2><div class="grid">';
+  MODS.forEach(function(m,i){
+    var es=entriesOf(m),mo=filt(es,"ok").length,best=state.best[m.id];
+    h+='<div class="card"><h3>'+(i+1)+'. '+esc(m.title)+'</h3><div class="bar"><span style="width:'+pct(mo,es.length)+'%"></span></div>';
+    h+='<p class="muted">'+mo+' / '+es.length+' réussies'+(best!==undefined?' · meilleur score : '+best+' %':'')+'</p>';
+    h+='<button class="btn" onclick="App.menu(\''+m.id+'\')">Commencer</button></div>';
+  });
+  var ko=filt(allEntries(),"ko").length;
+  h+='</div><div class="card"><button class="btn warm" onclick="App.review()"'+(ko?'':' disabled')+'>Refaire mes erreurs d\'exercices ('+ko+')</button><button class="btn alt" onclick="App.go(\'method\')">Comment réviser ?</button><button class="btn alt" onclick="App.go(\'save\')">Sauvegarder ma progression</button></div>';
+  appEl.innerHTML=h;
+}
+
+/* ============ MÉTHODE ============ */
+function renderMethod(){
+  var h='<h2>Conseils pour réviser efficacement</h2><p class="muted">Ce site est construit sur ce que montrent les études sur la mémoire. Ce sont des conseils : rien n\'est obligatoire, c\'est toi qui décides. Mais si tu les suis, tu retiendras plus avec moins d\'effort.</p>';
+  var tips=[
+   ["Teste-toi avant de relire","On te conseille d'écrire la définition de mémoire, puis de comparer avec la bonne réponse. Relire donne l'impression de savoir, mais retenir demande de faire l'effort de se rappeler."],
+   ["Reviens souvent, par petites séances","On te conseille 10 à 15 minutes par jour plutôt qu'une soirée la veille. Le site te propose chaque jour une séance conseillée (cartes à revoir le lendemain, puis à J+3, J+7 et J+21). Même 5 minutes comptent, et tu peux t'arrêter quand tu veux."],
+   ["Pas trop de mots d'un coup","Le rythme conseillé est de "+CONFIG.newPerDay+" nouvelles cartes par jour. Tu peux en apprendre plus si tu veux, mais tu risques d'en oublier plus : peu de mots bien retenus valent mieux qu'une longue liste oubliée."],
+   ["Les erreurs sont utiles","Une carte ratée revient plus vite. On te conseille de ne pas regarder la réponse avant d'avoir essayé, même si tu hésites : l'essai est ce qui fait progresser."],
+   ["Varie les exercices","Retrouver le terme, remettre dans l'ordre, classer, compléter les chiffres : chaque exercice te fait retrouver les mots autrement."],
+   ["Avant le contrôle","La veille, on te conseille de faire « Toutes les cartes » en mode libre puis de refaire tes erreurs d'exercices. Ce site ne peut pas t'envoyer de rappel : une alarme quotidienne sur ton téléphone t'aidera à garder le rythme."]
+  ];
+  tips.forEach(function(t,i){h+='<div class="card"><h3>'+(i+1)+'. '+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div>';});
+  h+='<button class="btn" onclick="App.go(\'home\')">Retour à l\'accueil</button>';
+  appEl.innerHTML=h;
+}
+
+/* ============ SÉANCE DE CARTES ============ */
+function daily(){
+  var p=dailyPlan();
+  var q=shuffle(p.due).concat(p.fresh);
+  if(!q.length)return;
+  beginCards(q,"Séance du jour",true);
+}
+function more(){
+  var q=CARDS.filter(function(c){return !state.cards[c.id];}).slice(0,CONFIG.newPerDay);
+  if(!q.length)return;
+  beginCards(q,"Nouvelles cartes en plus",true);
+}
+function stopCards(){
+  if(!cs)return;
+  cs.stopped=true;view={name:"cardend",arg:null};render();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function free(cat){
+  var q=CARDS.filter(function(c){return cat==="all"||c.cat===cat;});
+  if(!q.length)return;
+  beginCards(shuffle(q),cat==="all"?"Toutes les cartes":cat,false);
+}
+function beginCards(q,title,spaced){
+  cs={queue:q.slice(),i:0,title:title,spaced:spaced,first:{},ok:0,tot:0,fail:[],newSeen:0,text:"",phase:"recall",graded:false,skip:false,retries:{}};
+  prepCard();
+  view={name:"card",arg:null};render();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function prepCard(){
+  var c=cs.queue[cs.i];
+  cs.text="";cs.graded=false;cs.skip=false;cs.hint=false;
+  cs.isNew=cs.spaced&&!state.cards[c.id]&&!cs.first.hasOwnProperty(c.id);
+  cs.phase=cs.isNew?"study":"recall";
+}
+function renderCard(){
+  if(!cs){setView("home");return;}
+  var c=cs.queue[cs.i];
+  var h='<p class="muted small">'+esc(cs.title)+' · Carte '+(cs.i+1)+' / '+cs.queue.length+(cs.spaced?'':' · mode libre')+'</p><div class="bar"><span style="width:'+pct(cs.i,cs.queue.length)+'%"></span></div>';
+  h+='<div class="card"><span class="wm">'+esc(CONFIG.label)+'</span><span class="tag">'+esc(c.cat)+'</span>'+(cs.isNew?'<span class="tag new">Nouvelle carte</span>':'');
+  h+='<div class="term">'+esc(c.term)+'</div>';
+  if(cs.phase==="study"){
+    h+='<p class="muted">Lis bien la définition, puis on te teste tout de suite.</p><div class="defbox">'+esc(c.def)+'</div>';
+    h+='<button class="btn" onclick="App.studied()">J\'ai lu : teste-moi</button>';
+  }else if(cs.phase==="recall"){
+    h+='<p class="muted">Écris de mémoire ce que tu sais (en anglais ou avec tes mots), même si tu hésites. Tu verras la réponse ensuite.</p>';
+    if(cs.hint)h+='<div class="warn">Écris quelques mots, même une simple idée : essayer d\'abord aide à mieux retenir. Sinon, appuie sur « Je ne sais pas ».</div>';
+    h+='<textarea id="ans" placeholder="Ta réponse…" oninput="App.cardText(this.value)">'+esc(cs.text)+'</textarea>';
+    h+='<button class="btn" onclick="App.reveal()">Vérifier</button><button class="btn alt" onclick="App.dontKnow()">Je ne sais pas</button>';
+  }else{
+    if(cs.skip)h+='<p class="muted">Pas de souci : voici la réponse, relis-la bien. Cette carte reviendra bientôt.</p>';
+    else if(cs.text.replace(/\s/g,"")!=="")h+='<p class="muted small">Ta réponse :</p><div class="mine">'+esc(cs.text)+'</div>';
+    h+='<p class="muted small">La réponse du cours :</p><div class="defbox">'+esc(c.def)+'</div>';
+    if(cs.skip||cs.graded){
+      h+='<button class="btn" onclick="App.nextCard()">'+(cs.i+1>=cs.queue.length?'Terminer':'Carte suivante')+'</button>';
+    }else{
+      h+='<p><b>Tu savais l\'essentiel ?</b></p><button class="btn good" onclick="App.grade(true)">✔ Je savais</button><button class="btn bad" onclick="App.grade(false)">✘ À revoir</button>';
+    }
+  }
+  h+='</div><button class="btn alt" onclick="App.stopCards()">Arrêter la séance ici</button><span class="muted small">Ta progression est enregistrée : tu peux reprendre quand tu veux.</span>';
+  appEl.innerHTML=h;
+}
+function cardText(v){if(cs)cs.text=v;}
+function studied(){if(cs&&cs.phase==="study"){cs.phase="recall";renderCard();}}
+function reveal(){
+  if(!cs||cs.phase!=="recall")return;
+  if(cs.text.replace(/\s/g,"")===""){cs.hint=true;renderCard();return;}
+  cs.phase="revealed";renderCard();
+}
+function dontKnow(){
+  if(!cs||cs.phase!=="recall")return;
+  cs.phase="revealed";cs.skip=true;applyResult(false);renderCard();
+}
+function grade(ok){
+  if(!cs||cs.phase!=="revealed"||cs.graded||cs.skip)return;
+  applyResult(ok);renderCard();
+}
+function applyResult(ok){
+  var c=cs.queue[cs.i];
+  if(!cs.first.hasOwnProperty(c.id)){
+    cs.first[c.id]=ok;cs.tot+=1;
+    if(ok)cs.ok+=1;else cs.fail.push(c);
+    if(cs.isNew)cs.newSeen+=1;
+    if(cs.spaced)schedule(c,ok);
+  }
+  if(!ok&&(cs.retries[c.id]||0)<2){cs.retries[c.id]=(cs.retries[c.id]||0)+1;cs.queue.push(c);}
+  cs.graded=true;
+}
+function nextCard(){
+  if(!cs||!cs.graded)return;
+  cs.i+=1;
+  if(cs.i>=cs.queue.length){view={name:"cardend",arg:null};render();}
+  else{prepCard();renderCard();}
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function renderCardEnd(){
+  if(!cs){setView("home");return;}
+  var h='<h2>'+(cs.stopped?'Séance interrompue':'Séance terminée')+'</h2><div class="card"><span class="wm">'+esc(CONFIG.label)+'</span>';
+  if(cs.tot===0){
+    h+='<p>Aucune carte notée cette fois. Pas de souci : tu peux reprendre quand tu veux.</p>';
+  }else{
+    h+='<h3>'+cs.ok+' / '+cs.tot+' cartes sues du premier coup</h3>';
+    h+='<div class="bar"><span style="width:'+pct(cs.ok,cs.tot)+'%"></span></div>';
+  }
+  if(cs.fail.length){
+    h+='<p class="muted">À retravailler :</p><ul class="clean">'+cs.fail.map(function(c){return '<li><b>'+esc(c.term)+'</b></li>';}).join("")+'</ul>';
+  }
+  var pl=dailyPlan(),left=pl.due.length+pl.fresh.length;
+  if(cs.spaced){
+    var tomorrow=dueOn(today()+1);
+    h+='<p class="muted">On te conseille de revenir <b>demain</b> ('+plural(tomorrow,'carte')+' à revoir'+(pl.fresh.length?'':', plus de nouvelles cartes')+') : revoir un peu chaque jour est ce qui aide le plus.</p>';
+  }else{
+    h+='<p class="muted small">Mode libre : ton planning n\'a pas changé.</p>';
+  }
+  h+='<button class="btn" onclick="App.go(\'home\')">Accueil</button>';
+  if(cs.spaced&&left>0)h+='<button class="btn alt" onclick="App.daily()">'+(cs.stopped?'Reprendre la séance conseillée':'Continuer la séance conseillée')+'</button>';
+  else if(cs.spaced&&pl.freshTotal>0)h+='<button class="btn alt" onclick="App.more()">'+plural(Math.min(CONFIG.newPerDay,pl.freshTotal),'carte')+' de plus (facultatif)</button>';
+  appEl.innerHTML=h+'</div>';
+}
+
+/* ============ EXERCICES ============ */
+function renderMenu(id){
+  var m=modById(id);if(!m){setView("home");return;}
+  var es=entriesOf(m),ok=filt(es,"ok").length,ko=filt(es,"ko").length,nw=filt(es,"new").length;
+  var h='<h2>'+esc(m.title)+'</h2>'+warnBox()+'<p class="muted">'+esc(m.intro)+'</p>';
+  h+='<div class="card"><div class="bar"><span style="width:'+pct(ok,es.length)+'%"></span></div><p class="muted">'+ok+' réussie'+(ok>1?'s':'')+' · '+ko+' à retravailler · '+nw+' pas encore vue'+(nw>1?'s':'')+'</p>';
+  h+='<button class="btn" onclick="App.start(\''+id+'\',\'all\')">Tout faire ('+es.length+')</button>';
+  h+='<button class="btn warm" onclick="App.start(\''+id+'\',\'ko\')"'+(ko?'':' disabled')+'>Mes erreurs ('+ko+')</button>';
+  h+='<button class="btn alt" onclick="App.start(\''+id+'\',\'new\')"'+(nw?'':' disabled')+'>Nouvelles questions ('+nw+')</button></div>';
+  appEl.innerHTML=h;
+}
+function start(id,mode){
+  var m=modById(id);if(!m)return;
+  var es=entriesOf(m);
+  if(mode==="ko")es=filt(es,"ko");else if(mode==="new")es=filt(es,"new");
+  if(!es.length)return;
+  begin(es,m.title,id);
+}
+function review(){var es=filt(allEntries(),"ko");if(!es.length)return;begin(es,"Mes erreurs d'exercices",null);}
+function prepare(s){
+  var it=s.entries[s.i].item;
+  s.opts=buildOpts(it);s.vals={};s.seq=[];s.order=null;s.res=null;s.typed="";s.hint=false;
+  if(it.t==="order"){
+    var idx=it.items.map(function(x,i){return i;}),tries=0,sh;
+    do{sh=shuffle(idx);tries++;}while(tries<20&&sh.join()===idx.join());
+    s.order=sh;
+  }
+}
+function begin(entries,title,bestKey){
+  session={entries:shuffle(entries),i:0,score:0,title:title,bestKey:bestKey,wrong:[],opts:null,vals:{},seq:[],order:null,res:null,typed:""};
+  prepare(session);
+  view={name:"question",arg:null};render();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function renderQuestion(){
+  var s=session;if(!s){setView("home");return;}
+  var e=s.entries[s.i],it=e.item,done=!!s.res;
+  var h='<p class="muted small">'+esc(s.title)+' · Question '+(s.i+1)+' / '+s.entries.length+'</p><div class="bar"><span style="width:'+pct(s.i,s.entries.length)+'%"></span></div>';
+  h+='<div class="card"><span class="wm">'+esc(CONFIG.label)+'</span><p class="qtext">'+esc(it.text)+'</p>';
+  if(it.t==="single"){
+    h+='<div class="opts'+(s.opts.length===2?' two':'')+'">'+s.opts.map(function(o,k){
+      var cls="opt";
+      if(done){if(it.ans.indexOf(o)>=0)cls+=" good";else if(s.res.pick===k)cls+=" bad";}
+      return '<button class="'+cls+'"'+(done?' disabled':'')+' onclick="App.pick('+k+')">'+esc(o)+'</button>';
+    }).join("")+'</div>';
+  }else if(it.t==="nums"){
+    h+='<div class="fields">';
+    it.fields.forEach(function(f,i){
+      var c="",v=(s.vals[i]!==undefined?s.vals[i]:"");
+      if(done)c=s.res.fields[i]?"good":"bad";
+      h+='<div class="field"><label for="nf'+i+'">'+esc(f[0])+'</label><input id="nf'+i+'" type="number" inputmode="numeric" min="0" class="'+c+'" value="'+esc(v)+'"'+(done?' disabled':'')+' oninput="App.setVal('+i+',this.value)" onkeydown="if(event.key===\'Enter\'){App.validate();}">'+(done&&!s.res.fields[i]?'<div class="exp">Réponse : '+f[1]+'</div>':'')+'</div>';
+    });
+    h+='</div>';
+  }else if(it.t==="typed"){
+    h+='<input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" value="'+esc(s.typed)+'"'+(done?' disabled class="'+(s.res.ok?'good':'bad')+'"':'')+' placeholder="Écris le terme en anglais" oninput="App.setTyped(this.value)" onkeydown="if(event.key===\'Enter\'){App.validate();}">';
+  }else if(it.t==="order"){
+    h+='<p class="muted small">'+(done?'Ton ordre :':'Touche les étapes dans l\'ordre. Un mauvais choix ? Appuie sur « Recommencer ».')+'</p>';
+    h+='<ol class="seq">'+s.seq.map(function(k,pos){
+      var cl="";if(done)cl=(it.items[k]===it.items[pos])?"good":"bad";
+      return '<li class="'+cl+'">'+esc(it.items[k])+'</li>';
+    }).join("")+'</ol>';
+    if(!done){
+      var left=s.order.filter(function(k){return s.seq.indexOf(k)<0;});
+      h+='<div class="opts">'+left.map(function(k){return '<button class="opt" onclick="App.chooseOrder('+k+')">'+esc(it.items[k])+'</button>';}).join("")+'</div>';
+      if(s.seq.length)h+='<button class="btn alt" onclick="App.resetOrder()">Recommencer</button>';
+    }
+  }
+  if(!done&&it.t==="typed"&&s.hint)h+='<div class="warn">Écris quelques mots, même au hasard : essayer aide à mieux retenir. Sinon, appuie sur « Je ne sais pas ».</div>';
+  if(!done&&(it.t==="nums"||it.t==="typed"))h+='<div style="margin-top:12px"><button class="btn" onclick="App.validate()">Valider</button>'+(it.t==="typed"?'<button class="btn alt" onclick="App.skipTyped()">Je ne sais pas</button>':'')+'</div>';
+  if(done){
+    var ok=s.res.ok;
+    h+='<div class="fb '+(ok?'good':'bad')+'"><b>'+(ok?'✔ Bonne réponse !':'✘ Pas tout à fait.')+'</b> ';
+    if(it.t==="single"&&!ok)h+='La bonne réponse était : <b>'+esc(it.ans[0])+'</b>. ';
+    if(it.t==="typed"){
+      if(ok&&s.res.close)h+='Attention à l\'orthographe : <b>'+esc(s.res.ans)+'</b>. ';
+      if(!ok)h+='La bonne réponse était : <b>'+esc(it.ans[0])+'</b>. ';
+    }
+    if(it.t==="order"&&!ok)h+='Le bon ordre : <b>'+it.items.map(esc).join(' → ')+'</b>. ';
+    h+=esc(it.exp)+'</div>';
+    h+='<button class="btn" onclick="App.next()">'+(s.i+1>=s.entries.length?'Voir mon résultat':'Question suivante')+'</button>';
+  }
+  appEl.innerHTML=h+'</div>';
+}
+function record(it,ok){
+  var r=state.items[it.id]||{a:0,c:0,last:false};
+  r.a+=1;if(ok)r.c+=1;r.last=ok;state.items[it.id]=r;save();
+}
+function finish(res){
+  var s=session,e=s.entries[s.i];
+  s.res=res;
+  if(res.ok)s.score+=1;else s.wrong.push(e);
+  record(e.item,res.ok);
+  renderQuestion();
+}
+function pick(k){
+  var s=session;if(!s||s.res)return;
+  var it=s.entries[s.i].item;if(it.t!=="single")return;
+  finish({ok:it.ans.indexOf(s.opts[k])>=0,pick:k});
+}
+function setVal(i,v){if(session&&!session.res)session.vals[i]=v;}
+function setTyped(v){if(session&&!session.res)session.typed=v;}
+function chooseOrder(k){
+  var s=session;if(!s||s.res)return;
+  var it=s.entries[s.i].item;if(it.t!=="order")return;
+  if(s.seq.indexOf(k)>=0)return;
+  s.seq.push(k);
+  if(s.seq.length===it.items.length){
+    var ok=s.seq.every(function(x,pos){return it.items[x]===it.items[pos];});
+    finish({ok:ok});
+  }else renderQuestion();
+}
+function skipTyped(){
+  var s=session;if(!s||s.res)return;
+  if(s.entries[s.i].item.t!=="typed")return;
+  finish({ok:false,skipped:true});
+}
+function resetOrder(){var s=session;if(!s||s.res)return;s.seq=[];renderQuestion();}
+function validate(){
+  var s=session;if(!s||s.res)return;
+  var it=s.entries[s.i].item;
+  if(it.t==="nums"){
+    var f=it.fields.map(function(fl,i){var v=s.vals[i];return v!==undefined&&String(v).trim()!==""&&parseInt(v,10)===fl[1];});
+    finish({ok:f.every(function(x){return x;}),fields:f});
+  }else if(it.t==="typed"){
+    var m=matchTyped(s.typed,it.ans);
+    if(String(s.typed).trim()===""){s.hint=true;renderQuestion();return;}
+    finish({ok:m.r>0,close:m.r===1,ans:m.ans});
+  }
+}
+function next(){
+  var s=session;if(!s||!s.res)return;
+  s.i+=1;
+  if(s.i>=s.entries.length){
+    var p=pct(s.score,s.entries.length);
+    if(s.bestKey){if(state.best[s.bestKey]===undefined||p>state.best[s.bestKey]){state.best[s.bestKey]=p;}save();}
+    view={name:"end",arg:null};render();
+  }else{prepare(s);renderQuestion();}
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function renderEnd(){
+  var s=session;if(!s){setView("home");return;}
+  var n=s.entries.length,p=pct(s.score,n);
+  var msg=p===100?"Parfait, sans faute !":(p>=70?"Très bien, continue comme ça !":(p>=40?"C'est un bon début : refais tes cartes puis réessaie.":"Pas de panique : revois les cartes, puis recommence."));
+  var h='<h2>Résultat</h2><div class="card"><span class="wm">'+esc(CONFIG.label)+'</span><h3>'+s.score+' / '+n+' ('+p+' %)</h3><p>'+msg+'</p>';
+  if(s.wrong.length){
+    h+='<p class="muted">À retravailler :</p><ul class="clean">';
+    s.wrong.forEach(function(e){var t=e.item.text.replace(/\n/g," ");if(t.length>90)t=t.slice(0,90)+"…";h+='<li>'+esc(t)+'</li>';});
+    h+='</ul>';
+  }
+  h+='<button class="btn" onclick="App.replay()">Rejouer</button>';
+  if(s.wrong.length)h+='<button class="btn warm" onclick="App.retryWrong()">Refaire mes erreurs</button>';
+  h+='<button class="btn alt" onclick="App.go(\'home\')">Accueil</button></div>';
+  appEl.innerHTML=h;
+}
+function replay(){if(session)begin(session.entries,session.title,session.bestKey);}
+function retryWrong(){if(session&&session.wrong.length)begin(session.wrong,session.title+" (erreurs)",null);}
+
+/* ============ SAUVEGARDE / RESTAURATION ============ */
+function makeCode(){
+  var c={s:CONFIG.siteId,b:state.best,i:{},c:{},n:[state.intro.day,state.intro.count]},k,r;
+  for(k in state.items){r=state.items[k];c.i[k]=[r.a,r.c,r.last?1:0];}
+  for(k in state.cards){r=state.cards[k];c.c[k]=[r.b,r.due,r.seen,r.ok,r.last?1:0];}
+  return "GEO1."+btoa(JSON.stringify(c));
+}
+function parseCode(txt){
+  txt=String(txt||"").replace(/\s+/g,"");
+  if(txt.indexOf("GEO1.")!==0)throw new Error("Ce code n'est pas reconnu.");
+  var c;try{c=JSON.parse(atob(txt.slice(5)));}catch(e){throw new Error("Ce code est incomplet ou abîmé. Copie-le en entier.");}
+  if(!c||c.s!==CONFIG.siteId||typeof c.i!=="object"||typeof c.c!=="object")throw new Error("Ce code vient d'un autre site de révision.");
+  var iid={},cid={},k,v;
+  allEntries().forEach(function(e){iid[e.item.id]=true;});
+  CARDS.forEach(function(x){cid[x.id]=true;});
+  var out={cards:{},items:{},best:{},intro:{day:-1,count:0}};
+  function isNum(x){return typeof x==="number"&&isFinite(x);}
+  for(k in c.i){v=c.i[k];if(iid[k]&&v&&v.length===3&&isNum(v[0])&&isNum(v[1]))out.items[k]={a:v[0],c:v[1],last:v[2]===1};}
+  for(k in c.c){v=c.c[k];if(cid[k]&&v&&v.length===5&&isNum(v[0])&&isNum(v[1])&&isNum(v[2])&&isNum(v[3])&&v[0]>=0&&v[0]<=4)out.cards[k]={b:v[0],due:v[1],seen:v[2],ok:v[3],last:v[4]===1};}
+  if(c.b)for(var b in c.b){if(modById(b)&&isNum(c.b[b]))out.best[b]=c.b[b];}
+  if(c.n&&c.n.length===2&&isNum(c.n[0])&&isNum(c.n[1]))out.intro={day:c.n[0],count:c.n[1]};
+  return out;
+}
+function renderSave(msg){
+  var h='<h2>Ma progression</h2>'+warnBox();
+  h+='<div class="card"><h3>Sauvegarder</h3><p class="muted">Copie ce code et garde-le (notes, message à toi-même). Il te permet de retrouver ta progression et ton planning sur un autre appareil, ou si tu as vidé ton navigateur.</p>';
+  h+='<textarea id="code" class="code" readonly onclick="this.select()">'+esc(makeCode())+'</textarea>';
+  h+='<button class="btn" onclick="App.copyCode()">Copier le code</button><span class="muted small" id="copied"></span></div>';
+  h+='<div class="card"><h3>Restaurer</h3><p class="muted">Sur le nouvel appareil, ouvre ce même site, colle ton code ici, puis appuie sur Restaurer. Attention : cela remplace la progression actuelle de cet appareil.</p>';
+  h+='<textarea id="restore" class="code" placeholder="Colle ton code ici (il commence par GEO1.)"></textarea>';
+  h+='<button class="btn alt" onclick="App.restore()">Restaurer</button><p id="rmsg" class="small" style="margin:8px 0 0">'+esc(msg||"")+'</p></div>';
+  h+='<div class="card"><h3>Tout effacer</h3><p class="muted small">Remet la progression à zéro sur cet appareil.</p><button class="btn bad" onclick="App.reset()">Effacer ma progression</button></div>';
+  appEl.innerHTML=h;
+}
+function copyCode(){
+  var ta=document.getElementById("code"),m=document.getElementById("copied"),ok=false;
+  try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);ok=document.execCommand("copy");}catch(e){}
+  if(m)m.textContent=ok?" Copié !":" Sélectionne le texte et copie-le.";
+}
+function restore(){
+  var ta=document.getElementById("restore"),m=document.getElementById("rmsg");
+  try{
+    var r=parseCode(ta.value);
+    var yes=true;try{yes=window.confirm("Remplacer la progression de cet appareil par celle du code ?");}catch(e){}
+    if(!yes)return;
+    state=r;save();
+    renderSave("✔ Progression restaurée : "+Object.keys(r.cards).length+" cartes et "+Object.keys(r.items).length+" questions retrouvées.");
+  }catch(err){if(m){m.textContent="✘ "+err.message;m.style.color="var(--bad)";}}
+}
+function reset(){
+  var yes=true;try{yes=window.confirm("Effacer toute ta progression ? Cette action est définitive.");}catch(e){}
+  if(!yes)return;
+  state={cards:{},items:{},best:{},intro:{day:-1,count:0}};save();session=null;cs=null;setView("home");
+}
+
+/* ============ DÉMARRAGE ============ */
+window.App={go:setView,menu:function(id){setView("menu",id);},start:start,review:review,daily:daily,free:free,more:more,stopCards:stopCards,skipTyped:skipTyped,
+  studied:studied,reveal:reveal,dontKnow:dontKnow,grade:grade,nextCard:nextCard,cardText:cardText,
+  pick:pick,setVal:setVal,setTyped:setTyped,chooseOrder:chooseOrder,resetOrder:resetOrder,validate:validate,next:next,replay:replay,retryWrong:retryWrong,
+  copyCode:copyCode,restore:restore,reset:reset,
+  _test:{CARDS:CARDS,MODS:MODS,CATS:CATS,CONFIG:CONFIG,INTERVALS:INTERVALS,state:function(){return state;},code:makeCode,parse:parseCode,
+    session:function(){return session;},cs:function(){return cs;},setDay:function(d){dayOverride=d;},today:today,matchTyped:matchTyped,plan:dailyPlan,dueOn:dueOn}};
+appEl=document.getElementById("app");navEl=document.getElementById("nav");
+document.getElementById("who").textContent=CONFIG.label;
+document.getElementById("foot").innerHTML="Ta progression est enregistrée sur cet appareil, dans ce navigateur. Ouvre toujours ce site depuis le même navigateur, sans navigation privée, ou utilise « Ma progression » pour la sauvegarder."+(CONFIG.supportUntil?"<br>Corrections possibles jusqu'au "+esc(CONFIG.supportUntil)+". Après cette date, le site reste utilisable mais n'est plus modifié.":"");
+load();render();
+})();
+</script>
+</body>
+</html>
