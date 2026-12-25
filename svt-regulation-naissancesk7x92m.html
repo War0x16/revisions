@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Régulation des naissances · révisions</title>
+<style>
+:root{
+  --bg:#f7faf8; --card:#ffffff; --ink:#26302b; --muted:#667068;
+  --accent:#2f6f5e; --accent-soft:#e3f1ec; --warm:#c0763b;
+  --good:#2f7d4f; --good-bg:#e4f4ea; --bad:#b3372f; --bad-bg:#fbe8e6; --line:#dbe7e0;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+header{background:var(--accent);color:#fff;padding:20px 16px 16px;text-align:center}
+header h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:1.45rem}
+header p{margin:4px 0 0;opacity:.88;font-size:.95rem}
+.who{display:inline-block;margin-top:10px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 14px;font-size:.85rem}
+nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-size:.95rem;color:var(--ink);cursor:pointer}
+nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+main{max-width:780px;margin:0 auto;padding:18px 14px 40px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;margin:6px 0 10px}
+h3{font-size:1.08rem;margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 16px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.03);position:relative}
+.muted{color:var(--muted);font-size:.93rem}
+.small{font-size:.88rem}
+.btn{display:inline-block;border:0;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;font-size:1rem;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}
+.btn.alt{background:var(--accent-soft);color:var(--accent)}
+.btn.warm{background:var(--warm)}
+.btn.good{background:var(--good)}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.bar{height:10px;background:#e6efe9;border-radius:999px;overflow:hidden;margin:8px 0}
+.bar>span{display:block;height:100%;background:var(--good);width:0}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.8rem;margin:0 6px 4px 0}
+.tag.new{background:#fff1d6;color:#8a5a00}
+.wm{position:absolute;top:8px;right:12px;font-size:.72rem;color:#a2aea6}
+.qtext{white-space:pre-line;font-weight:600;margin:6px 0 8px}
+.term{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;font-weight:600;color:var(--accent);margin:8px 0}
+.defbox{background:var(--good-bg);border-left:4px solid var(--good);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.mine{background:#f3f4f3;border-left:4px solid #b9c2bc;padding:8px 14px;border-radius:0 10px 10px 0;margin:10px 0;white-space:pre-wrap}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;font-size:1rem;cursor:pointer;color:var(--ink);font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.good{border-color:var(--good);background:var(--good-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:.98rem}
+.fb.good{background:var(--good-bg)} .fb.bad{background:var(--bad-bg)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.field label{display:block;font-size:.85rem;color:var(--muted)}
+input[type=text],input[type=number],textarea{width:100%;padding:9px 10px;font-size:1.05rem;border:1.5px solid var(--line);border-radius:8px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input.good{border-color:var(--good);background:var(--good-bg)}
+input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.field .exp{font-size:.8rem;color:var(--bad)}
+.warn{background:#fff4d6;border:1px solid #ecd48a;border-radius:10px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.def{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.seq{list-style:none;padding:0;margin:10px 0}
+.seq li{background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:6px 0}
+.seq li.good{background:var(--good-bg)} .seq li.bad{background:var(--bad-bg)}
+textarea.code{min-height:90px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem}
+ul.clean{margin:6px 0;padding-left:20px}
+.stat{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0}
+.stat div{background:var(--accent-soft);border-radius:10px;padding:8px 12px;min-width:92px;text-align:center}
+.stat b{display:block;font-size:1.3rem;color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 14px 30px}
+
+.defbox{white-space:pre-line}
+.note{background:#fff8e6;border-left:4px solid #e0b64d;padding:8px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:.9rem}
+.opt.miss{border-style:dashed}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mcol .opt{font-size:.92rem;padding:9px 10px}
+.badge{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;margin-right:6px;font-weight:700}
+.opt.paired{border-color:var(--accent);background:var(--accent-soft)}
+.mres{list-style:none;padding:0;margin:10px 0}
+.mres li{padding:8px 12px;border-radius:8px;margin:6px 0}
+.mres li.good{background:var(--good-bg)} .mres li.bad{background:var(--bad-bg)} .mres li.neutral{background:var(--accent-soft)}
+details.card summary{cursor:pointer;font-weight:600;font-size:1.03rem;padding-right:8px}
+details.card[open] summary{margin-bottom:8px}
+details.card p{margin:8px 0}
+.lvl{margin:4px 0 0}
+nav{gap:2px}
+nav button{padding:8px 8px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Régulation des naissances</h1>
+  <p>Les méthodes contraceptives · fiche TP 5, activité 2</p>
+  <span class="who" id="who"></span>
+</header>
+<nav id="nav"></nav>
+<main id="app"><div class="warn" id="boot"><b>Chargement du site…</b><br>Si ce message reste affiché, ton téléphone n'exécute pas la page (aperçu de fichier, application intégrée, lecteur sans scripts). Ouvre le lien directement dans Safari ou Chrome.<noscript><br><b>JavaScript est désactivé :</b> active-le dans les réglages du navigateur pour utiliser ce site.</noscript></div></main>
+<footer id="foot"></footer>
+
+<script>
+window.onerror=function(msg,src,line){
+  var a=document.getElementById("app");
+  if(a&&document.getElementById("boot")){
+    a.innerHTML='<div class="warn"><b>Une erreur empêche le site de s\'afficher.</b><br>Fais une capture de cet écran et envoie-la à la personne qui t\'a donné le site.<br><code>'+String(msg)+' (ligne '+line+')</code></div>';
+  }
+};
+(function(){
+"use strict";
+
+/* =====================================================================
+   PERSONNALISATION : seul endroit à modifier pour chaque client
+   ===================================================================== */
+var CONFIG={
+  // Identifiant unique de CE site (à changer pour chaque client : il sépare les mémoires)
+  siteId:"svt-naissances-demo",
+  // Texte affiché en haut et sur chaque carte.
+  // Formule personnelle : "Préparé pour : Léa M."   Formule classe : "Classe de 2nde 4"
+  label:"Préparé pour : Prénom N.",
+  // Facultatif : date d'information (affichage seulement, ne bloque jamais rien). "" = rien.
+  supportUntil:"",
+  // Nombre maximum de nouvelles cartes introduites par jour (la recherche conseille 5 à 10)
+  newPerDay:8
+};
+var INTERVALS=[1,3,7,21];   // jours entre deux révisions réussies : J+1, J+3, J+7, J+21
+
+/* ============ LA FICHE : les 10 méthodes (source unique, d'après la fiche « TP 5 activité 2 ») ============ */
+var HORM="Les hormones de synthèse bloquent l'ovulation, empêchent le passage des spermatozoïdes au niveau du col, ainsi que le développement de la muqueuse utérine.";
+var METHODS=[
+ {name:"Pilule œstroprogestative (OP)",
+  use:"Un comprimé par jour, à heure régulière, pendant 21 jours, puis reprise après une semaine d'interruption.",
+  comp:"Œstrogène de synthèse : généralement l'éthinylestradiol. Progestatif de synthèse : 2e génération : lévonorgestrel et norgestrel ; 3e génération : désogestrel, gestodène ou norgestimate.",
+  mode:HORM,
+  adv:"Voie orale ; facilité d'utilisation.",
+  inc:"Risque d'oubli de prise du comprimé ; nausées ; gonflement douloureux des seins ; migraines ; saignements."},
+ {name:"Anneau vaginal (Nuvaring)",
+  use:"Insertion manuelle au fond du vagin pour 3 semaines, puis retrait pendant une semaine.",
+  comp:"Œstrogène de synthèse : éthinylestradiol. Progestatif de synthèse : étonogestrel.",
+  mode:HORM,
+  adv:"Aussi efficace que la pilule OP ; pratique pour celles qui ont tendance à oublier la prise de la pilule.",
+  inc:"Mêmes risques que la pilule ; mise en place contraignante ; gêne éventuelle lors des rapports sexuels ; cher : 15 € par mois, non remboursé."},
+ {name:"Patch",
+  use:"Timbre collé sur la peau : 1 par semaine, pendant 3 semaines sur 4.",
+  comp:"Dans ta fiche, la case est commune avec l'anneau : œstrogène de synthèse (éthinylestradiol) et progestatif de synthèse (étonogestrel).",
+  mode:HORM,
+  adv:"Dans ta fiche, la case est commune avec l'anneau : aussi efficace que la pilule OP ; pratique pour celles qui ont tendance à oublier la prise de la pilule.",
+  inc:"Mêmes risques que la pilule ; visible par le partenaire.",
+  note:"Dans ta fiche, la composition et les avantages du patch sont dans la même case que ceux de l'anneau. Vérifie dans ton cours que c'est bien ce que ton professeur attend."},
+ {name:"Implant (Nexplanon)",
+  use:"Inséré sous la peau.",
+  comp:"Progestatif de synthèse : étonogestrel.",
+  mode:HORM,
+  adv:"Durée d'action : 3 ans ; pratique pour celles qui ont tendance à oublier la prise de la pilule.",
+  inc:"Prise de poids possible ; risque d'acné ; règles plus fréquentes dans 10-20 % des cas."},
+ {name:"Pilule microprogestative",
+  use:"Un comprimé par jour, à heure régulière, tous les jours.",
+  comp:"Progestatif de synthèse : lévonorgestrel (2e génération) ; désogestrel (3e génération).",
+  mode:HORM,
+  adv:"Aussi efficace que la pilule OP ; effets secondaires moindres.",
+  inc:"Mêmes risques que la pilule ; absence de règles dans certains cas."},
+ {name:"Pilule contraceptive masculine",
+  use:"Un comprimé par jour, à heure régulière, tous les jours, pendant les repas.",
+  comp:"DMAU (diméthandrolone undécanoate) ; 11-bêta-MNTDC (11-bêta-méthyl-19-nortestostérone).",
+  mode:"Combine l'action de la testostérone et d'un progestatif : baisse de la production de spermatozoïdes.",
+  adv:"Seule contraception régulière masculine.",
+  inc:"Encore à l'étape des essais cliniques ; quelques effets secondaires négligeables (légère prise de poids, baisse du taux de « bon cholestérol »)."},
+ {name:"Préservatifs masculins et féminins",
+  use:"Pose rapide et simple sur le pénis. Pose possible plusieurs heures avant le rapport sexuel chez la femme.",
+  comp:"Aucune (pas d'hormone).",
+  mode:"Le préservatif empêche les spermatozoïdes d'accéder à l'utérus et donc la fécondation.",
+  adv:"Facile à utiliser ; procuration facile ; protège contre les IST ; très efficace.",
+  inc:"Peut se déchirer si utilisation non conforme."},
+ {name:"Contraception d'urgence (pilule du lendemain Norlevo, pilule du surlendemain EllaOne)",
+  use:"En cas de rapport sexuel non protégé. Efficacité 3 jours maximum (72 h) après le rapport sexuel supposé fécondant.",
+  comp:"Progestatif de synthèse. Norlevo : forte dose de lévonorgestrel (1,5 mg). EllaOne : très forte dose d'acétate d'ulipristal (30 mg).",
+  mode:"Norlevo : bloque l'ovulation et le passage des spermatozoïdes au niveau du col. EllaOne : bloque l'ovulation et la nidation.",
+  adv:"Gratuite pour les mineures sans ordonnance ; efficace à 95 % dans les 24 h.",
+  inc:"Nausées ; maux de tête ; vertiges ; douleurs abdominales ; perturbation importante du fonctionnement hormonal naturel.",
+  note:"Deux remarques sur ta fiche. (1) Elle indique 72 h pour la contraception d'urgence : officiellement, Norlevo se prend au plus tard 72 h après le rapport, mais EllaOne jusqu'à 120 h (5 jours). (2) Sa case « Utilisation » parle d'empêcher la nidation, alors que sa case « Mode d'action » parle de bloquer l'ovulation : retiens ce que dit la case « Mode d'action ». Pour le contrôle, écris ce que dit ta fiche et demande à ton professeur en cas de doute."},
+ {name:"DIU au cuivre",
+  use:"Dispositif en plastique associé à un filament de cuivre, placé dans la cavité utérine par un médecin.",
+  comp:"Aucune (pas d'hormone).",
+  mode:"Bloque la nidation.",
+  adv:"Durée d'action : 5 ans ; pratique pour celles qui ont tendance à oublier la prise de la pilule ou qui ne supportent pas les hormones de la pilule.",
+  inc:"Rallongement possible des règles ; risque d'infection accru en cas d'IST."},
+ {name:"IVG médicamenteuse",
+  use:"Prise d'un seul comprimé, en milieu hospitalier.",
+  comp:"Mifépristone / RU486 (antiprogestatif), puis misoprostol (analogue de la prostaglandine).",
+  mode:"1. Bloque la progestérone et donc l'arrêt de la grossesse. 2. Augmente les contractions utérines.",
+  adv:"Possible jusqu'à la fin de la 5e semaine de grossesse ; efficace à 95 %.",
+  inc:"Saignements ; douleurs abdominales ; 3 consultations médicales obligatoires.",
+  note:"Deux remarques sur ta fiche. (1) Elle parle d'« un seul comprimé » mais cite deux médicaments (mifépristone puis misoprostol). (2) Aujourd'hui, officiellement, l'IVG médicamenteuse est possible jusqu'à la fin de la 7e semaine de grossesse (9 semaines d'aménorrhée), pas 5. Pour le contrôle, écris ce que dit ta fiche et demande à ton professeur en cas de doute."}
+];
+var FICHES=METHODS.map(function(m,i){
+  return {id:"f"+(i+1),cat:"Fiche complète",term:m.name,
+    ask:"Écris tout ce que tu sais sur cette méthode : utilisation, composition, mode d'action, avantages et inconvénients. Même incomplet, c'est utile : tu verras la fiche ensuite.",
+    def:"Utilisation : "+m.use+"\nComposition : "+m.comp+"\nMode d'action : "+m.mode+"\nAvantages : "+m.adv+"\nInconvénients : "+m.inc,
+    note:m.note||""};
+});
+
+/* ============ CARTES : une idée à retenir par carte (répétition espacée) ============ */
+var CATS=["Contraceptions hormonales","Autres méthodes régulières","Urgence et IVG"];
+var CARD_DATA=[
+ [0,"Pilule OP · utilisation","Un comprimé par jour, à heure régulière, pendant 21 jours, puis reprise après une semaine d'interruption."],
+ [0,"Pilule OP · composition","Œstrogène de synthèse (généralement l'éthinylestradiol) + progestatif de synthèse. 2e génération : lévonorgestrel et norgestrel. 3e génération : désogestrel, gestodène ou norgestimate."],
+ [0,"Pilule OP · avantages et inconvénients","Avantages : voie orale ; facilité d'utilisation.\nInconvénients : risque d'oubli de prise du comprimé ; nausées ; gonflement douloureux des seins ; migraines ; saignements."],
+ [0,"Méthodes hormonales (pilules, anneau, patch, implant) · mode d'action","Les hormones de synthèse bloquent l'ovulation, empêchent le passage des spermatozoïdes au niveau du col, ainsi que le développement de la muqueuse utérine."],
+ [0,"Anneau (Nuvaring) · utilisation","Insertion manuelle au fond du vagin pour 3 semaines, puis retrait pendant une semaine."],
+ [0,"Anneau (Nuvaring) · composition","Œstrogène de synthèse : éthinylestradiol. Progestatif de synthèse : étonogestrel."],
+ [0,"Anneau et patch · avantages","Aussi efficace que la pilule OP ; pratique pour celles qui ont tendance à oublier la prise de la pilule.","Dans ta fiche, ces avantages sont dans une case commune à l'anneau et au patch."],
+ [0,"Anneau (Nuvaring) · inconvénients","Mêmes risques que la pilule ; mise en place contraignante ; gêne éventuelle lors des rapports sexuels ; cher : 15 € par mois, non remboursé."],
+ [0,"Patch · utilisation","Timbre collé sur la peau : 1 par semaine, pendant 3 semaines sur 4."],
+ [0,"Patch · inconvénients","Mêmes risques que la pilule ; visible par le partenaire."],
+ [0,"Implant (Nexplanon) · utilisation et composition","Inséré sous la peau. Progestatif de synthèse : étonogestrel."],
+ [0,"Implant (Nexplanon) · avantages","Durée d'action : 3 ans ; pratique pour celles qui ont tendance à oublier la prise de la pilule."],
+ [0,"Implant (Nexplanon) · inconvénients","Prise de poids possible ; risque d'acné ; règles plus fréquentes dans 10-20 % des cas."],
+ [0,"Pilule microprogestative · utilisation et composition","Un comprimé par jour, à heure régulière, tous les jours. Progestatif de synthèse : lévonorgestrel (2e génération), désogestrel (3e génération)."],
+ [0,"Pilule microprogestative · avantages et inconvénients","Avantages : aussi efficace que la pilule OP ; effets secondaires moindres.\nInconvénients : mêmes risques que la pilule ; absence de règles dans certains cas."],
+ [1,"Pilule contraceptive masculine · utilisation","Un comprimé par jour, à heure régulière, tous les jours, pendant les repas."],
+ [1,"Pilule contraceptive masculine · composition et mode d'action","DMAU (diméthandrolone undécanoate) et 11-bêta-MNTDC (11-bêta-méthyl-19-nortestostérone).\nCombine l'action de la testostérone et d'un progestatif : baisse de la production de spermatozoïdes."],
+ [1,"Pilule contraceptive masculine · avantages et inconvénients","Avantage : seule contraception régulière masculine.\nInconvénients : encore à l'étape des essais cliniques ; quelques effets secondaires négligeables (légère prise de poids, baisse du taux de « bon cholestérol »)."],
+ [1,"Préservatifs · utilisation et composition","Pose rapide et simple sur le pénis ; pose possible plusieurs heures avant le rapport sexuel chez la femme. Aucune hormone."],
+ [1,"Préservatifs · mode d'action","Le préservatif empêche les spermatozoïdes d'accéder à l'utérus et donc la fécondation."],
+ [1,"Préservatifs · avantages et inconvénients","Avantages : facile à utiliser ; procuration facile ; protège contre les IST ; très efficace.\nInconvénient : peut se déchirer si utilisation non conforme."],
+ [1,"DIU au cuivre · utilisation et mode d'action","Dispositif en plastique associé à un filament de cuivre, placé dans la cavité utérine par un médecin. Aucune hormone. Bloque la nidation."],
+ [1,"DIU au cuivre · avantages","Durée d'action : 5 ans ; pratique pour celles qui ont tendance à oublier la prise de la pilule ou qui ne supportent pas les hormones de la pilule."],
+ [1,"DIU au cuivre · inconvénients","Rallongement possible des règles ; risque d'infection accru en cas d'IST."],
+ [2,"Contraception d'urgence · utilisation","Pilule du lendemain (Norlevo) ou du surlendemain (EllaOne), en cas de rapport sexuel non protégé. Efficacité 3 jours maximum (72 h) après le rapport sexuel supposé fécondant.","Sur ta fiche, le délai est de 72 h. Officiellement, EllaOne reste utilisable jusqu'à 120 h (5 jours) : demande à ton professeur ce qu'il attend."],
+ [2,"Contraception d'urgence · composition","Progestatif de synthèse. Norlevo : forte dose de lévonorgestrel (1,5 mg). EllaOne : très forte dose d'acétate d'ulipristal (30 mg)."],
+ [2,"Contraception d'urgence · mode d'action","Norlevo : bloque l'ovulation et le passage des spermatozoïdes au niveau du col.\nEllaOne : bloque l'ovulation et la nidation."],
+ [2,"Contraception d'urgence · avantages et inconvénients","Avantages : gratuite pour les mineures sans ordonnance ; efficace à 95 % dans les 24 h.\nInconvénients : nausées ; maux de tête ; vertiges ; douleurs abdominales ; perturbation importante du fonctionnement hormonal naturel."],
+ [2,"IVG médicamenteuse · utilisation","Prise d'un seul comprimé, en milieu hospitalier.","Ta fiche dit « un seul comprimé » mais cite deux médicaments (mifépristone puis misoprostol). Écris ce que dit ta fiche et demande à ton professeur en cas de doute."],
+ [2,"IVG médicamenteuse · composition","Mifépristone / RU486 (antiprogestatif), puis misoprostol (analogue de la prostaglandine)."],
+ [2,"IVG médicamenteuse · mode d'action","1. Bloque la progestérone et donc l'arrêt de la grossesse.\n2. Augmente les contractions utérines."],
+ [2,"IVG médicamenteuse · avantages et inconvénients","Avantages : possible jusqu'à la fin de la 5e semaine de grossesse ; efficace à 95 %.\nInconvénients : saignements ; douleurs abdominales ; 3 consultations médicales obligatoires.","Sur ta fiche, la limite est la 5e semaine de grossesse. Aujourd'hui, officiellement, c'est jusqu'à la fin de la 7e semaine de grossesse (9 semaines d'aménorrhée)."]
+];
+var CARDS=CARD_DATA.map(function(r,i){return {id:"c"+(i+1),cat:CATS[r[0]],term:r[1],def:r[2],note:r[3]||""};});
+
+/* ============ OUTILS DE DÉFINITION DES EXERCICES ============ */
+function ext(o,x){if(x){for(var k in x){o[k]=x[k];}}return o;}
+function S(text,ans,opts,exp,x){return ext({t:"single",text:text,ans:[].concat(ans),opts:opts,exp:exp},x);}
+function MU(text,ans,opts,exp,x){return ext({t:"multi",text:text,ans:[].concat(ans),opts:opts,exp:exp},x);}
+function MA(text,pairs,exp){return {t:"match",text:text,pairs:pairs,exp:exp};}
+function N(text,fields,exp){return {t:"nums",text:text,fields:fields,exp:exp};}
+function TY(text,ans,exp){return {t:"typed",text:text,ans:ans,exp:exp};}
+function OR(text,items,exp){return {t:"order",text:text,items:items,exp:exp};}
+var TF=["Vrai","Faux"];
+function TFQ(text,ans,exp){return S(text,ans,TF,exp,{fixed:true});}
+
+var M_OP="Pilule œstroprogestative",M_MICRO="Pilule microprogestative",M_MALE="Pilule contraceptive masculine",
+    M_ANN="Anneau (Nuvaring)",M_PATCH="Patch",M_IMPL="Implant (Nexplanon)",M_DIU="DIU au cuivre",
+    M_PRES="Préservatif",M_URG="Contraception d'urgence",M_IVG="IVG médicamenteuse";
+
+var LEVELS=[
+ {n:1,title:"Niveau 1 · Reconnaître",txt:"Des QCM : parfaits pour se familiariser et repérer les bonnes réponses. Mais reconnaître la bonne réponse n'est pas encore la savoir."},
+ {n:2,title:"Niveau 2 · Distinguer et associer",txt:"Vrai ou faux, associations, cas pratiques : pour ne plus confondre les méthodes qui se ressemblent."},
+ {n:3,title:"Niveau 3 · Rappeler sans aide",txt:"Écrire, donner les chiffres, remettre dans l'ordre : c'est ce qui montre que tu sais vraiment, comme le jour du contrôle."}
+];
+
+/* ============ EXERCICES ============ */
+var MODS=[
+ {id:"m1",lv:1,title:"Quelle méthode ?",intro:"Un indice, quatre méthodes : trouve laquelle est décrite.",
+  items:[
+   S("Un comprimé par jour, à heure régulière, tous les jours, pendant les repas.",M_MALE,[M_MALE,M_MICRO,M_OP,M_URG],"C'est la pilule contraceptive masculine (DMAU), prise pendant les repas."),
+   S("Insertion manuelle au fond du vagin pour 3 semaines, puis retrait pendant une semaine.",M_ANN,[M_ANN,M_PATCH,M_IMPL,M_DIU],"C'est l'anneau (Nuvaring) : 3 semaines en place, 1 semaine de retrait."),
+   S("Timbre collé sur la peau : 1 par semaine, pendant 3 semaines sur 4.",M_PATCH,[M_PATCH,M_ANN,M_IMPL,M_OP],"C'est le patch : 1 timbre par semaine, 3 semaines sur 4."),
+   S("Inséré sous la peau, il agit pendant 3 ans.",M_IMPL,[M_IMPL,M_DIU,M_PATCH,M_ANN],"C'est l'implant (Nexplanon) : durée d'action de 3 ans."),
+   S("Dispositif en plastique avec un filament de cuivre, placé dans la cavité utérine par un médecin.",M_DIU,[M_DIU,M_IMPL,M_ANN,M_PRES],"C'est le DIU au cuivre : aucune hormone, durée d'action de 5 ans."),
+   S("Elle se prend tous les jours, sans interruption, et ne contient qu'un progestatif de synthèse.",M_MICRO,[M_MICRO,M_OP,M_MALE,M_ANN],"C'est la pilule microprogestative. La pilule OP contient en plus un œstrogène et s'arrête une semaine."),
+   S("Un comprimé par jour pendant 21 jours, puis une semaine d'interruption.",M_OP,[M_OP,M_MICRO,M_MALE,M_URG],"C'est la pilule œstroprogestative (OP)."),
+   S("Parmi les méthodes de ta fiche, laquelle protège aussi contre les IST ?",M_PRES,[M_PRES,M_DIU,M_OP,M_IMPL],"Le préservatif protège contre les IST."),
+   S("On prend de la mifépristone (RU486), puis du misoprostol.",M_IVG,[M_IVG,M_URG,M_DIU,M_IMPL],"C'est l'IVG médicamenteuse."),
+   S("À prendre au plus tard 72 h après un rapport non protégé ; gratuite pour les mineures sans ordonnance.",M_URG,[M_URG,M_IVG,M_MICRO,M_PRES],"C'est la contraception d'urgence (pilule du lendemain)."),
+   S("Elle coûte 15 € par mois et n'est pas remboursée.",M_ANN,[M_ANN,M_PATCH,M_IMPL,M_OP],"C'est l'anneau (Nuvaring) : cher, 15 € par mois, non remboursé."),
+   S("Elle est visible par le partenaire.",M_PATCH,[M_PATCH,M_ANN,M_IMPL,M_DIU],"C'est le patch, collé sur la peau.")
+  ]},
+ {id:"m2",lv:1,title:"Quel mode d'action ?",intro:"Comment chaque méthode agit-elle ? Attention aux méthodes qui se ressemblent.",
+  items:[
+   S("Quel est le mode d'action de la pilule du lendemain Norlevo ?","Bloque l'ovulation et le passage des spermatozoïdes au niveau du col",["Bloque l'ovulation et le passage des spermatozoïdes au niveau du col","Bloque l'ovulation et la nidation","Bloque seulement la nidation","Bloque la progestérone, puis augmente les contractions utérines"],"Norlevo : bloque l'ovulation et le passage des spermatozoïdes au niveau du col. C'est EllaOne qui bloque aussi la nidation."),
+   S("Quel est le mode d'action de la pilule du surlendemain EllaOne ?","Bloque l'ovulation et la nidation",["Bloque l'ovulation et la nidation","Bloque l'ovulation et le passage des spermatozoïdes au niveau du col","Empêche les spermatozoïdes d'accéder à l'utérus","Bloque seulement la nidation"],"EllaOne : bloque l'ovulation et la nidation."),
+   S("Comment agit le DIU au cuivre ?","Il bloque la nidation",["Il bloque la nidation","Il bloque l'ovulation et la nidation","Il empêche les spermatozoïdes d'accéder à l'utérus","Il combine la testostérone et un progestatif"],"Le DIU au cuivre bloque la nidation. Il ne contient aucune hormone."),
+   S("Comment agit le préservatif ?","Il empêche les spermatozoïdes d'accéder à l'utérus, donc la fécondation",["Il empêche les spermatozoïdes d'accéder à l'utérus, donc la fécondation","Il bloque la nidation","Il bloque l'ovulation","Il bloque la progestérone"],"Le préservatif est une barrière : les spermatozoïdes n'accèdent pas à l'utérus."),
+   S("Comment agit la pilule contraceptive masculine ?","Elle combine la testostérone et un progestatif : baisse de la production de spermatozoïdes",["Elle combine la testostérone et un progestatif : baisse de la production de spermatozoïdes","Elle bloque l'ovulation","Elle empêche les spermatozoïdes d'accéder à l'utérus","Elle bloque la nidation"],"Testostérone + progestatif : la production de spermatozoïdes baisse."),
+   S("Comment agit l'IVG médicamenteuse ?","Elle bloque la progestérone (arrêt de la grossesse), puis augmente les contractions utérines",["Elle bloque la progestérone (arrêt de la grossesse), puis augmente les contractions utérines","Elle bloque l'ovulation, puis la nidation","Elle empêche les spermatozoïdes d'accéder à l'utérus","Elle bloque seulement la nidation"],"Mifépristone : bloque la progestérone, donc arrêt de la grossesse. Misoprostol : augmente les contractions utérines."),
+   MU("Que font les hormones de synthèse des méthodes hormonales (pilules, anneau, patch, implant) ? Coche toutes les bonnes réponses.",["Elles bloquent l'ovulation","Elles empêchent le passage des spermatozoïdes au niveau du col","Elles empêchent le développement de la muqueuse utérine"],["Elles bloquent l'ovulation","Elles empêchent le passage des spermatozoïdes au niveau du col","Elles empêchent le développement de la muqueuse utérine","Elles détruisent les spermatozoïdes dans l'utérus","Elles augmentent les contractions utérines"],"Les trois premiers effets sont ceux de ta fiche. Les deux autres ne sont pas dans la fiche.")
+  ]},
+ {id:"m3",lv:1,title:"Composition et hormones",intro:"Quelles substances dans quelle méthode ? Certaines questions demandent de cocher plusieurs réponses.",
+  items:[
+   S("Quel œstrogène de synthèse est généralement utilisé dans la pilule OP ?","Éthinylestradiol",["Éthinylestradiol","Étonogestrel","Lévonorgestrel","Mifépristone"],"Éthinylestradiol : œstrogène de synthèse. Les autres sont des progestatifs ou des substances de l'IVG."),
+   S("Quel progestatif de synthèse contient l'implant Nexplanon ?","Étonogestrel",["Étonogestrel","Éthinylestradiol","Acétate d'ulipristal","Misoprostol"],"L'implant contient de l'étonogestrel, un progestatif de synthèse (pas d'œstrogène)."),
+   MU("Que contient l'anneau (Nuvaring) ? Coche toutes les bonnes réponses.",["Éthinylestradiol","Étonogestrel"],["Éthinylestradiol","Étonogestrel","Lévonorgestrel","Misoprostol","Un filament de cuivre"],"L'anneau contient un œstrogène (éthinylestradiol) et un progestatif (étonogestrel)."),
+   S("La pilule du lendemain Norlevo contient une forte dose de…","Lévonorgestrel (1,5 mg)",["Lévonorgestrel (1,5 mg)","Acétate d'ulipristal (30 mg)","Mifépristone","Étonogestrel"],"Norlevo : forte dose de lévonorgestrel (1,5 mg). EllaOne : acétate d'ulipristal (30 mg)."),
+   S("La pilule du surlendemain EllaOne contient une très forte dose de…","Acétate d'ulipristal (30 mg)",["Acétate d'ulipristal (30 mg)","Lévonorgestrel (1,5 mg)","Mifépristone","Éthinylestradiol"],"EllaOne : très forte dose d'acétate d'ulipristal (30 mg)."),
+   S("La mifépristone (RU486), utilisée dans l'IVG médicamenteuse, est…","Un antiprogestatif",["Un antiprogestatif","Un œstrogène de synthèse","Un analogue de la prostaglandine","Un filament de cuivre"],"La mifépristone est un antiprogestatif : elle bloque la progestérone."),
+   S("Le misoprostol, pris après la mifépristone, est…","Un analogue de la prostaglandine",["Un analogue de la prostaglandine","Un antiprogestatif","Un progestatif de synthèse","Un œstrogène de synthèse"],"Le misoprostol est un analogue de la prostaglandine : il augmente les contractions utérines."),
+   MU("Quelles méthodes ne contiennent aucune hormone ? Coche toutes les bonnes réponses.",[M_PRES,M_DIU],[M_PRES,M_DIU,M_IMPL,M_ANN,M_MICRO],"Le préservatif et le DIU au cuivre : composition « aucune » sur ta fiche."),
+   MU("Quelles méthodes contiennent à la fois un œstrogène et un progestatif de synthèse ? Coche toutes les bonnes réponses.",[M_OP,M_ANN],[M_OP,M_ANN,M_IMPL,M_MICRO,"Pilule du lendemain Norlevo"],"Pilule OP et anneau. L'implant et la pilule microprogestative ne contiennent qu'un progestatif."),
+   S("Lequel de ces progestatifs de synthèse est de 2e génération ?","Lévonorgestrel",["Lévonorgestrel","Désogestrel","Gestodène","Norgestimate"],"2e génération : lévonorgestrel et norgestrel. 3e génération : désogestrel, gestodène, norgestimate."),
+   MU("Quels progestatifs de synthèse sont de 3e génération ? Coche toutes les bonnes réponses.",["Désogestrel","Gestodène","Norgestimate"],["Désogestrel","Gestodène","Norgestimate","Lévonorgestrel","Éthinylestradiol"],"3e génération : désogestrel, gestodène, norgestimate. Le lévonorgestrel est de 2e génération et l'éthinylestradiol est un œstrogène.")
+  ]},
+ {id:"m4",lv:2,title:"Vrai ou faux ?",intro:"Des affirmations pièges sur les méthodes qui se ressemblent. Réponds d'après ta fiche.",
+  items:[
+   TFQ("La pilule œstroprogestative se prend pendant 21 jours, puis on arrête une semaine.","Vrai","21 jours de comprimés, puis une semaine d'interruption."),
+   TFQ("La pilule microprogestative se prend avec une semaine d'arrêt chaque mois.","Faux","Elle se prend tous les jours, sans interruption. C'est la pilule OP qui a une semaine d'interruption."),
+   TFQ("L'anneau reste en place 3 semaines, puis il est retiré pendant une semaine.","Vrai","3 semaines en place, 1 semaine de retrait."),
+   TFQ("Le patch se change tous les jours.","Faux","1 patch par semaine, pendant 3 semaines sur 4."),
+   TFQ("L'implant Nexplanon agit pendant 3 ans.","Vrai","Durée d'action de l'implant : 3 ans."),
+   TFQ("L'implant contient un œstrogène de synthèse.","Faux","Il ne contient qu'un progestatif de synthèse : l'étonogestrel."),
+   TFQ("Le DIU au cuivre contient des hormones.","Faux","Composition : aucune. Il contient un filament de cuivre et bloque la nidation."),
+   TFQ("Le DIU au cuivre est placé dans l'utérus par un médecin.","Vrai","Il est placé dans la cavité utérine par un médecin."),
+   TFQ("Le DIU au cuivre peut rallonger les règles et augmenter le risque d'infection en cas d'IST.","Vrai","Ce sont deux inconvénients du DIU au cuivre sur ta fiche."),
+   TFQ("Le préservatif protège contre les IST.","Vrai","C'est un de ses avantages."),
+   TFQ("Le préservatif agit en bloquant l'ovulation.","Faux","Il empêche les spermatozoïdes d'accéder à l'utérus et donc la fécondation."),
+   TFQ("La pilule contraceptive masculine est déjà couramment utilisée.","Faux","Elle est encore à l'étape des essais cliniques."),
+   TFQ("La pilule contraceptive masculine combine l'action de la testostérone et d'un progestatif.","Vrai","Résultat : baisse de la production de spermatozoïdes."),
+   TFQ("La contraception d'urgence est gratuite pour les mineures, sans ordonnance.","Vrai","C'est un de ses avantages sur ta fiche."),
+   TFQ("La pilule du lendemain Norlevo contient de l'éthinylestradiol.","Faux","Norlevo contient une forte dose de lévonorgestrel, un progestatif."),
+   TFQ("L'anneau (Nuvaring) est remboursé.","Faux","Il est cher (15 € par mois) et non remboursé."),
+   TFQ("L'implant peut provoquer des règles plus fréquentes.","Vrai","Dans 10-20 % des cas."),
+   TFQ("La pilule microprogestative peut provoquer une absence de règles dans certains cas.","Vrai","C'est un de ses inconvénients."),
+   TFQ("La mifépristone augmente les contractions utérines.","Faux","La mifépristone bloque la progestérone. C'est le misoprostol qui augmente les contractions utérines."),
+   TFQ("Le misoprostol est un analogue de la prostaglandine.","Vrai","Il augmente les contractions utérines.")
+  ]},
+ {id:"m5",lv:2,title:"Associer",intro:"Touche un élément de gauche, puis son correspondant à droite. Il faut tout associer avant de valider.",
+  items:[
+   MA("Associe chaque méthode à son rythme ou à sa durée.",[
+     [M_OP,"21 jours de comprimés, puis 1 semaine d'interruption"],
+     [M_ANN,"3 semaines en place, puis 1 semaine de retrait"],
+     [M_PATCH,"1 par semaine, pendant 3 semaines sur 4"],
+     [M_IMPL,"Durée d'action : 3 ans"],
+     [M_DIU,"Durée d'action : 5 ans"]],"Pilule OP : 21 j + 1 semaine. Anneau : 3 semaines + 1 semaine. Patch : 1 par semaine, 3 semaines sur 4. Implant : 3 ans. DIU : 5 ans."),
+   MA("Associe chaque méthode à sa composition.",[
+     [M_ANN,"Éthinylestradiol + étonogestrel"],
+     [M_IMPL,"Étonogestrel (progestatif seul)"],
+     [M_MALE,"DMAU et 11-bêta-MNTDC"],
+     ["Pilule du lendemain Norlevo","Lévonorgestrel (1,5 mg)"],
+     ["Pilule du surlendemain EllaOne","Acétate d'ulipristal (30 mg)"]],"Anneau : œstrogène + progestatif. Implant : étonogestrel seul. Pilule masculine : DMAU et 11-bêta-MNTDC. Norlevo : lévonorgestrel. EllaOne : acétate d'ulipristal."),
+   MA("Associe chaque méthode à son mode d'action.",[
+     [M_PRES,"Empêche les spermatozoïdes d'accéder à l'utérus"],
+     [M_DIU,"Bloque la nidation"],
+     ["Pilule du lendemain Norlevo","Bloque l'ovulation et le passage des spermatozoïdes au niveau du col"],
+     ["Pilule du surlendemain EllaOne","Bloque l'ovulation et la nidation"],
+     [M_MALE,"Testostérone + progestatif : baisse de la production de spermatozoïdes"]],"Préservatif : barrière. DIU : bloque la nidation. Norlevo : ovulation + col. EllaOne : ovulation + nidation. Pilule masculine : baisse de la production de spermatozoïdes."),
+   MA("Associe chaque méthode à l'un de ses inconvénients.",[
+     [M_ANN,"Cher : 15 € par mois, non remboursé"],
+     [M_PATCH,"Visible par le partenaire"],
+     [M_MICRO,"Absence de règles dans certains cas"],
+     [M_DIU,"Risque d'infection accru en cas d'IST"],
+     [M_IMPL,"Règles plus fréquentes dans 10-20 % des cas"]],"Anneau : prix. Patch : visible. Pilule micro : absence de règles. DIU : infection si IST. Implant : règles plus fréquentes."),
+   MA("Associe chaque méthode à l'un de ses avantages.",[
+     [M_PRES,"Protège contre les IST"],
+     [M_MALE,"Seule contraception régulière masculine"],
+     [M_MICRO,"Effets secondaires moindres"],
+     [M_URG,"Gratuite pour les mineures sans ordonnance"],
+     [M_OP,"Voie orale, facile d'utilisation"]],"Préservatif : IST. Pilule masculine : seule régulière masculine. Pilule micro : effets secondaires moindres. Contraception d'urgence : gratuite pour les mineures. Pilule OP : voie orale.")
+  ]},
+ {id:"m6",lv:2,title:"Cas pratiques",intro:"Utilise ce que tu sais pour répondre à des situations, d'après ta fiche.",
+  items:[
+   MU("Une personne oublie souvent de prendre sa pilule. Quelles méthodes sont présentées comme pratiques dans ce cas ? Coche toutes les bonnes réponses.",[M_ANN,M_IMPL,M_DIU],[M_ANN,M_IMPL,M_DIU,M_OP,M_MICRO],"Anneau, implant et DIU au cuivre sont « pratiques pour celles qui ont tendance à oublier la prise de la pilule »."),
+   S("Une personne ne supporte pas les hormones de la pilule et veut une méthode qui dure plusieurs années. Laquelle propose ta fiche ?",M_DIU,[M_DIU,M_IMPL,M_ANN,M_MICRO],"Le DIU au cuivre : pas d'hormone, durée d'action de 5 ans."),
+   S("Quelle méthode protège à la fois d'une grossesse et des IST ?",M_PRES,[M_PRES,M_DIU,M_ANN,M_MALE],"Le préservatif."),
+   S("Un rapport sexuel n'a pas été protégé. Quelle méthode est prévue dans ce cas ?",M_URG,[M_URG,M_OP,M_PATCH,M_PRES],"La contraception d'urgence (pilule du lendemain ou du surlendemain)."),
+   S("Un couple cherche une contraception régulière pour l'homme. Que dit ta fiche ?","Une pilule existe mais elle est encore à l'étape des essais cliniques",["Une pilule existe mais elle est encore à l'étape des essais cliniques","Une pilule est déjà vendue en pharmacie","La pilule masculine protège contre les IST","La pilule masculine contient de l'éthinylestradiol"],"La pilule contraceptive masculine est la seule contraception régulière masculine, mais elle est encore en essais cliniques."),
+   S("Quelle méthode permet d'interrompre une grossesse débutante, en milieu hospitalier ?",M_IVG,[M_IVG,M_URG,M_DIU,M_MICRO],"L'IVG médicamenteuse : mifépristone puis misoprostol."),
+   S("Une personne veut un moyen qui ne demande aucun geste quotidien et accepte une pose sous la peau. Que choisit-elle ?",M_IMPL,[M_IMPL,M_MICRO,M_OP,M_PRES],"L'implant (Nexplanon), inséré sous la peau, agit pendant 3 ans.")
+  ]},
+ {id:"m7",lv:3,title:"Écris le terme",intro:"Pas de choix proposés : écris la réponse. Une petite faute d'orthographe est tolérée, mais corrige-la en lisant la réponse.",
+  items:[
+   TY("Comment s'appelle le dispositif en plastique avec un filament de cuivre, placé dans l'utérus par un médecin ? (sigle ou nom complet)",["DIU","DIU au cuivre","dispositif intra-utérin","stérilet"],"Le DIU au cuivre (dispositif intra-utérin) bloque la nidation."),
+   TY("Quel œstrogène de synthèse est généralement utilisé dans la pilule OP ?",["éthinylestradiol"],"L'éthinylestradiol est aussi dans l'anneau."),
+   TY("Quel progestatif de synthèse contient l'implant Nexplanon ?",["étonogestrel"],"L'étonogestrel est aussi dans l'anneau."),
+   TY("Quel progestatif de synthèse, à forte dose (1,5 mg), contient la pilule du lendemain Norlevo ?",["lévonorgestrel"],"Norlevo : lévonorgestrel (1,5 mg). Le lévonorgestrel est aussi un progestatif de 2e génération des pilules."),
+   TY("Quelle substance, à la dose de 30 mg, contient la pilule du surlendemain EllaOne ?",["acétate d'ulipristal","ulipristal"],"EllaOne : très forte dose d'acétate d'ulipristal (30 mg)."),
+   TY("Comment s'appelle l'antiprogestatif (RU486) utilisé en premier dans l'IVG médicamenteuse ?",["mifépristone","RU486","RU 486"],"La mifépristone bloque la progestérone."),
+   TY("Comment s'appelle l'analogue de la prostaglandine, pris ensuite, qui augmente les contractions utérines ?",["misoprostol"],"Le misoprostol augmente les contractions utérines."),
+   TY("Quelle hormone sexuelle est combinée à un progestatif dans la pilule contraceptive masculine ?",["testostérone"],"Testostérone + progestatif : baisse de la production de spermatozoïdes."),
+   TY("Quel est le nom commercial de l'anneau vaginal ?",["Nuvaring"],"L'anneau, c'est le Nuvaring."),
+   TY("Quel est le nom commercial de l'implant contraceptif ?",["Nexplanon"],"L'implant, c'est le Nexplanon."),
+   TY("Quel est le nom commercial de la pilule du lendemain ?",["Norlevo"],"Norlevo : pilule du lendemain."),
+   TY("Quel est le nom commercial de la pilule du surlendemain ?",["EllaOne","Ella One"],"EllaOne : pilule du surlendemain."),
+   TY("Quelle méthode empêche les spermatozoïdes d'accéder à l'utérus et protège contre les IST ?",["préservatif","préservatifs","préservatif masculin","préservatif féminin","condom"],"Le préservatif est une barrière et protège contre les IST."),
+   TY("Comment s'appelle la pilule qui ne contient qu'un progestatif de synthèse et se prend tous les jours ? (deux mots)",["pilule microprogestative","microprogestative","micro progestative","pilule micro progestative"],"La pilule microprogestative ne contient qu'un progestatif de synthèse.")
+  ]},
+ {id:"m8",lv:3,title:"Chiffres de la fiche",intro:"Les chiffres à connaître par cœur. Ce sont ceux de ta fiche de cours.",
+  items:[
+   N("Pilule œstroprogestative : combien de jours de comprimés, puis combien de jours d'interruption ?",[["Jours de comprimés",21],["Jours d'interruption",7]],"21 jours de comprimés, puis une semaine (7 jours) d'interruption."),
+   N("Anneau : combien de semaines en place, puis combien de semaines de retrait ?",[["Semaines en place",3],["Semaines de retrait",1]],"3 semaines en place, puis 1 semaine de retrait."),
+   N("Patch : combien de patchs par semaine, et pendant combien de semaines sur 4 ?",[["Patchs par semaine",1],["Semaines sur 4",3]],"1 patch par semaine, pendant 3 semaines sur 4."),
+   N("Durée d'action (en années) de ces deux méthodes :",[["Implant",3],["DIU au cuivre",5]],"Implant : 3 ans. DIU au cuivre : 5 ans."),
+   N("Contraception d'urgence : délai maximum après le rapport (en heures) et efficacité dans les 24 h (en %).",[["Délai maximum (h)",72],["Efficacité (%)",95]],"Selon ta fiche : 72 h au maximum, efficace à 95 % dans les 24 h. Remarque : officiellement, EllaOne reste utilisable jusqu'à 120 h."),
+   N("IVG médicamenteuse : jusqu'à la fin de quelle semaine de grossesse (selon ta fiche) et quelle efficacité (en %) ?",[["Semaine de grossesse",5],["Efficacité (%)",95]],"Selon ta fiche : jusqu'à la fin de la 5e semaine, efficace à 95 %. Remarque : officiellement, la limite actuelle est la fin de la 7e semaine de grossesse."),
+   N("Anneau (Nuvaring) : prix par mois (en €).",[["Prix par mois (€)",15]],"15 € par mois, non remboursé."),
+   N("Implant : règles plus fréquentes dans … à … % des cas.",[["De (%)",10],["À (%)",20]],"Règles plus fréquentes dans 10 à 20 % des cas."),
+   N("IVG médicamenteuse : combien de consultations médicales obligatoires (selon ta fiche) ?",[["Consultations",3]],"3 consultations médicales obligatoires selon ta fiche."),
+   N("EllaOne : dose d'acétate d'ulipristal (en mg).",[["Dose (mg)",30]],"EllaOne : très forte dose d'acétate d'ulipristal (30 mg).")
+  ]},
+ {id:"m9",lv:3,title:"Dans le bon ordre",intro:"Touche les étapes dans le bon ordre, de la première à la dernière.",
+  items:[
+   OR("Pilule œstroprogestative : le cycle de prise.",["Un comprimé par jour pendant 21 jours","Arrêt pendant une semaine","Reprise d'une nouvelle plaquette"],"21 jours de comprimés, une semaine d'interruption, puis reprise."),
+   OR("Anneau (Nuvaring) : le cycle d'utilisation.",["Insertion de l'anneau au fond du vagin","3 semaines en place","Retrait pendant une semaine"],"Insertion, 3 semaines en place, puis retrait pendant une semaine."),
+   OR("IVG médicamenteuse : dans quel ordre agissent les médicaments ?",["La mifépristone bloque la progestérone","La grossesse s'arrête","Le misoprostol augmente les contractions utérines"],"Mifépristone (bloque la progestérone, arrêt de la grossesse), puis misoprostol (contractions utérines)."),
+   OR("Classe ces méthodes de celle qu'il faut renouveler le plus souvent à celle qui agit le plus longtemps.",["Pilule (un comprimé)","Patch (un timbre)","Anneau (Nuvaring)","Implant (Nexplanon)","DIU au cuivre"],"Pilule : chaque jour. Patch : chaque semaine. Anneau : 3 semaines. Implant : 3 ans. DIU au cuivre : 5 ans.")
+  ]}
+];
+MODS.forEach(function(m){m.items.forEach(function(it,i){it.id=m.id+"-"+(i+1);});});
+
+/* ============ MÉMOIRE ============ */
+var STORE_KEY="revisions-"+CONFIG.siteId;
+var state={cards:{},items:{},best:{},intro:{day:-1,count:0}};
+var storageOK=true;
+var dayOverride=null;
+function today(){
+  if(dayOverride!==null)return dayOverride;
+  var d=new Date();
+  return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+}
+function load(){
+  try{
+    localStorage.setItem("__t","1");localStorage.removeItem("__t");
+    var raw=localStorage.getItem(STORE_KEY);
+    if(raw){var o=JSON.parse(raw);
+      if(o&&o.cards)state.cards=o.cards;if(o&&o.items)state.items=o.items;if(o&&o.best)state.best=o.best;if(o&&o.intro)state.intro=o.intro;}
+  }catch(e){storageOK=false;}
+}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){storageOK=false;}}
+
+/* ============ OUTILS ============ */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function modById(id){for(var i=0;i<MODS.length;i++){if(MODS[i].id===id)return MODS[i];}return null;}
+function entriesOf(m){return m.items.map(function(it){return {mod:m,item:it};});}
+function allEntries(){var o=[];MODS.forEach(function(m){o=o.concat(entriesOf(m));});return o;}
+function istatus(it){var r=state.items[it.id];if(!r)return"new";return r.last?"ok":"ko";}
+function filt(es,st){return es.filter(function(e){return istatus(e.item)===st;});}
+function pct(a,b){return b?Math.round(100*a/b):0;}
+function plural(n,w,wp){return n+" "+(n>1?(wp||w+"s"):w);}
+function norm(s){
+  s=String(s||"").toLowerCase().replace(/œ/g,"oe").replace(/æ/g,"ae");
+  try{s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e){}
+  return s.replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").replace(/^ | $/g,"");
+}
+function lev(a,b){
+  var m=a.length,n=b.length,i,j,d=[];
+  for(i=0;i<=m;i++){d[i]=[i];}
+  for(j=1;j<=n;j++){d[0][j]=j;}
+  for(i=1;i<=m;i++){for(j=1;j<=n;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+  }}
+  return d[m][n];
+}
+/* 2 = exact, 1 = faute d'orthographe tolérée, 0 = faux */
+function matchTyped(input,answers){
+  var n=norm(input);if(!n)return {r:0};
+  var close=null;
+  for(var i=0;i<answers.length;i++){
+    var a=norm(answers[i]);
+    if(n===a)return {r:2,ans:answers[i]};
+    var tol=a.length>=12?2:(a.length>=6?1:0);
+    if(tol&&lev(n,a)<=tol&&!close)close=answers[i];
+  }
+  return close?{r:1,ans:close}:{r:0};
+}
+function buildOpts(it){
+  if(it.t!=="single"&&it.t!=="multi")return null;
+  if(it.fixed)return it.opts.slice();
+  return shuffle(it.opts);
+}
+
+/* ============ NAVIGATION ============ */
+var view={name:"home",arg:null},session=null,cs=null,appEl,navEl;
+function setView(n,a){view={name:n,arg:a||null};render();try{window.scrollTo(0,0);}catch(e){}}
+function renderNav(){
+  var it=[["home","Accueil"],["fiche","La fiche"],["method","Méthode"],["save","Ma progression"]];
+  navEl.innerHTML=it.map(function(x){return '<button class="'+(view.name===x[0]?"on":"")+'" onclick="App.go(\''+x[0]+'\')">'+x[1]+'</button>';}).join("");
+}
+function render(){
+  renderNav();
+  var v=view.name;
+  if(v==="home")renderHome();
+  else if(v==="method")renderMethod();
+  else if(v==="fiche")renderFiche();
+  else if(v==="save")renderSave("");
+  else if(v==="menu")renderMenu(view.arg);
+  else if(v==="card")renderCard();
+  else if(v==="cardend")renderCardEnd();
+  else if(v==="question")renderQuestion();
+  else if(v==="end")renderEnd();
+}
+function warnBox(){return storageOK?"":'<div class="warn">⚠️ Ton navigateur bloque l\'enregistrement : ta progression ne sera pas conservée. Essaie un autre navigateur ou désactive la navigation privée.</div>';}
+
+/* ============ PLANNING DES CARTES (répétition espacée) ============ */
+function dailyPlan(){
+  var t=today(),due=[],fresh=[];
+  CARDS.forEach(function(c){var s=state.cards[c.id];if(!s)fresh.push(c);else if(s.due<=t)due.push(c);});
+  var introToday=(state.intro&&state.intro.day===t)?state.intro.count:0;
+  var left=Math.max(0,CONFIG.newPerDay-introToday);
+  return {due:due,fresh:fresh.slice(0,left),freshTotal:fresh.length,introToday:introToday};
+}
+function cardCounts(){
+  var n=0,learning=0,solid=0;
+  CARDS.forEach(function(c){var s=state.cards[c.id];if(!s)n++;else if(s.b>=4)solid++;else learning++;});
+  return {fresh:n,learning:learning,solid:solid};
+}
+function dueOn(day){var k=0;CARDS.forEach(function(c){var s=state.cards[c.id];if(s&&s.due<=day)k++;});return k;}
+function lateCount(){var t=today(),k=0;CARDS.forEach(function(c){var s=state.cards[c.id];if(s&&s.due<t)k++;});return k;}
+function schedule(c,ok){
+  var t=today(),s=state.cards[c.id],isNew=!s;
+  if(!s)s={b:0,due:t,seen:0,ok:0,last:false};
+  s.seen+=1;
+  if(ok){s.ok+=1;s.b=Math.min(s.b+1,4);s.due=t+INTERVALS[s.b-1];}
+  else{s.b=0;s.due=t+1;}
+  s.last=ok;state.cards[c.id]=s;
+  if(isNew){if(!state.intro||state.intro.day!==t)state.intro={day:t,count:0};state.intro.count+=1;}
+  save();
+}
+
+/* ============ ACCUEIL ============ */
+function modCard(m,i){
+  var es=entriesOf(m),mo=filt(es,"ok").length,best=state.best[m.id];
+  var h='<div class="card"><h3>'+(i+1)+'. '+esc(m.title)+'</h3><div class="bar"><span style="width:'+pct(mo,es.length)+'%"></span></div>';
+  h+='<p class="muted">'+mo+' / '+es.length+' réussies'+(best!==undefined?' · meilleur score : '+best+' %':'')+'</p>';
+  h+='<button class="btn" onclick="App.menu(\''+m.id+'\')">Commencer</button></div>';
+  return h;
+}
+function renderHome(){
+  var p=dailyPlan(),cc=cardCounts(),total=p.due.length+p.fresh.length;
+  var h='<h2>Bienvenue !</h2>'+warnBox();
+  var late=lateCount();
+  h+='<div class="card"><h3>Ta séance conseillée du jour</h3>';
+  if(total){
+    h+='<div class="stat"><div><b>'+p.due.length+'</b>à revoir</div><div><b>'+p.fresh.length+'</b>nouvelle'+(p.fresh.length>1?'s':'')+'</div><div><b>≈ '+Math.max(1,Math.ceil(total*0.6))+' min</b>durée</div></div>';
+    h+='<button class="btn" onclick="App.daily()">Commencer la séance conseillée</button>';
+    h+='<p class="muted small">On te conseille de la faire aujourd\'hui : revoir un peu chaque jour est ce qui aide le plus à retenir sur la durée, et même 5 minutes comptent. Rien n\'est obligatoire : tu peux t\'arrêter quand tu veux.</p>';
+  }else if(cc.fresh===0&&cc.learning+cc.solid===CARDS.length){
+    h+='<p class="muted">Tout est à jour pour aujourd\'hui. 🎉 On te conseille de revenir demain : '+plural(dueOn(today()+1),'carte')+' à revoir.</p>';
+  }else{
+    h+='<p class="muted">Tu as fait ta séance conseillée d\'aujourd\'hui, bravo ! Le mieux est de revenir demain pour la suite.</p>';
+  }
+  if(late>0)h+='<div class="warn">⏰ '+late+(late>1?' cartes sont':' carte est')+' en retard. Plus on attend, plus on oublie : on te conseille de les revoir aujourd\'hui (elles sont dans ta séance).</div>';
+  if(!p.fresh.length&&p.freshTotal>0){
+    h+='<p class="muted small">Tu veux apprendre plus ? Tu peux, mais au-delà de '+CONFIG.newPerDay+' nouvelles cartes par jour on retient moins bien : on te conseille plutôt de t\'arrêter là. C\'est toi qui décides.</p>';
+    h+='<button class="btn alt" onclick="App.more()">Apprendre '+plural(Math.min(CONFIG.newPerDay,p.freshTotal),'carte')+' de plus</button>';
+  }
+  h+='</div>';
+  h+='<div class="card"><h3>Tes cartes</h3><div class="bar"><span style="width:'+pct(cc.solid,CARDS.length)+'%"></span></div>';
+  h+='<p class="muted">'+cc.solid+' bien retenues · '+cc.learning+' en cours · '+cc.fresh+' pas encore vues (sur '+CARDS.length+')</p></div>';
+  h+='<div class="card"><h3>Ton parcours conseillé</h3><p class="muted">Les QCM (niveau 1) sont très bien pour reconnaître les bonnes réponses. Mais pour vraiment savoir, il faut aussi des exercices où tu dois retrouver l\'information toi-même. On te conseille d\'avancer niveau par niveau, sans t\'arrêter aux QCM. Tu choisis ton rythme.</p></div>';
+  LEVELS.forEach(function(L){
+    h+='<h2 class="lvl">'+esc(L.title)+'</h2><p class="muted small">'+esc(L.txt)+'</p><div class="grid">';
+    MODS.forEach(function(m,i){if(m.lv===L.n)h+=modCard(m,i);});
+    h+='</div>';
+  });
+  h+='<h2 class="lvl">Niveau 4 · Tout savoir sur une méthode</h2><p class="muted small">Pour chaque méthode, tu écris tout ce que tu sais (utilisation, composition, mode d\'action, avantages, inconvénients), puis tu compares avec la fiche. C\'est l\'exercice le plus complet : on te conseille de le faire en dernier.</p>';
+  h+='<div class="card"><button class="btn" onclick="App.free(\'fiches\')">Commencer les '+FICHES.length+' fiches</button><button class="btn alt" onclick="App.go(\'fiche\')">Voir la fiche de cours</button></div>';
+  h+='<h2>Réviser librement</h2><div class="card"><p class="muted small">Pour parcourir un thème ou tout revoir avant le contrôle. Ce mode ne change pas ton planning.</p>';
+  CATS.forEach(function(c){h+='<button class="btn alt" onclick="App.free(\''+esc(c)+'\')">'+esc(c)+'</button>';});
+  h+='<button class="btn" onclick="App.free(\'all\')">Toutes les cartes</button></div>';
+  var ko=filt(allEntries(),"ko").length;
+  h+='<div class="card"><button class="btn warm" onclick="App.review()"'+(ko?'':' disabled')+'>Refaire mes erreurs d\'exercices ('+ko+')</button><button class="btn alt" onclick="App.go(\'method\')">Comment réviser ?</button><button class="btn alt" onclick="App.go(\'save\')">Sauvegarder ma progression</button></div>';
+  appEl.innerHTML=h;
+}
+
+/* ============ LA FICHE ============ */
+function renderFiche(){
+  var h='<h2>La fiche : les '+METHODS.length+' méthodes</h2><p class="muted">Ta fiche de cours (TP 5, activité 2), rangée méthode par méthode. Relire ne suffit pas pour retenir : on te conseille de t\'en servir pour vérifier tes réponses, plutôt que pour apprendre en la relisant.</p>';
+  METHODS.forEach(function(m){
+    h+='<details class="card"><summary>'+esc(m.name)+'</summary>';
+    h+='<p><b>Utilisation</b><br>'+esc(m.use)+'</p><p><b>Composition</b><br>'+esc(m.comp)+'</p><p><b>Mode d\'action</b><br>'+esc(m.mode)+'</p><p><b>Avantages</b><br>'+esc(m.adv)+'</p><p><b>Inconvénients</b><br>'+esc(m.inc)+'</p>';
+    if(m.note)h+='<div class="note">ℹ️ '+esc(m.note)+'</div>';
+    h+='</details>';
+  });
+  h+='<button class="btn" onclick="App.go(\'home\')">Retour à l\'accueil</button>';
+  appEl.innerHTML=h;
+}
+
+/* ============ MÉTHODE ============ */
+function renderMethod(){
+  var h='<h2>Conseils pour réviser efficacement</h2><p class="muted">Ce site est construit sur ce que montrent les études sur la mémoire. Ce sont des conseils : rien n\'est obligatoire, c\'est toi qui décides. Mais si tu les suis, tu retiendras plus avec moins d\'effort.</p>';
+  var tips=[
+   ["Teste-toi avant de relire","On te conseille d'écrire ce que tu sais de mémoire, puis de comparer avec la bonne réponse. Relire donne l'impression de savoir, mais retenir demande de faire l'effort de se rappeler."],
+   ["Reviens souvent, par petites séances","On te conseille 10 à 15 minutes par jour plutôt qu'une soirée la veille. Le site te propose chaque jour une séance conseillée (cartes à revoir le lendemain, puis à J+3, J+7 et J+21). Même 5 minutes comptent, et tu peux t'arrêter quand tu veux."],
+   ["Pas trop de cartes d'un coup","Le rythme conseillé est de "+CONFIG.newPerDay+" nouvelles cartes par jour. Tu peux en apprendre plus si tu veux, mais tu risques d'en oublier plus : peu d'idées bien retenues valent mieux qu'une longue liste oubliée."],
+   ["Ne t'arrête pas aux QCM","Les QCM sont très bien pour reconnaître la bonne réponse parmi plusieurs, surtout au début. Mais le jour du contrôle, il faut souvent la retrouver tout seul. On te conseille de passer ensuite aux exercices où tu dois associer, écrire, donner les chiffres et remettre dans l'ordre (niveaux 2 et 3), puis aux fiches complètes (niveau 4)."],
+   ["Compare les méthodes qui se ressemblent","Les erreurs viennent surtout des confusions : anneau et patch, pilule OP et pilule microprogestative, Norlevo et EllaOne, DIU et implant. Les exercices « Associer » et « Vrai ou faux » sont faits pour t'aider à les distinguer. Les erreurs sont utiles : une carte ratée revient plus vite."],
+   ["Avant le contrôle","La veille, on te conseille de faire les fiches complètes (niveau 4), puis « Toutes les cartes » en mode libre et de refaire tes erreurs d'exercices. Ce site ne peut pas t'envoyer de rappel : une alarme quotidienne sur ton téléphone t'aidera à garder le rythme."]
+  ];
+  tips.forEach(function(t,i){h+='<div class="card"><h3>'+(i+1)+'. '+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div>';});
+  h+='<button class="btn" onclick="App.go(\'home\')">Retour à l\'accueil</button>';
+  appEl.innerHTML=h;
+}
+
+/* ============ SÉANCE DE CARTES ============ */
+function daily(){
+  var p=dailyPlan();
+  var q=shuffle(p.due).concat(p.fresh);
+  if(!q.length)return;
+  beginCards(q,"Séance du jour",true);
+}
+function more(){
+  var q=CARDS.filter(function(c){return !state.cards[c.id];}).slice(0,CONFIG.newPerDay);
+  if(!q.length)return;
+  beginCards(q,"Nouvelles cartes en plus",true);
+}
+function stopCards(){
+  if(!cs)return;
+  cs.stopped=true;view={name:"cardend",arg:null};render();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function free(cat){
+  var src=cat==="fiches"?FICHES:CARDS;
+  var q=src.filter(function(c){return cat==="all"||cat==="fiches"||c.cat===cat;});
+  if(!q.length)return;
+  beginCards(shuffle(q),cat==="all"?"Toutes les cartes":(cat==="fiches"?"Fiches complètes":cat),false);
+}
+function beginCards(q,title,spaced){
+  cs={queue:q.slice(),i:0,title:title,spaced:spaced,first:{},ok:0,tot:0,fail:[],newSeen:0,text:"",phase:"recall",graded:false,skip:false,retries:{}};
+  prepCard();
+  view={name:"card",arg:null};render();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function prepCard(){
+  var c=cs.queue[cs.i];
+  cs.text="";cs.graded=false;cs.skip=false;cs.hint=false;
+  cs.isNew=cs.spaced&&!state.cards[c.id]&&!cs.first.hasOwnProperty(c.id);
+  cs.phase=cs.isNew?"study":"recall";
+}
+function renderCard(){
+  if(!cs){setView("home");return;}
+  var c=cs.queue[cs.i];
+  var h='<p class="muted small">'+esc(cs.title)+' · Carte '+(cs.i+1)+' / '+cs.queue.length+(cs.spaced?'':' · mode libre')+'</p><div class="bar"><span style="width:'+pct(cs.i,cs.queue.length)+'%"></span></div>';
+  h+='<div class="card"><span class="wm">'+esc(CONFIG.label)+'</span><span class="tag">'+esc(c.cat)+'</span>'+(cs.isNew?'<span class="tag new">Nouvelle carte</span>':'');
+  h+='<div class="term">'+esc(c.term)+'</div>';
+  if(cs.phase==="study"){
+    h+='<p class="muted">Lis bien la réponse, puis on te teste tout de suite.</p><div class="defbox">'+esc(c.def)+'</div>'+(c.note?'<div class="note">ℹ️ '+esc(c.note)+'</div>':'');
+    h+='<button class="btn" onclick="App.studied()">J\'ai lu : teste-moi</button>';
+  }else if(cs.phase==="recall"){
+    h+='<p class="muted">'+esc(c.ask||"Écris de mémoire ce que tu sais, avec tes mots, même si tu hésites. Tu verras la réponse ensuite.")+'</p>';
+    if(cs.hint)h+='<div class="warn">Écris quelques mots, même une simple idée : essayer d\'abord aide à mieux retenir. Sinon, appuie sur « Je ne sais pas ».</div>';
+    h+='<textarea id="ans" placeholder="Ta réponse…" oninput="App.cardText(this.value)">'+esc(cs.text)+'</textarea>';
+    h+='<button class="btn" onclick="App.reveal()">Vérifier</button><button class="btn alt" onclick="App.dontKnow()">Je ne sais pas</button>';
+  }else{
+    if(cs.skip)h+='<p class="muted">Pas de souci : voici la réponse, relis-la bien. Cette carte reviendra bientôt.</p>';
+    else if(cs.text.replace(/\s/g,"")!=="")h+='<p class="muted small">Ta réponse :</p><div class="mine">'+esc(cs.text)+'</div>';
+    h+='<p class="muted small">La réponse du cours :</p><div class="defbox">'+esc(c.def)+'</div>'+(c.note?'<div class="note">ℹ️ '+esc(c.note)+'</div>':'');
+    if(cs.skip||cs.graded){
+      h+='<button class="btn" onclick="App.nextCard()">'+(cs.i+1>=cs.queue.length?'Terminer':'Carte suivante')+'</button>';
+    }else{
+      h+='<p><b>Tu savais l\'essentiel ?</b></p><button class="btn good" onclick="App.grade(true)">✔ Je savais</button><button class="btn bad" onclick="App.grade(false)">✘ À revoir</button>';
+    }
+  }
+  h+='</div><button class="btn alt" onclick="App.stopCards()">Arrêter la séance ici</button><span class="muted small">Ta progression est enregistrée : tu peux reprendre quand tu veux.</span>';
+  appEl.innerHTML=h;
+}
+function cardText(v){if(cs)cs.text=v;}
+function studied(){if(cs&&cs.phase==="study"){cs.phase="recall";renderCard();}}
+function reveal(){
+  if(!cs||cs.phase!=="recall")return;
+  if(cs.text.replace(/\s/g,"")===""){cs.hint=true;renderCard();return;}
+  cs.phase="revealed";renderCard();
+}
+function dontKnow(){
+  if(!cs||cs.phase!=="recall")return;
+  cs.phase="revealed";cs.skip=true;applyResult(false);renderCard();
+}
+function grade(ok){
+  if(!cs||cs.phase!=="revealed"||cs.graded||cs.skip)return;
+  applyResult(ok);renderCard();
+}
+function applyResult(ok){
+  var c=cs.queue[cs.i];
+  if(!cs.first.hasOwnProperty(c.id)){
+    cs.first[c.id]=ok;cs.tot+=1;
+    if(ok)cs.ok+=1;else cs.fail.push(c);
+    if(cs.isNew)cs.newSeen+=1;
+    if(cs.spaced)schedule(c,ok);
+  }
+  if(!ok&&(cs.retries[c.id]||0)<2){cs.retries[c.id]=(cs.retries[c.id]||0)+1;cs.queue.push(c);}
+  cs.graded=true;
+}
+function nextCard(){
+  if(!cs||!cs.graded)return;
+  cs.i+=1;
+  if(cs.i>=cs.queue.length){view={name:"cardend",arg:null};render();}
+  else{prepCard();renderCard();}
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function renderCardEnd(){
+  if(!cs){setView("home");return;}
+  var h='<h2>'+(cs.stopped?'Séance interrompue':'Séance terminée')+'</h2><div class="card"><span class="wm">'+esc(CONFIG.label)+'</span>';
+  if(cs.tot===0){
+    h+='<p>Aucune carte notée cette fois. Pas de souci : tu peux reprendre quand tu veux.</p>';
+  }else{
+    h+='<h3>'+cs.ok+' / '+cs.tot+' cartes sues du premier coup</h3>';
+    h+='<div class="bar"><span style="width:'+pct(cs.ok,cs.tot)+'%"></span></div>';
+  }
+  if(cs.fail.length){
+    h+='<p class="muted">À retravailler :</p><ul class="clean">'+cs.fail.map(function(c){return '<li><b>'+esc(c.term)+'</b></li>';}).join("")+'</ul>';
+  }
+  var pl=dailyPlan(),left=pl.due.length+pl.fresh.length;
+  if(cs.spaced){
+    var tomorrow=dueOn(today()+1);
+    h+='<p class="muted">On te conseille de revenir <b>demain</b> ('+plural(tomorrow,'carte')+' à revoir'+(pl.fresh.length?'':', plus de nouvelles cartes')+') : revoir un peu chaque jour est ce qui aide le plus.</p>';
+  }else{
+    h+='<p class="muted small">Mode libre : ton planning n\'a pas changé.</p>';
+  }
+  h+='<button class="btn" onclick="App.go(\'home\')">Accueil</button>';
+  if(cs.spaced&&left>0)h+='<button class="btn alt" onclick="App.daily()">'+(cs.stopped?'Reprendre la séance conseillée':'Continuer la séance conseillée')+'</button>';
+  else if(cs.spaced&&pl.freshTotal>0)h+='<button class="btn alt" onclick="App.more()">'+plural(Math.min(CONFIG.newPerDay,pl.freshTotal),'carte')+' de plus (facultatif)</button>';
+  appEl.innerHTML=h+'</div>';
+}
+
+/* ============ EXERCICES ============ */
+function renderMenu(id){
+  var m=modById(id);if(!m){setView("home");return;}
+  var es=entriesOf(m),ok=filt(es,"ok").length,ko=filt(es,"ko").length,nw=filt(es,"new").length;
+  var h='<h2>'+esc(m.title)+'</h2>'+warnBox()+'<p class="muted">'+esc(m.intro)+'</p>';
+  h+='<div class="card"><div class="bar"><span style="width:'+pct(ok,es.length)+'%"></span></div><p class="muted">'+ok+' réussie'+(ok>1?'s':'')+' · '+ko+' à retravailler · '+nw+' pas encore vue'+(nw>1?'s':'')+'</p>';
+  h+='<button class="btn" onclick="App.start(\''+id+'\',\'all\')">Tout faire ('+es.length+')</button>';
+  h+='<button class="btn warm" onclick="App.start(\''+id+'\',\'ko\')"'+(ko?'':' disabled')+'>Mes erreurs ('+ko+')</button>';
+  h+='<button class="btn alt" onclick="App.start(\''+id+'\',\'new\')"'+(nw?'':' disabled')+'>Nouvelles questions ('+nw+')</button></div>';
+  appEl.innerHTML=h;
+}
+function start(id,mode){
+  var m=modById(id);if(!m)return;
+  var es=entriesOf(m);
+  if(mode==="ko")es=filt(es,"ko");else if(mode==="new")es=filt(es,"new");
+  if(!es.length)return;
+  begin(es,m.title,id);
+}
+function review(){var es=filt(allEntries(),"ko");if(!es.length)return;begin(es,"Mes erreurs d'exercices",null);}
+function prepare(s){
+  var it=s.entries[s.i].item;
+  s.opts=buildOpts(it);s.vals={};s.seq=[];s.order=null;s.res=null;s.typed="";s.hint=false;s.sel={};s.mp={};s.msel=null;s.mlo=null;s.mro=null;
+  if(it.t==="match"){
+    var mi=it.pairs.map(function(x,i){return i;}),mt=0,a1,a2;
+    do{a1=shuffle(mi);a2=shuffle(mi);mt++;}while(mt<20&&a1.join()===a2.join());
+    s.mlo=a1;s.mro=a2;
+  }
+  if(it.t==="order"){
+    var idx=it.items.map(function(x,i){return i;}),tries=0,sh;
+    do{sh=shuffle(idx);tries++;}while(tries<20&&sh.join()===idx.join());
+    s.order=sh;
+  }
+}
+function begin(entries,title,bestKey){
+  session={entries:shuffle(entries),i:0,score:0,title:title,bestKey:bestKey,wrong:[],opts:null,vals:{},seq:[],order:null,res:null,typed:""};
+  prepare(session);
+  view={name:"question",arg:null};render();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function renderQuestion(){
+  var s=session;if(!s){setView("home");return;}
+  var e=s.entries[s.i],it=e.item,done=!!s.res;
+  var h='<p class="muted small">'+esc(s.title)+' · Question '+(s.i+1)+' / '+s.entries.length+'</p><div class="bar"><span style="width:'+pct(s.i,s.entries.length)+'%"></span></div>';
+  h+='<div class="card"><span class="wm">'+esc(CONFIG.label)+'</span><p class="qtext">'+esc(it.text)+'</p>';
+  if(it.t==="single"){
+    h+='<div class="opts'+(s.opts.length===2?' two':'')+'">'+s.opts.map(function(o,k){
+      var cls="opt";
+      if(done){if(it.ans.indexOf(o)>=0)cls+=" good";else if(s.res.pick===k)cls+=" bad";}
+      return '<button class="'+cls+'"'+(done?' disabled':'')+' onclick="App.pick('+k+')">'+esc(o)+'</button>';
+    }).join("")+'</div>';
+  }else if(it.t==="nums"){
+    h+='<div class="fields">';
+    it.fields.forEach(function(f,i){
+      var c="",v=(s.vals[i]!==undefined?s.vals[i]:"");
+      if(done)c=s.res.fields[i]?"good":"bad";
+      h+='<div class="field"><label for="nf'+i+'">'+esc(f[0])+'</label><input id="nf'+i+'" type="number" inputmode="numeric" min="0" class="'+c+'" value="'+esc(v)+'"'+(done?' disabled':'')+' oninput="App.setVal('+i+',this.value)" onkeydown="if(event.key===\'Enter\'){App.validate();}">'+(done&&!s.res.fields[i]?'<div class="exp">Réponse : '+f[1]+'</div>':'')+'</div>';
+    });
+    h+='</div>';
+  }else if(it.t==="typed"){
+    h+='<input id="typed" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" value="'+esc(s.typed)+'"'+(done?' disabled class="'+(s.res.ok?'good':'bad')+'"':'')+' placeholder="Écris le terme en anglais" oninput="App.setTyped(this.value)" onkeydown="if(event.key===\'Enter\'){App.validate();}">';
+  }else if(it.t==="multi"){
+    h+='<p class="muted small">Plusieurs réponses possibles : coche toutes les bonnes.</p>';
+    h+='<div class="opts">'+s.opts.map(function(o,k){
+      var right=it.ans.indexOf(o)>=0,on=!!s.sel[k],cls="opt";
+      if(done){if(right&&on)cls+=" good";else if(right)cls+=" good miss";else if(on)cls+=" bad";}
+      else if(on)cls+=" sel";
+      return '<button class="'+cls+'"'+(done?' disabled':'')+' onclick="App.toggle('+k+')">'+(on?'☑ ':'☐ ')+esc(o)+(done&&right&&!on?' <em>(à cocher)</em>':'')+'</button>';
+    }).join("")+'</div>';
+  }else if(it.t==="match"){
+    var np=it.pairs.length,num={};
+    s.mlo.forEach(function(i,pos){num[i]=pos+1;});
+    if(!done){
+      var rb={},li2;
+      for(li2 in s.mp){rb[s.mp[li2]]=parseInt(li2,10);}
+      h+='<p class="muted small">Touche un élément de gauche, puis son correspondant à droite. Touche un élément déjà associé pour le défaire.</p>';
+      h+='<div class="match"><div class="mcol">'+s.mlo.map(function(i){
+        var cls="opt"+(s.msel===i?" sel":"")+(s.mp[i]!==undefined?" paired":"");
+        return '<button class="'+cls+'" onclick="App.mL('+i+')"><span class="badge">'+num[i]+'</span>'+esc(it.pairs[i][0])+'</button>';
+      }).join("")+'</div><div class="mcol">'+s.mro.map(function(j){
+        var paired=rb[j]!==undefined;
+        return '<button class="opt'+(paired?' paired':'')+'" onclick="App.mR('+j+')">'+(paired?'<span class="badge">'+num[rb[j]]+'</span>':'')+esc(it.pairs[j][1])+'</button>';
+      }).join("")+'</div></div>';
+    }else{
+      h+='<ul class="mres">'+s.mlo.map(function(i){
+        var good=(s.mp[i]===i),cls=s.res.skipped?"neutral":(good?"good":"bad");
+        var line=esc(it.pairs[i][0])+' → '+esc(it.pairs[i][1]);
+        if(!s.res.skipped&&!good){line=esc(it.pairs[i][0])+' → '+(s.mp[i]!==undefined?'<s>'+esc(it.pairs[s.mp[i]][1])+'</s> ':'')+'<b>'+esc(it.pairs[i][1])+'</b>';}
+        return '<li class="'+cls+'">'+(s.res.skipped?'':(good?'✔ ':'✘ '))+line+'</li>';
+      }).join("")+'</ul>';
+    }
+  }else if(it.t==="order"){
+    h+='<p class="muted small">'+(done?'Ton ordre :':'Touche les étapes dans l\'ordre. Un mauvais choix ? Appuie sur « Recommencer ».')+'</p>';
+    h+='<ol class="seq">'+s.seq.map(function(k,pos){
+      var cl="";if(done)cl=(it.items[k]===it.items[pos])?"good":"bad";
+      return '<li class="'+cl+'">'+esc(it.items[k])+'</li>';
+    }).join("")+'</ol>';
+    if(!done){
+      var left=s.order.filter(function(k){return s.seq.indexOf(k)<0;});
+      h+='<div class="opts">'+left.map(function(k){return '<button class="opt" onclick="App.chooseOrder('+k+')">'+esc(it.items[k])+'</button>';}).join("")+'</div>';
+      if(s.seq.length)h+='<button class="btn alt" onclick="App.resetOrder()">Recommencer</button>';
+    }
+  }
+  if(!done&&s.hint){
+    if(it.t==="typed")h+='<div class="warn">Écris quelques mots, même au hasard : essayer aide à mieux retenir. Sinon, appuie sur « Je ne sais pas ».</div>';
+    else if(it.t==="multi")h+='<div class="warn">Coche au moins une réponse : essayer aide à mieux retenir. Sinon, appuie sur « Je ne sais pas ».</div>';
+    else if(it.t==="match")h+='<div class="warn">Associe d\'abord les '+it.pairs.length+' lignes : essayer aide à mieux retenir. Sinon, appuie sur « Je ne sais pas ».</div>';
+  }
+  if(!done&&(it.t==="nums"||it.t==="typed"||it.t==="multi"||it.t==="match"))h+='<div style="margin-top:12px"><button class="btn" onclick="App.validate()">Valider</button>'+(it.t!=="nums"?'<button class="btn alt" onclick="App.skipTyped()">Je ne sais pas</button>':'')+(it.t==="match"&&Object.keys(s.mp).length?'<button class="btn alt" onclick="App.mReset()">Recommencer</button>':'')+'</div>';
+  if(done){
+    var ok=s.res.ok;
+    h+='<div class="fb '+(ok?'good':'bad')+'"><b>'+(ok?'✔ Bonne réponse !':'✘ Pas tout à fait.')+'</b> ';
+    if(it.t==="single"&&!ok)h+='La bonne réponse était : <b>'+esc(it.ans[0])+'</b>. ';
+    if(it.t==="typed"){
+      if(ok&&s.res.close)h+='Attention à l\'orthographe : <b>'+esc(s.res.ans)+'</b>. ';
+      if(!ok)h+='La bonne réponse était : <b>'+esc(it.ans[0])+'</b>. ';
+    }
+    if(it.t==="match"&&!ok&&!s.res.skipped)h+='<b>'+s.res.good+' / '+it.pairs.length+'</b> associations justes. ';
+    if(it.t==="order"&&!ok)h+='Le bon ordre : <b>'+it.items.map(esc).join(' → ')+'</b>. ';
+    h+=esc(it.exp)+'</div>';
+    h+='<button class="btn" onclick="App.next()">'+(s.i+1>=s.entries.length?'Voir mon résultat':'Question suivante')+'</button>';
+  }
+  appEl.innerHTML=h+'</div>';
+}
+function record(it,ok){
+  var r=state.items[it.id]||{a:0,c:0,last:false};
+  r.a+=1;if(ok)r.c+=1;r.last=ok;state.items[it.id]=r;save();
+}
+function finish(res){
+  var s=session,e=s.entries[s.i];
+  s.res=res;
+  if(res.ok)s.score+=1;else s.wrong.push(e);
+  record(e.item,res.ok);
+  renderQuestion();
+}
+function pick(k){
+  var s=session;if(!s||s.res)return;
+  var it=s.entries[s.i].item;if(it.t!=="single")return;
+  finish({ok:it.ans.indexOf(s.opts[k])>=0,pick:k});
+}
+function setVal(i,v){if(session&&!session.res)session.vals[i]=v;}
+function setTyped(v){if(session&&!session.res)session.typed=v;}
+function chooseOrder(k){
+  var s=session;if(!s||s.res)return;
+  var it=s.entries[s.i].item;if(it.t!=="order")return;
+  if(s.seq.indexOf(k)>=0)return;
+  s.seq.push(k);
+  if(s.seq.length===it.items.length){
+    var ok=s.seq.every(function(x,pos){return it.items[x]===it.items[pos];});
+    finish({ok:ok});
+  }else renderQuestion();
+}
+function skipTyped(){
+  var s=session;if(!s||s.res)return;
+  var t0=s.entries[s.i].item.t;
+  if(t0!=="typed"&&t0!=="multi"&&t0!=="match")return;
+  finish({ok:false,skipped:true});
+}
+function toggle(k){
+  var s=session;if(!s||s.res)return;
+  if(s.entries[s.i].item.t!=="multi")return;
+  s.sel[k]=!s.sel[k];s.hint=false;renderQuestion();
+}
+function mL(i){
+  var s=session;if(!s||s.res)return;
+  if(s.entries[s.i].item.t!=="match")return;
+  if(s.mp[i]!==undefined)delete s.mp[i];
+  s.msel=(s.msel===i)?null:i;s.hint=false;renderQuestion();
+}
+function mR(j){
+  var s=session;if(!s||s.res)return;
+  if(s.entries[s.i].item.t!=="match")return;
+  var li,owner=null;
+  for(li in s.mp){if(s.mp[li]===j)owner=li;}
+  if(s.msel===null){if(owner!==null)delete s.mp[owner];renderQuestion();return;}
+  if(owner!==null)delete s.mp[owner];
+  s.mp[s.msel]=j;s.msel=null;s.hint=false;renderQuestion();
+}
+function mReset(){
+  var s=session;if(!s||s.res)return;
+  if(s.entries[s.i].item.t!=="match")return;
+  s.mp={};s.msel=null;renderQuestion();
+}
+function resetOrder(){var s=session;if(!s||s.res)return;s.seq=[];renderQuestion();}
+function validate(){
+  var s=session;if(!s||s.res)return;
+  var it=s.entries[s.i].item;
+  if(it.t==="nums"){
+    var f=it.fields.map(function(fl,i){var v=s.vals[i];return v!==undefined&&String(v).trim()!==""&&parseInt(v,10)===fl[1];});
+    finish({ok:f.every(function(x){return x;}),fields:f});
+  }else if(it.t==="multi"){
+    var picked=[];s.opts.forEach(function(o,k){if(s.sel[k])picked.push(o);});
+    if(!picked.length){s.hint=true;renderQuestion();return;}
+    var okm=picked.length===it.ans.length&&picked.every(function(o){return it.ans.indexOf(o)>=0;});
+    finish({ok:okm});
+  }else if(it.t==="match"){
+    if(Object.keys(s.mp).length<it.pairs.length){s.hint=true;renderQuestion();return;}
+    var good=0;it.pairs.forEach(function(x,i){if(s.mp[i]===i)good+=1;});
+    finish({ok:good===it.pairs.length,good:good});
+  }else if(it.t==="typed"){
+    var m=matchTyped(s.typed,it.ans);
+    if(String(s.typed).trim()===""){s.hint=true;renderQuestion();return;}
+    finish({ok:m.r>0,close:m.r===1,ans:m.ans});
+  }
+}
+function next(){
+  var s=session;if(!s||!s.res)return;
+  s.i+=1;
+  if(s.i>=s.entries.length){
+    var p=pct(s.score,s.entries.length);
+    if(s.bestKey){if(state.best[s.bestKey]===undefined||p>state.best[s.bestKey]){state.best[s.bestKey]=p;}save();}
+    view={name:"end",arg:null};render();
+  }else{prepare(s);renderQuestion();}
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function renderEnd(){
+  var s=session;if(!s){setView("home");return;}
+  var n=s.entries.length,p=pct(s.score,n);
+  var msg=p===100?"Parfait, sans faute !":(p>=70?"Très bien, continue comme ça !":(p>=40?"C'est un bon début : refais tes cartes puis réessaie.":"Pas de panique : revois les cartes, puis recommence."));
+  var h='<h2>Résultat</h2><div class="card"><span class="wm">'+esc(CONFIG.label)+'</span><h3>'+s.score+' / '+n+' ('+p+' %)</h3><p>'+msg+'</p>';
+  if(s.wrong.length){
+    h+='<p class="muted">À retravailler :</p><ul class="clean">';
+    s.wrong.forEach(function(e){var t=e.item.text.replace(/\n/g," ");if(t.length>90)t=t.slice(0,90)+"…";h+='<li>'+esc(t)+'</li>';});
+    h+='</ul>';
+  }
+  h+='<button class="btn" onclick="App.replay()">Rejouer</button>';
+  if(s.wrong.length)h+='<button class="btn warm" onclick="App.retryWrong()">Refaire mes erreurs</button>';
+  h+='<button class="btn alt" onclick="App.go(\'home\')">Accueil</button></div>';
+  appEl.innerHTML=h;
+}
+function replay(){if(session)begin(session.entries,session.title,session.bestKey);}
+function retryWrong(){if(session&&session.wrong.length)begin(session.wrong,session.title+" (erreurs)",null);}
+
+/* ============ SAUVEGARDE / RESTAURATION ============ */
+function makeCode(){
+  var c={s:CONFIG.siteId,b:state.best,i:{},c:{},n:[state.intro.day,state.intro.count]},k,r;
+  for(k in state.items){r=state.items[k];c.i[k]=[r.a,r.c,r.last?1:0];}
+  for(k in state.cards){r=state.cards[k];c.c[k]=[r.b,r.due,r.seen,r.ok,r.last?1:0];}
+  return "SVT1."+btoa(JSON.stringify(c));
+}
+function parseCode(txt){
+  txt=String(txt||"").replace(/\s+/g,"");
+  if(txt.indexOf("SVT1.")!==0)throw new Error("Ce code n'est pas reconnu.");
+  var c;try{c=JSON.parse(atob(txt.slice(5)));}catch(e){throw new Error("Ce code est incomplet ou abîmé. Copie-le en entier.");}
+  if(!c||c.s!==CONFIG.siteId||typeof c.i!=="object"||typeof c.c!=="object")throw new Error("Ce code vient d'un autre site de révision.");
+  var iid={},cid={},k,v;
+  allEntries().forEach(function(e){iid[e.item.id]=true;});
+  CARDS.forEach(function(x){cid[x.id]=true;});
+  var out={cards:{},items:{},best:{},intro:{day:-1,count:0}};
+  function isNum(x){return typeof x==="number"&&isFinite(x);}
+  for(k in c.i){v=c.i[k];if(iid[k]&&v&&v.length===3&&isNum(v[0])&&isNum(v[1]))out.items[k]={a:v[0],c:v[1],last:v[2]===1};}
+  for(k in c.c){v=c.c[k];if(cid[k]&&v&&v.length===5&&isNum(v[0])&&isNum(v[1])&&isNum(v[2])&&isNum(v[3])&&v[0]>=0&&v[0]<=4)out.cards[k]={b:v[0],due:v[1],seen:v[2],ok:v[3],last:v[4]===1};}
+  if(c.b)for(var b in c.b){if(modById(b)&&isNum(c.b[b]))out.best[b]=c.b[b];}
+  if(c.n&&c.n.length===2&&isNum(c.n[0])&&isNum(c.n[1]))out.intro={day:c.n[0],count:c.n[1]};
+  return out;
+}
+function renderSave(msg){
+  var h='<h2>Ma progression</h2>'+warnBox();
+  h+='<div class="card"><h3>Sauvegarder</h3><p class="muted">Copie ce code et garde-le (notes, message à toi-même). Il te permet de retrouver ta progression et ton planning sur un autre appareil, ou si tu as vidé ton navigateur.</p>';
+  h+='<textarea id="code" class="code" readonly onclick="this.select()">'+esc(makeCode())+'</textarea>';
+  h+='<button class="btn" onclick="App.copyCode()">Copier le code</button><span class="muted small" id="copied"></span></div>';
+  h+='<div class="card"><h3>Restaurer</h3><p class="muted">Sur le nouvel appareil, ouvre ce même site, colle ton code ici, puis appuie sur Restaurer. Attention : cela remplace la progression actuelle de cet appareil.</p>';
+  h+='<textarea id="restore" class="code" placeholder="Colle ton code ici (il commence par SVT1.)"></textarea>';
+  h+='<button class="btn alt" onclick="App.restore()">Restaurer</button><p id="rmsg" class="small" style="margin:8px 0 0">'+esc(msg||"")+'</p></div>';
+  h+='<div class="card"><h3>Tout effacer</h3><p class="muted small">Remet la progression à zéro sur cet appareil.</p><button class="btn bad" onclick="App.reset()">Effacer ma progression</button></div>';
+  appEl.innerHTML=h;
+}
+function copyCode(){
+  var ta=document.getElementById("code"),m=document.getElementById("copied"),ok=false;
+  try{ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);ok=document.execCommand("copy");}catch(e){}
+  if(m)m.textContent=ok?" Copié !":" Sélectionne le texte et copie-le.";
+}
+function restore(){
+  var ta=document.getElementById("restore"),m=document.getElementById("rmsg");
+  try{
+    var r=parseCode(ta.value);
+    var yes=true;try{yes=window.confirm("Remplacer la progression de cet appareil par celle du code ?");}catch(e){}
+    if(!yes)return;
+    state=r;save();
+    renderSave("✔ Progression restaurée : "+Object.keys(r.cards).length+" cartes et "+Object.keys(r.items).length+" questions retrouvées.");
+  }catch(err){if(m){m.textContent="✘ "+err.message;m.style.color="var(--bad)";}}
+}
+function reset(){
+  var yes=true;try{yes=window.confirm("Effacer toute ta progression ? Cette action est définitive.");}catch(e){}
+  if(!yes)return;
+  state={cards:{},items:{},best:{},intro:{day:-1,count:0}};save();session=null;cs=null;setView("home");
+}
+
+/* ============ DÉMARRAGE ============ */
+window.App={go:setView,menu:function(id){setView("menu",id);},start:start,review:review,daily:daily,free:free,more:more,stopCards:stopCards,skipTyped:skipTyped,toggle:toggle,mL:mL,mR:mR,mReset:mReset,
+  studied:studied,reveal:reveal,dontKnow:dontKnow,grade:grade,nextCard:nextCard,cardText:cardText,
+  pick:pick,setVal:setVal,setTyped:setTyped,chooseOrder:chooseOrder,resetOrder:resetOrder,validate:validate,next:next,replay:replay,retryWrong:retryWrong,
+  copyCode:copyCode,restore:restore,reset:reset,
+  _test:{CARDS:CARDS,MODS:MODS,CATS:CATS,CONFIG:CONFIG,INTERVALS:INTERVALS,state:function(){return state;},code:makeCode,parse:parseCode,
+    session:function(){return session;},cs:function(){return cs;},setDay:function(d){dayOverride=d;},today:today,matchTyped:matchTyped,plan:dailyPlan,dueOn:dueOn,METHODS:METHODS,FICHES:FICHES,LEVELS:LEVELS}};
+appEl=document.getElementById("app");navEl=document.getElementById("nav");
+document.getElementById("who").textContent=CONFIG.label;
+document.getElementById("foot").innerHTML="Ta progression est enregistrée sur cet appareil, dans ce navigateur. Ouvre toujours ce site depuis le même navigateur, sans navigation privée, ou utilise « Ma progression » pour la sauvegarder."+(CONFIG.supportUntil?"<br>Corrections possibles jusqu'au "+esc(CONFIG.supportUntil)+". Après cette date, le site reste utilisable mais n'est plus modifié.":"");
+load();render();
+})();
+</script>
+</body>
+</html>
